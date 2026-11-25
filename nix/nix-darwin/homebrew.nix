@@ -59,7 +59,6 @@ let
     "cursor"
     "cursor-cli"
     "grok-build"
-    "devin-cli"
     "grok-bot"
     "devin-cli"
     "devin-desktop"
