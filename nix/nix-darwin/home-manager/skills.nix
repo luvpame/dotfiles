@@ -139,6 +139,7 @@ in
       "review-animations"
       "security-audit"
       "tsuzuri"
+      "tsuzuri"
       "write-swift"
       "yomiyasu"
     ];
