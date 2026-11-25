@@ -61,7 +61,6 @@ let
     "grok-build"
     "grok-bot"
     "devin-cli"
-    "t3-code"
     "portkiller"
     "nani"
     "wallspace"
