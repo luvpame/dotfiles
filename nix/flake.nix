@@ -23,6 +23,10 @@
       url = "github:emilkowalski/skills/715c1807e08c497cfd1dc4feb450a2a3300ef2a9";
       flake = false;
     };
+    tsuzuri = {
+      url = "github:MaryCache/tsuzuri/61e346b5d491b6b25b9b4be28f9496fdfc14789a";
+      flake = false;
+    };
     natural-japanese = {
       url = "github:coji/natural-japanese/840bd400cbcb64c8b64d492a144da54fc05776c5";
       flake = false;

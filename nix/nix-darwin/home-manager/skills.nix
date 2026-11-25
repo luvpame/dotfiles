@@ -104,6 +104,11 @@ in
       subdir = "skills";
       filter.nameRegex = "security-audit";
     };
+    sources.tsuzuri = {
+      input = "tsuzuri";
+      subdir = "skills";
+      filter.nameRegex = "tsuzuri";
+    };
     sources.yomiyasu = {
       input = "yomiyasu";
       subdir = "skills";
@@ -133,6 +138,7 @@ in
       "remove-animations"
       "review-animations"
       "security-audit"
+      "tsuzuri"
       "write-swift"
       "yomiyasu"
     ];
