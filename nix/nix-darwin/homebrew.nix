@@ -60,6 +60,7 @@ let
     "cursor-cli"
     "grok-build"
     "grok-bot"
+    "devin-cli"
     "t3-code"
     "portkiller"
     "nani"
