@@ -57,6 +57,7 @@ in
     ".codex/AGENTS.md".source = oos "${configRoot}/codex/AGENTS.md";
     ".codex/config.toml".source = oos "${configRoot}/codex/config.toml";
     ".agents/.skill-lock.json".source = oos "${configRoot}/agents/.skill-lock.json";
+    ".agent-browser/config.json".source = oos "${configRoot}/agent-browser/config.json";
     # Grok の設定保存は葉のシンボリックリンクを辿り、リポジトリのファイルを書き換える。
     # 導入前からある通常ファイルを、リポジトリへのリンクへ置き換える。
     ".grok/config.toml" = {
