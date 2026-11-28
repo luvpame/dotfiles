@@ -25,3 +25,7 @@ hunk_tracker_mode = "all_dirty"
 
 [keys]
 vim = "all"
+
+[models]
+default = "grok-4.7"
+default_reasoning_effort = "medium"
