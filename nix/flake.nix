@@ -45,7 +45,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager";
+      # upstream master の 27.05 対応が merge されるまで、nixpkgs-unstable と
+      # release 表示が一致しないため PR #10233 の head に留める。
+      url = "github:nix-community/home-manager/c5bd0dccd92ec14fb2fa8660d3943a1cfbb18bea";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
