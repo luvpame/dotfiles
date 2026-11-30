@@ -70,6 +70,7 @@ let
     "shottr"
     "luvpame/dotfiles-local/rex-beta"
     "luvpame/dotfiles-local/mozkey"
+    "tactile"
 
     ### Fonts
     "font-plemol-jp-nf"
