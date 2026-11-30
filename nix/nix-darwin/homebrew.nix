@@ -101,6 +101,7 @@ let
     "tablepro"
     "sequel-ace"
     "linear"
+    "tactile"
 
     ### Fonts
     "font-plemol-jp-nf"
