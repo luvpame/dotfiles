@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rex Custom UI の全体像</title>
+<style>
+:root{
+  --paper:#f5f5f4;
+  --surface:#fff;
+  --ink:#181d16;
+  --soft:rgba(24,29,22,.62);
+  --muted:#b3b3b3;
+  --faint:#d1d1d0;
+  --rule:rgba(24,29,22,.12);
+  --wash:rgba(24,29,22,.05);
+  --accent:#ff8b5d;
+  --selection:#fbbba1;
+  --violet:#3d2a5a;
+  --green:#246b45;
+  --red:#9c3d31;
+  --yellow:#8a5b12;
+  --radius:20px;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --sans:"Suisse Intl",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper);color:var(--ink);font-family:var(--sans);font-synthesis-weight:none}
+body{margin:0;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+code{font-family:var(--mono);font-size:.88em;background:var(--wash);border-radius:5px;padding:.08em .3em}
+.wrap{width:min(1160px,calc(100% - 32px));margin:0 auto}
+.hero{padding:72px 0 42px;border-bottom:1px solid var(--rule)}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;font-weight:600;letter-spacing:.02em}
+.rex-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#ff8b5d,#ffb08f);box-shadow:0 8px 20px rgba(255,139,93,.24);display:grid;place-items:center;color:white;font-weight:800;font-size:15px}
+h1{font-size:clamp(38px,6vw,74px);line-height:1.02;letter-spacing:-.055em;margin:22px 0 18px;max-width:900px}
+.lede{font-size:clamp(17px,2.4vw,23px);line-height:1.45;letter-spacing:-.015em;color:var(--soft);max-width:780px;margin:0}
+.lede strong{color:var(--ink);font-weight:650}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.badge{border:1px solid var(--rule);background:rgba(255,255,255,.62);border-radius:999px;padding:7px 11px;font-size:13px;color:var(--soft)}
+.badge.hot{background:var(--selection);border-color:transparent;color:var(--ink)}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}
+h2{font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.035em;margin:0}
+.section-note{max-width:420px;color:var(--soft);font-size:14px;margin:0}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:rgba(255,255,255,.72);border:1px solid var(--rule);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(24,29,22,.03)}
+.card h3{font-size:17px;line-height:1.25;letter-spacing:-.015em;margin:0 0 8px}
+.card p{font-size:14px;color:var(--soft);margin:0}
+.card .num{font-family:var(--mono);font-size:12px;color:var(--soft);margin-bottom:14px;display:block}
+.flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1.25fr 28px 1fr;align-items:stretch;gap:8px}
+.flow-step{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:18px;min-height:150px;overflow:hidden}
+.flow-step.highlight{background:linear-gradient(180deg,#fff,#fff7f3);border-color:rgba(255,139,93,.48);box-shadow:0 16px 36px rgba(255,139,93,.13)}
+.flow-step.dark{background:#181d16;color:#f5f5f4;border-color:#181d16}
+.flow-step.dark p{color:rgba(245,245,244,.68)}
+.flow-step h3{font-size:16px;margin:0 0 8px;letter-spacing:-.015em}
+.flow-step p{font-size:13px;color:var(--soft);margin:0}
+.flow-arrow{display:grid;place-items:center;color:var(--muted);font-size:22px}
+.lua{margin-top:14px;background:#10120f;color:#d8e0d4;border-radius:12px;padding:12px;font-family:var(--mono);font-size:11px;line-height:1.45;white-space:pre;overflow:auto}
+.lua .fn{color:#ffab8a}.lua .str{color:#a9d6a3}.lua .kw{color:#89b7ff}
+.mini-apps{display:flex;gap:8px;margin-top:16px}
+.device{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 9px;font-size:11px;color:rgba(245,245,244,.82);background:rgba(255,255,255,.06)}
+.device.first{border-color:var(--accent);color:#fff;box-shadow:inset 0 0 0 1px var(--accent)}
+.device.first::after{content:" 最初の回答";color:var(--accent);font-weight:700}
+.result-chip{display:inline-flex;margin-top:14px;background:var(--selection);border-radius:999px;padding:6px 9px;font-size:12px;font-weight:650}
+.demo-grid{display:grid;grid-template-columns:390px 1fr;gap:26px;align-items:start}
+.palette-zone{background:var(--wash);border-radius:24px;padding:34px 22px;display:grid;place-items:center;min-height:390px}
+.palette{width:330px;max-width:100%;background:var(--pd-panel,#fff);border:.5px solid rgba(0,0,0,.16);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);padding:5px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:#1d1d1f;font-size:13px;line-height:16px}
+.p-field{background:rgba(0,0,0,.055);border-radius:12px;height:30px;display:flex;align-items:center;gap:6px;padding:0 9px 0 5px}
+.p-chip{background:rgba(0,0,0,.075);border-radius:7px;height:20px;line-height:20px;padding:0 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-value{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caret{display:inline-block;width:1px;height:15px;background:#1d1d1f;vertical-align:-3px;margin-left:1px}
+.p-list{padding-top:5px}
+.p-row{height:28px;border-radius:11px;display:flex;align-items:center;gap:7px;padding:0 10px;color:#1d1d1f}
+.p-row.sub{height:42px}
+.p-row.selected{background:var(--violet);color:white}
+.p-icon{width:16px;height:16px;display:grid;place-items:center;font-size:13px;opacity:.85}
+.p-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.p-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sub{font-size:11px;line-height:14px;color:rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-row.selected .p-sub,.p-row.selected .p-detail,.p-row.selected .p-key{color:rgba(255,255,255,.7)}
+.p-detail,.p-key{font-size:12px;color:rgba(0,0,0,.45);flex-shrink:0}
+.p-check{width:11px;margin-left:8px;font-weight:800}
+.p-footer{border-top:.5px solid rgba(0,0,0,.08);height:34px;margin:5px -5px -5px;padding:0 15px;display:flex;align-items:center;gap:14px}
+.p-confirm{flex:1;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{border:1px solid var(--rule);background:rgba(255,255,255,.65);color:var(--soft);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background .16s,color .16s,border-color .16s}
+.tab:hover{background:#fff;color:var(--ink)}
+.tab:active{transform:scale(.97)}
+.tab.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.spec-list{display:grid;gap:10px}
+.spec{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.spec:last-child{border-bottom:0}
+.spec dt{font-family:var(--mono);font-size:12px;color:var(--soft)}
+.spec dd{margin:0}
+.capability{position:relative;overflow:hidden}
+.capability::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--green)}
+.capability.no::before{background:var(--red)}
+.capability.warn::before{background:var(--yellow)}
+.capability ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.capability li{font-size:14px;color:var(--soft);display:flex;gap:9px}
+.capability li::before{content:"✓";color:var(--green);font-weight:800;flex-shrink:0}
+.capability.no li::before{content:"×";color:var(--red)}
+.capability.warn li::before{content:"!";color:var(--yellow)}
+.decision{display:grid;gap:12px}
+.question{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.question strong{font-size:15px;letter-spacing:-.01em}
+.choice{font-size:13px;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.choice.yes{background:var(--selection)}
+.choice.no{background:var(--wash);color:var(--soft)}
+.answer{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;border-radius:16px;padding:14px 16px;margin-left:34px;background:#181d16;color:var(--paper)}
+.answer.alt{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+.answer strong{font-size:15px}
+.answer span{font-size:12px;color:inherit;opacity:.64}
+.reasons{display:flex;flex-wrap:wrap;gap:8px}
+.reason{border:1px solid var(--rule);border-radius:12px;background:rgba(255,255,255,.72);padding:10px 12px;min-width:150px}
+.reason b{display:block;font-family:var(--mono);font-size:12px;margin-bottom:3px}
+.reason span{font-size:12px;color:var(--soft)}
+.example-strip{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.example{min-height:130px;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:14px}
+.example b{display:block;font-size:13px;margin-bottom:8px}
+.example span{font-size:12px;color:var(--soft)}
+.footer{padding:34px 0 54px;color:var(--soft);font-size:13px}
+.footer a{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+.footer a:hover{text-decoration-color:var(--accent)}
+.caveat{margin-top:18px;border-left:3px solid var(--accent);padding:10px 0 10px 14px;color:var(--soft);font-size:13px;max-width:760px}
+@media (max-width:920px){
+  .grid.two,.grid.three,.demo-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow-arrow{transform:rotate(90deg);height:22px}
+  .section-head{display:block}
+  .section-note{margin-top:10px}
+  .palette-zone{min-height:auto}
+  .example-strip{grid-template-columns:repeat(5,190px)}
+}
+@media (max-width:560px){
+  .hero{padding-top:44px}
+  .question,.answer{grid-template-columns:1fr}
+  .answer{margin-left:14px}
+  .choice{justify-self:start}
+  .spec{grid-template-columns:1fr;gap:2px}
+  section{padding:42px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tab{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="rex-mark">R</span><span>Rex Custom UI / 調査メモの視覚版</span></div>
+    <h1>Custom UI は、<br>「質問つきの action」</h1>
+    <p class="lede">自由な UI toolkit ではありません。Lua の custom action を一度止め、コマンドパレットで <strong>一行入力</strong> または <strong>選択リスト</strong> を出し、答えを受けて続きを実行する仕組みです。</p>
+    <div class="badges">
+      <span class="badge hot">rex.ui.input</span>
+      <span class="badge hot">rex.ui.pick</span>
+      <span class="badge">timeout 300秒 / 最大3600秒</span>
+      <span class="badge">items 最大2,000件</span>
+      <span class="badge">control API revision 17+</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>何が起きるか</h2>
+      <p class="section-note">ポイントは、質問中でも Rex 全体は止まらず、複数のアプリへ同時に聞けることです。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="num">01</span>
+        <h3>action が始まる</h3>
+        <p>key、palette、CLI、API から custom action が呼ばれます。</p>
+        <div class="lua"><span class="kw">local</span> answer, why =
+  rex.ui.<span class="fn">pick</span>{
+    title = <span class="str">"Open project"</span>
+}</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step highlight">
+        <span class="num">02</span>
+        <h3>palette で質問</h3>
+        <p><code>input</code> か <code>pick</code> を出し、この action だけ答えを待ちます。回答時間は action の time limit に入りません。</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step dark">
+        <span class="num">03</span>
+        <h3>接続中のアプリ全てへ</h3>
+        <p>Mac・ほかのデバイスなど、prompt を表示できるアプリに同時に出ます。</p>
+        <div class="mini-apps"><span class="device first">Mac</span><span class="device">iPhone</span><span class="device">別のMac</span></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="num">04</span>
+        <h3>最初の回答が勝つ</h3>
+        <p>1つ答えると他は閉じます。どこか1つでキャンセルすると全体がキャンセルです。</p>
+        <span class="result-chip">action が答えを受けて再開</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>2 つの primitive</h2>
+      <p class="section-note">左のパレットは概念図です。タブを押すと input / pick / multiple / allow_other の違いを見られます。</p>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <div class="tabs" role="tablist" aria-label="prompt type">
+          <button class="tab active" data-mode="input">input</button>
+          <button class="tab" data-mode="pick">pick</button>
+          <button class="tab" data-mode="multiple">multiple</button>
+          <button class="tab" data-mode="other">allow_other</button>
+        </div>
+        <div class="palette-zone">
+          <div class="palette" id="palette"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>共通の形</h3>
+        <p style="margin-bottom:14px">どちらも <code>title</code> が必須で、答えがあれば値、なければ <code>nil, reason</code> が返ります。</p>
+        <dl class="spec-list">
+          <div class="spec"><dt>title</dt><dd>質問の名前。必須。空一覧の説明にも使えます。</dd></div>
+          <div class="spec"><dt>placeholder</dt><dd>空欄のヒント。pick では filter 欄のヒントです。</dd></div>
+          <div class="spec"><dt>value</dt><dd>初期文字列。pick では filter の初期値。前回値を入れて Enter 連打に近づけられます。</dd></div>
+          <div class="spec"><dt>confirm</dt><dd>確定行のラベル。省略時は <code>Use "…"</code>。</dd></div>
+          <div class="spec"><dt>timeout</dt><dd>既定 300 秒、最大 3,600 秒。</dd></div>
+          <div class="spec"><dt>items</dt><dd>pick だけ。最大 2,000 件。id は必須かつ一意で、title / subtitle / icon / detail / selected を持てます。</dd></div>
+          <div class="spec"><dt>multiple</dt><dd>複数選択。結果は items の順の id list。空 list も有効です。</dd></div>
+          <div class="spec"><dt>allow_other</dt><dd>一覧外の文字列を <code>{ text = "..." }</code> で返します。multiple と併用できません。</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>できること / できないこと</h2>
+      <p class="section-note">強みは「短い質問を action に埋め込むこと」、弱みは「画面そのものを作れないこと」です。</p>
+    </div>
+    <div class="grid three">
+      <div class="card capability">
+        <h3>得意</h3>
+        <ul>
+          <li>branch 名、検索語、短い指示の入力</li>
+          <li>project / worktree / PR / model の選択</li>
+          <li>削除や stage の複数選択確認</li>
+          <li>動的に集めた候補での多段ウィザード</li>
+          <li>optional args による CI・script の無人実行</li>
+          <li>回答後に terminal へ write、window / split / floating layer を開く</li>
+        </ul>
+      </div>
+      <div class="card capability warn">
+        <h3>工夫が要る</h3>
+        <ul>
+          <li>入力中の即時検証はできない → 回答後に validate して再入力 loop</li>
+          <li>単一選択に正式 preselect はない → value で filter を絞る</li>
+          <li>2,000 件を超える一覧 → 先に input で絞る、またはページング</li>
+          <li>空一覧の説明 → title か OK だけの item に寄せる</li>
+          <li>id の衝突 → <code>\0new</code> のような sentinel id</li>
+        </ul>
+      </div>
+      <div class="card capability no">
+        <h3>向かない</h3>
+        <ul>
+          <li>自由なレイアウト、色、画像、独自 widget</li>
+          <li>複数行本文や長文編集</li>
+          <li>パスワード用の隠し入力（公式 field なし）</li>
+          <li>幅の広い一覧、プレビュー、streaming</li>
+          <li>複数選択と自由入力の同時指定</li>
+          <li>key 直 bind / pcall 越し / rex.invoke からの質問</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>どれを選ぶか</h2>
+      <p class="section-note">迷ったら、まず小さく rex.ui で作り、足りない部分だけ分けます。</p>
+    </div>
+    <div class="decision">
+      <div class="question"><strong>短い確認や、数百件までの選択？</strong><span class="choice yes">YES → rex.ui</span><span class="choice no">NO ↓</span></div>
+      <div class="answer"><strong>rex.ui.input / pick</strong><span>実装が短く、key / palette / CLI で同じ action を使える</span><span class="choice yes">第一候補</span></div>
+      <div class="question"><strong>幅・プレビュー・streaming・複雑なキー操作が要る？</strong><span class="choice yes">YES → floating layer</span><span class="choice no">NO ↓</span></div>
+      <div class="answer alt"><strong>floating terminal layer</strong><span>fzf や専用 TUI。結果は callback action に渡す</span><span class="choice yes">wide picker</span></div>
+      <div class="question"><strong>Rex 以外のアプリや別デバイスに prompt を実装したい？</strong><span class="choice yes">YES → control API</span><span class="choice no">NO ↓</span></div>
+      <div class="answer alt"><strong>control API</strong><span>client_prompt_requested を受け、client.reply で返す</span><span class="choice yes">独自 client</span></div>
+      <div class="question"><strong>token や password を入れたい？</strong><span class="choice yes">YES → rex.ui を使わない</span><span class="choice no">NO</span></div>
+      <div class="answer"><strong>OS keychain / 1Password CLI / secure prompt</strong><span>rex.ui.input に隠し入力はない</span><span class="choice yes">別仕組み</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>失敗の読み方</h2>
+      <p class="section-note">正常なキャンセルと実装ミスを分けます。呼び出しの誤りは Lua error、回答なしは <code>nil, reason</code> です。</p>
+    </div>
+    <div class="reasons">
+      <div class="reason"><b>cancelled</b><span>人が閉じた。静かに中断</span></div>
+      <div class="reason"><b>timeout</b><span>時間内に回答なし</span></div>
+      <div class="reason"><b>no_client</b><span>表示できるアプリがいない</span></div>
+      <div class="reason"><b>unsupported</b><span>アプリ側が未対応</span></div>
+      <div class="reason"><b>busy</b><span>全部のアプリが別の prompt 表示中</span></div>
+      <div class="reason"><b>failed</b><span>その他。文言ではなく reason で分岐</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>実例ではこう使われている</h2>
+      <p class="section-note">公開実装とこの dotfiles の共通パターンです。</p>
+    </div>
+    <div class="example-strip">
+      <div class="example"><b>rex-projects</b><span>project → worktree → base を連続で選ぶ簡易ウィザード</span></div>
+      <div class="example"><b>rex-config</b><span>issue・branch・worktree・agent を Enter 中心で選ぶ 6 問</span></div>
+      <div class="example"><b>rex-open-url</b><span>URL が多すぎるとき、先に input で絞ってから pick</span></div>
+      <div class="example"><b>rexplain</b><span>選択は palette、結果は floating layer に streaming</span></div>
+      <div class="example"><b>この dotfiles</b><span>短い選択は rex.ui、長い一覧は wide floating picker</span></div>
+    </div>
+    <div class="caveat">バージョン要件には注意：公式は control API revision 17、実装例には revision 18 要求、ローカル環境は revision 19。実装では版数を決め打ちせず、<code>rex.ui</code> の有無と失敗 reason を見るのが安全です。</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>出典: <a href="https://www.superlogical.com/rex/docs/customize/custom-ui">Rex Docs / Custom UI</a>・<a href="https://www.superlogical.com/rex/docs/customize/actions">Custom Actions</a>・<a href="https://www.superlogical.com/rex/docs/reference/api">Server API Methods</a>・公開 GitHub 実装・このリポジトリの調査メモ <a href="./rex-custom-ui-2026-11-27.md">rex-custom-ui-2026-11-27.md</a></div>
+  </div>
+</footer>
+
+<script>
+const palette = document.getElementById('palette');
+const modes = {
+  input: `
+    <div class="p-field"><span class="p-chip">New branch</span><span class="p-value">feature/<span class="caret"></span></span></div>
+    <div class="p-list"><div class="p-row selected"><span class="p-title">Create branch</span><span class="p-key">↩</span></div></div>`,
+  pick: `
+    <div class="p-field"><span class="p-chip">Open project</span><span class="p-value">rex<span class="caret"></span></span></div>
+    <div class="p-list">
+      <div class="p-row sub selected"><span class="p-icon">▣</span><span class="p-text"><span class="p-title">rex</span><span class="p-sub">~/Apps/rex</span></span><span class="p-detail">git</span></div>
+      <div class="p-row sub"><span class="p-icon">▣</span><span class="p-text"><span class="p-title">rex-app</span><span class="p-sub">~/Apps/rex-app</span></span><span class="p-detail"></span></div>
+      <div class="p-row"><span class="p-icon">＋</span><span class="p-title">Open another folder…</span></div>
+    </div>`,
+  multiple: `
+    <div class="p-field"><span class="p-chip">Stage files</span><span class="p-value">docs<span class="caret"></span></span></div>
+    <div class="p-list">
+      <div class="p-row sub selected"><span class="p-icon">□</span><span class="p-text"><span class="p-title">README.md</span><span class="p-sub">document</span></span><span class="p-detail">??</span><span class="p-check">✓</span></div>
+      <div class="p-row sub"><span class="p-icon">□</span><span class="p-text"><span class="p-title">notes.md</span><span class="p-sub">docs</span></span><span class="p-detail">??</span><span class="p-check">✓</span></div>
+    </div>
+    <div class="p-footer"><span class="p-confirm">Stage</span><span>2 selected</span><span>⌘↩</span></div>`,
+  other: `
+    <div class="p-field"><span class="p-chip">Favourite fruit</span><span class="p-value">Yuzu<span class="caret"></span></span></div>
+    <div class="p-list">
+      <div class="p-row"><span class="p-title">Apple</span></div>
+      <div class="p-row"><span class="p-title">Banana</span></div>
+      <div class="p-row selected"><span class="p-title">Use “Yuzu”</span><span class="p-key">↩</span></div>
+    </div>`
+};
+function render(mode){ palette.innerHTML = modes[mode]; }
+document.querySelectorAll('.tab').forEach((button)=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach((b)=>b.classList.remove('active'));
+    button.classList.add('active');
+    render(button.dataset.mode);
+  });
+});
+render('input');
+</script>
+</body>
+</html>
