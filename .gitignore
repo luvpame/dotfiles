@@ -33,3 +33,5 @@ config/fish/functions/*
 !config/fish/functions/tre.fish
 
 config/tmux/plugins/
+
+*.tsuzuri/
