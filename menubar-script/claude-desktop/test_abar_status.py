@@ -13,6 +13,52 @@ abar_status = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(abar_status)
 
 
+
+
+def varint(value):
+    encoded = bytearray()
+    while value >= 0x80:
+        encoded.append((value & 0x7F) | 0x80)
+        value >>= 7
+    encoded.append(value)
+    return bytes(encoded)
+
+
+def v8_string(value):
+    raw = value.encode("latin1")
+    return b'"' + varint(len(raw)) + raw
+
+
+def v8_object(pairs):
+    encoded = bytearray(b"o")
+    for key, value in pairs:
+        encoded.extend(v8_string(key))
+        encoded.extend(value)
+    encoded.extend(b"{")
+    encoded.extend(varint(len(pairs)))
+    return bytes(encoded)
+
+
+def v8_dense_array(values):
+    encoded = bytearray(b"A")
+    encoded.extend(varint(len(values)))
+    for value in values:
+        encoded.extend(value)
+    encoded.extend(b"$")
+    encoded.extend(varint(0))
+    encoded.extend(varint(len(values)))
+    return bytes(encoded)
+
+
+def snappy_literals(data):
+    encoded = bytearray(varint(len(data)))
+    for offset in range(0, len(data), 60):
+        chunk = data[offset : offset + 60]
+        encoded.append(((len(chunk) - 1) << 2) | 0)
+        encoded.extend(chunk)
+    return bytes(encoded)
+
+
 def jsonl_line(value):
     return json.dumps(value, separators=(",", ":")).encode()
 
@@ -138,11 +184,105 @@ class AbarStatusTest(unittest.TestCase):
 
         self.assertEqual("project-main", abar_status.project_name(metadata))
 
+    def test_project_summary_extracts_desktop_project_names_and_threads(self):
+        value = {
+            "clientState": {
+                "queries": [
+                    {
+                        "queryKey": [(0, "cc-project-channels"), (1, "org")],
+                        "state": {
+                            "data": [
+                                {"id": "chan_review", "name": "PR Review"},
+                                {"id": "chan_migration", "name": "口コミ移行PJ"},
+                            ]
+                        },
+                    }
+                ]
+            },
+            "conversationUuid": "project:chan_migration",
+            "tree": {
+                "chat": {
+                    "rows": [
+                        {
+                            "id": "row-1",
+                            "has_thread": True,
+                            "in_timeline": True,
+                            "created_at": "2026-12-01T10:00:00Z",
+                            "thread_status": "idle",
+                            "thread_any_session_working": True,
+                            "thread_preview": "working on migration",
+                            "bound_sessions": [
+                                (
+                                    0,
+                                    {
+                                        "id": "cse_1",
+                                        "status_bucket": "completed",
+                                        "title": "移行バッチを直す",
+                                    },
+                                )
+                            ],
+                        }
+                    ]
+                }
+            },
+        }
+
+        summary = abar_status.extract_indexeddb_summary(value)
+        row = summary["transcripts"]["chan_migration"][0]
+        status = abar_status.project_row_status("chan_migration", "口コミ移行PJ", row)
+
+        self.assertEqual("口コミ移行PJ", summary["projects"]["chan_migration"])
+        self.assertEqual("active", status.state)
+        self.assertEqual("移行バッチを直す", status.title)
+
+    def test_project_thread_state_maps_blocked_and_resolved(self):
+        row = {
+            "thread_status": "idle",
+            "working": False,
+            "bound_sessions": [{"status_bucket": "blocked"}],
+        }
+        self.assertEqual("blocked", abar_status.project_thread_state(row))
+
+        row["thread_status"] = "resolved"
+        self.assertEqual("done", abar_status.project_thread_state(row))
+
+    def test_compressed_indexeddb_record_yields_project_transcript(self):
+        row = v8_object(
+            [
+                ("id", v8_string("row-1")),
+                ("has_thread", b"T"),
+                ("thread_status", v8_string("idle")),
+                ("thread_any_session_working", b"T"),
+            ]
+        )
+        rows = v8_dense_array([row])
+        chat = v8_object([("rows", rows)])
+        tree = v8_object([("chat", chat)])
+        transcript = v8_object(
+            [
+                ("conversationUuid", v8_string("project:chan_test")),
+                ("tree", tree),
+            ]
+        )
+        serialized = b"\xff\x10" + transcript
+        payload = b"\xff\x15\xfe" + (b"\x00" * 12) + serialized
+        record = b"prefix" + snappy_literals(payload)
+
+        values = abar_status.values_from_serialized_record(record)
+
+        self.assertTrue(
+            any(
+                value.get("conversationUuid") == "project:chan_test"
+                and value["tree"]["chat"]["rows"][0]["thread_any_session_working"] is True
+                for value in values
+            )
+        )
+
     def test_render_lists_project_states_in_header(self):
         sessions = [
             abar_status.SessionStatus(
                 session_id="1",
-                project="project-b",
+                project="PR Review",
                 title="finished task",
                 state="done",
                 detail="done",
@@ -150,7 +290,7 @@ class AbarStatusTest(unittest.TestCase):
             ),
             abar_status.SessionStatus(
                 session_id="2",
-                project="project-a",
+                project="口コミ移行PJ",
                 title="waiting task",
                 state="blocked",
                 detail="waiting",
@@ -162,9 +302,9 @@ class AbarStatusTest(unittest.TestCase):
         header = output.splitlines()[0]
 
         self.assertIn("\uec82", header)
-        self.assertIn("project-a: 指示待ち", header)
-        self.assertIn("project-b: 完了", header)
-        self.assertLess(header.index("project-a"), header.index("project-b"))
+        self.assertIn("口コミ移行PJ: 指示待ち", header)
+        self.assertIn("PR Review: 完了", header)
+        self.assertLess(header.index("口コミ移行PJ"), header.index("PR Review"))
         self.assertIn(" │ ", header)
         self.assertIn("color=#D97757", header)
         self.assertIn("finished task", output)
