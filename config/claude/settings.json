@@ -152,6 +152,12 @@
         "source": "github",
         "repo": "obsidianmd/obsidian-skills"
       }
+    },
+    "yomiyasu": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/nanaism/yomiyasu.git"
+      }
     }
   },
   "outputStyle": "Concise",
