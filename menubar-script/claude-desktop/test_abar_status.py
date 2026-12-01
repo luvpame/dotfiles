@@ -78,7 +78,7 @@ class AbarStatusTest(unittest.TestCase):
 
         self.assertEqual("done", status.state)
 
-    def test_collect_groups_scheduled_runs_to_latest_session(self):
+    def test_collect_excludes_scheduled_runs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             session_dir = root / "sessions" / "account" / "org"
@@ -123,23 +123,52 @@ class AbarStatusTest(unittest.TestCase):
                 cache_file=root / "cache.json",
             )
 
-            self.assertEqual(1, len(sessions))
-            self.assertEqual("review", sessions[0].state)
-            self.assertEqual("hourly-task", sessions[0].title)
+            self.assertEqual([], sessions)
 
-    def test_render_prioritizes_attention_states_over_done_count(self):
+    def test_project_name_prefers_git_common_dir(self):
+        metadata = {
+            "cwd": "/tmp/worktree-branch",
+            "gitAnchors": [
+                {
+                    "gitRoot": "/tmp/worktree-branch",
+                    "commonDir": "/tmp/project-main/.git",
+                }
+            ],
+        }
+
+        self.assertEqual("project-main", abar_status.project_name(metadata))
+
+    def test_render_lists_project_states_in_header(self):
         sessions = [
-            abar_status.SessionStatus("1", "running task", "active", "", 1),
-            abar_status.SessionStatus("2", "finished task", "done", "done", 1),
+            abar_status.SessionStatus(
+                session_id="1",
+                project="project-b",
+                title="finished task",
+                state="done",
+                detail="done",
+                updated_ms=1,
+            ),
+            abar_status.SessionStatus(
+                session_id="2",
+                project="project-a",
+                title="waiting task",
+                state="blocked",
+                detail="waiting",
+                updated_ms=2,
+            ),
         ]
 
         output = abar_status.render_xbar(sessions)
         header = output.splitlines()[0]
 
-        self.assertIn("●1", header)
-        self.assertNotIn("✓", header)
-        self.assertIn("running task", output)
+        self.assertIn("\uec82", header)
+        self.assertIn("project-a: 指示待ち", header)
+        self.assertIn("project-b: 完了", header)
+        self.assertLess(header.index("project-a"), header.index("project-b"))
+        self.assertIn(" │ ", header)
+        self.assertIn("color=#D97757", header)
         self.assertIn("finished task", output)
+        self.assertIn("waiting task", output)
 
 
 if __name__ == "__main__":

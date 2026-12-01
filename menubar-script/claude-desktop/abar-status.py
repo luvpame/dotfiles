@@ -6,12 +6,13 @@ import os
 import re
 import sys
 import time
-from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
 TERMINAL_SYSTEM_SUBTYPES = {"away_summary", "stop_hook_summary", "turn_duration"}
+CLAUDE_ICON = "\uec82"
+CLAUDE_COLOR = "#D97757"
 ACTIVE_STATES = {"active", "starting"}
 STATE_ORDER = {
     "active": 0,
@@ -24,19 +25,20 @@ STATE_ORDER = {
     "unknown": 6,
 }
 STATE_STYLE = {
-    "active": ("●", "#4aa8ff", "running"),
-    "starting": ("●", "#4aa8ff", "starting"),
-    "error": ("!", "#ff5f57", "error"),
-    "blocked": ("◆", "#ff9f43", "needs input"),
-    "review": ("◈", "#c678dd", "review ready"),
-    "interrupted": ("×", "#e0af68", "interrupted"),
-    "done": ("✓", "#9ece6a", "done"),
-    "unknown": ("?", "#8b949e", "unknown"),
+    "active": ("●", "#4aa8ff", "実行中"),
+    "starting": ("●", "#4aa8ff", "開始中"),
+    "error": ("!", "#ff5f57", "エラー"),
+    "blocked": ("◆", "#ff9f43", "指示待ち"),
+    "review": ("◈", "#c678dd", "レビュー"),
+    "interrupted": ("×", "#e0af68", "中断"),
+    "done": ("✓", "#9ece6a", "完了"),
+    "unknown": ("?", "#8b949e", "不明"),
 }
 
 @dataclass(frozen=True)
 class SessionStatus:
     session_id: str
+    project: str
     title: str
     state: str
     detail: str
@@ -132,6 +134,31 @@ def numeric_ms(value):
     return value if isinstance(value, (int, float)) else 0
 
 
+def project_name(metadata):
+    git_anchors = metadata.get("gitAnchors")
+    if isinstance(git_anchors, list):
+        for anchor in git_anchors:
+            if not isinstance(anchor, dict):
+                continue
+            common_dir = anchor.get("commonDir")
+            if isinstance(common_dir, str) and common_dir.endswith("/.git"):
+                name = Path(common_dir).parent.name
+                if name:
+                    return compact_text(name, limit=24)
+            git_root = anchor.get("gitRoot")
+            if isinstance(git_root, str):
+                name = Path(git_root).name
+                if name:
+                    return compact_text(name, limit=24)
+    for key in ("cwd", "originCwd"):
+        cwd = metadata.get(key)
+        if isinstance(cwd, str):
+            name = Path(cwd).name
+            if name:
+                return compact_text(name, limit=24)
+    return "unknown"
+
+
 def terminal_state(post_turn_summary):
     category = post_turn_summary.get("status_category") if post_turn_summary else None
     if category in {"blocked", "need_input"}:
@@ -209,6 +236,7 @@ def classify_session(metadata, transcript_path, now):
         updated_ms = max(updated_ms, int(transcript_mtime * 1000))
     return SessionStatus(
         session_id=metadata.get("sessionId") or "",
+        project=project_name(metadata),
         title=compact_text(metadata.get("title") or "Untitled", limit=42),
         state=state,
         detail=detail,
@@ -272,6 +300,8 @@ def summarize_metadata(metadata):
         "cliSessionId",
         "unarchivedCliSessionId",
         "cwd",
+        "originCwd",
+        "gitAnchors",
         "error",
         "errorAt",
         "completedTurns",
@@ -297,7 +327,7 @@ def load_metadata_cache(path):
     if path is None:
         return {}
     data = read_json(path)
-    if not data or data.get("version") != 2 or not isinstance(data.get("entries"), dict):
+    if not data or data.get("version") != 3 or not isinstance(data.get("entries"), dict):
         return {}
     return data["entries"]
 
@@ -309,18 +339,11 @@ def write_metadata_cache(path, entries):
         path.parent.mkdir(parents=True, exist_ok=True)
         temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
         with temporary.open("w", encoding="utf-8") as file:
-            json.dump({"version": 2, "entries": entries}, file, separators=(",", ":"))
+            json.dump({"version": 3, "entries": entries}, file, separators=(",", ":"))
         os.chmod(temporary, 0o600)
         os.replace(temporary, path)
     except OSError:
         pass
-
-
-def session_group_key(metadata, status):
-    scheduled_task_id = metadata.get("scheduledTaskId")
-    if isinstance(scheduled_task_id, str) and scheduled_task_id:
-        return f"task:{scheduled_task_id}"
-    return f"session:{status.session_id or status.title}"
 
 
 def collect_sessions(session_root, transcript_root, now=None, window_hours=12, cache_file=None):
@@ -372,10 +395,10 @@ def collect_sessions(session_root, transcript_root, now=None, window_hours=12, c
         if next_entry != cached:
             cache_dirty = True
 
-        if metadata.get("isArchived") is True:
+        if metadata.get("isArchived") is True or metadata.get("scheduledTaskId"):
             continue
         status = classify_session(metadata, transcript_path, now)
-        key = session_group_key(metadata, status)
+        key = f"session:{status.session_id or status.title}"
         previous = groups.get(key)
         if previous is None or status.updated_ms >= previous.updated_ms:
             groups[key] = status
@@ -391,33 +414,29 @@ def collect_sessions(session_root, transcript_root, now=None, window_hours=12, c
     )
 
 
-def display_state(state):
-    return "active" if state in ACTIVE_STATES else state
-
-
-def header_color(counts):
-    for state in ("error", "blocked", "active", "review", "interrupted", "done"):
-        if counts.get(state):
-            return STATE_STYLE[state][1]
-    return STATE_STYLE["unknown"][1]
+def project_statuses(sessions):
+    best = {}
+    for session in sessions:
+        rank = (STATE_ORDER.get(session.state, 99), -session.updated_ms)
+        current = best.get(session.project)
+        if current is None or rank < (STATE_ORDER.get(current.state, 99), -current.updated_ms):
+            best[session.project] = session
+    return sorted(
+        best.values(),
+        key=lambda session: (STATE_ORDER.get(session.state, 99), -session.updated_ms, session.project),
+    )
 
 
 def render_xbar(sessions):
     if not sessions:
         return ""
 
-    counts = Counter(display_state(session.state) for session in sessions)
     parts = []
-    for state in ("active", "blocked", "review", "error", "interrupted"):
-        count = counts.get(state, 0)
-        if count:
-            parts.append(f"{STATE_STYLE[state][0]}{count}")
-    if not parts and counts.get("done"):
-        parts.append(f"{STATE_STYLE['done'][0]}{counts['done']}")
-    if not parts:
-        parts.append(f"{STATE_STYLE['unknown'][0]}{len(sessions)}")
+    for session in project_statuses(sessions):
+        label = STATE_STYLE.get(session.state, STATE_STYLE["unknown"])[2]
+        parts.append(f"{session.project}: {label}")
 
-    lines = [f"Claude {' '.join(parts)} | color={header_color(counts)}", "---"]
+    lines = [f"{CLAUDE_ICON} {' │ '.join(parts)} | color={CLAUDE_COLOR}", "---"]
     for session in sessions[:12]:
         icon, color, label = STATE_STYLE.get(session.state, STATE_STYLE["unknown"])
         updated = ""
