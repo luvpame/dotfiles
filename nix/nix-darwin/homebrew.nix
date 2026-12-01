@@ -71,6 +71,7 @@ let
     "luvpame/dotfiles-local/rex-beta"
     "luvpame/dotfiles-local/mozkey"
     "tactile"
+    "ghostvm"
 
     ### Fonts
     "font-plemol-jp-nf"
