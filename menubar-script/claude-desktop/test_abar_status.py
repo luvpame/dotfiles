@@ -124,6 +124,30 @@ class AbarStatusTest(unittest.TestCase):
 
         self.assertEqual("done", status.state)
 
+    def test_focused_completion_is_read(self):
+        now = time.time()
+        metadata = {
+            "sessionId": "local_test",
+            "title": "finished task",
+            "postTurnSummary": {
+                "status_category": "completed",
+                "status_detail": "done",
+            },
+            "lastFocusedAt": int((now - 10) * 1000),
+            "lastTurnEdgeAt": int((now - 20) * 1000),
+            "lastActivityAt": int((now - 20) * 1000),
+        }
+
+        status = abar_status.classify_session(metadata, None, now)
+
+        self.assertEqual("done", status.state)
+        self.assertTrue(status.read)
+
+        metadata["lastFocusedAt"] = int((now - 30) * 1000)
+        status = abar_status.classify_session(metadata, None, now)
+
+        self.assertFalse(status.read)
+
     def test_collect_excludes_scheduled_runs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -211,6 +235,7 @@ class AbarStatusTest(unittest.TestCase):
                             "thread_status": "idle",
                             "thread_any_session_working": True,
                             "thread_preview": "working on migration",
+                            "has_unread": False,
                             "bound_sessions": [
                                 (
                                     0,
@@ -234,6 +259,7 @@ class AbarStatusTest(unittest.TestCase):
         self.assertEqual("口コミ移行PJ", summary["projects"]["chan_migration"])
         self.assertEqual("active", status.state)
         self.assertEqual("移行バッチを直す", status.title)
+        self.assertTrue(status.read)
 
     def test_project_thread_state_maps_blocked_and_resolved(self):
         row = {
@@ -309,6 +335,82 @@ class AbarStatusTest(unittest.TestCase):
         self.assertIn("color=#D97757", header)
         self.assertIn("finished task", output)
         self.assertIn("waiting task", output)
+
+    def test_render_keeps_attention_states_in_header(self):
+        sessions = [
+            abar_status.SessionStatus(
+                session_id=state,
+                project=f"{state} project",
+                title=f"{state} task",
+                state=state,
+                detail=state,
+                updated_ms=1,
+            )
+            for state in ("error", "review")
+        ]
+
+        header = abar_status.render_xbar(sessions).splitlines()[0]
+
+        self.assertIn("error project: エラー", header)
+        self.assertIn("review project: レビュー", header)
+
+    def test_render_hides_inactive_projects_from_header_only(self):
+        sessions = [
+            abar_status.SessionStatus(
+                session_id="1",
+                project="Active Project",
+                title="running task",
+                state="active",
+                detail="running",
+                updated_ms=2,
+            ),
+            abar_status.SessionStatus(
+                session_id="2",
+                project="Waiting Project",
+                title="waiting task",
+                state="blocked",
+                detail="waiting",
+                updated_ms=1,
+            ),
+        ]
+
+        output = abar_status.render_xbar(sessions)
+        header = output.splitlines()[0]
+
+        self.assertIn("Waiting Project: 指示待ち", header)
+        self.assertNotIn("Active Project", header)
+        self.assertIn("running task", output)
+
+    def test_render_hides_read_done_and_empty_when_nothing_is_visible(self):
+        sessions = [
+            abar_status.SessionStatus(
+                session_id="1",
+                project="Read Project",
+                title="read task",
+                state="done",
+                detail="done",
+                updated_ms=1,
+                read=True,
+            )
+        ]
+
+        self.assertEqual("", abar_status.render_xbar(sessions))
+
+    def test_project_row_read_comes_from_has_unread(self):
+        row = {
+            "thread_status": "idle",
+            "has_unread": False,
+            "bound_sessions": [{"status_bucket": "completed"}],
+        }
+
+        self.assertTrue(
+            abar_status.project_row_status("chan_test", "Project", row).read
+        )
+
+        row["has_unread"] = True
+        self.assertFalse(
+            abar_status.project_row_status("chan_test", "Project", row).read
+        )
 
 
 if __name__ == "__main__":

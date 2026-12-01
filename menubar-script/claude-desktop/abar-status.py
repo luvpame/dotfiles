@@ -15,6 +15,7 @@ TERMINAL_SYSTEM_SUBTYPES = {"away_summary", "stop_hook_summary", "turn_duration"
 CLAUDE_ICON = "\uec82"
 CLAUDE_COLOR = "#D97757"
 ACTIVE_STATES = {"active", "starting"}
+HEADER_STATES = {"error", "blocked", "review", "done"}
 STATE_ORDER = {
     "active": 0,
     "starting": 0,
@@ -44,6 +45,7 @@ class SessionStatus:
     state: str
     detail: str
     updated_ms: int
+    read: bool = False
 
 
 def project_dir_name(cwd):
@@ -181,6 +183,24 @@ def terminal_detail(post_turn_summary, state):
     return compact_text(post_turn_summary.get("status_detail"))
 
 
+def local_session_read(metadata, state):
+    if state == "error":
+        transition_ms = max(
+            numeric_ms(metadata.get("errorAt")),
+            numeric_ms(metadata.get("lastTurnEdgeAt")),
+        )
+    else:
+        transition_ms = max(
+            numeric_ms(metadata.get("lastTurnEdgeAt")),
+            numeric_ms(metadata.get("lastActivityAt")),
+            numeric_ms(metadata.get("createdAt")),
+        )
+    return (
+        transition_ms > 0
+        and numeric_ms(metadata.get("lastFocusedAt")) > transition_ms
+    )
+
+
 def classify_session(metadata, transcript_path, now):
     post_turn_summary = metadata.get("postTurnSummary")
     if not isinstance(post_turn_summary, dict):
@@ -242,6 +262,7 @@ def classify_session(metadata, transcript_path, now):
         state=state,
         detail=detail,
         updated_ms=int(updated_ms),
+        read=local_session_read(metadata, state),
     )
 
 
@@ -684,6 +705,9 @@ def summarize_project_row(row):
         "preview": compact_text(row.get("thread_preview"), limit=120),
         "has_thread": row.get("has_thread") is True,
         "in_timeline": row.get("in_timeline") is not False,
+        "has_unread": (
+            row.get("has_unread") if isinstance(row.get("has_unread"), bool) else None
+        ),
         "bound_sessions": bound_sessions,
     }
 
@@ -761,7 +785,7 @@ def load_project_cache(path):
     if path is None:
         return {}
     data = read_json(path)
-    if not data or data.get("version") != 4 or not isinstance(data.get("entries"), dict):
+    if not data or data.get("version") != 5 or not isinstance(data.get("entries"), dict):
         return {}
     return data["entries"]
 
@@ -773,7 +797,7 @@ def write_project_cache(path, entries):
         path.parent.mkdir(parents=True, exist_ok=True)
         temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
         with temporary.open("w", encoding="utf-8") as file:
-            json.dump({"version": 4, "entries": entries}, file, separators=(",", ":"))
+            json.dump({"version": 5, "entries": entries}, file, separators=(",", ":"))
         os.chmod(temporary, 0o600)
         os.replace(temporary, path)
     except OSError:
@@ -824,6 +848,7 @@ def project_row_status(channel_id, project_name_value, row):
         state=state,
         detail=row.get("preview") or "",
         updated_ms=updated_ms,
+        read=row.get("has_unread") is False,
     )
 
 
@@ -1037,6 +1062,10 @@ def collect_sessions(session_root, transcript_root, now=None, window_hours=12, c
     )
 
 
+def shows_in_header(session):
+    return session.state in HEADER_STATES and not session.read
+
+
 def project_statuses(sessions):
     best = {}
     for session in sessions:
@@ -1055,9 +1084,13 @@ def render_xbar(sessions):
         return ""
 
     parts = []
-    for session in project_statuses(sessions):
+    for session in project_statuses(
+        [session for session in sessions if shows_in_header(session)]
+    ):
         label = STATE_STYLE.get(session.state, STATE_STYLE["unknown"])[2]
         parts.append(f"{session.project}: {label}")
+    if not parts:
+        return ""
 
     lines = [f"{CLAUDE_ICON} {' │ '.join(parts)} | color={CLAUDE_COLOR}", "---"]
     for session in sessions[:12]:
