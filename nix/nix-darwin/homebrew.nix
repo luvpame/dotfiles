@@ -102,6 +102,7 @@ let
     "sequel-ace"
     "linear"
     "tactile"
+    "ghostvm"
 
     ### Fonts
     "font-plemol-jp-nf"
