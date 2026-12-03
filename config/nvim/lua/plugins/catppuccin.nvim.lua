@@ -10,14 +10,24 @@ return {
     float = {
       transparent = true,
     },
+    auto_integrations = false,
     integrations = {
+      blink_cmp = true,
+      diffview = true,
+      fidget = true,
+      gitsigns = true,
+      lsp_trouble = true,
+      mini = true,
+      navic = true,
       noice = true,
+      nvim_surround = true,
+      octo = true,
       snacks = {
         enabled = true,
         indent_scope_color = "lavender",
       },
-      treesitter = true,
-      trouble = true,
+      treesitter_context = true,
+      which_key = true,
     },
   },
   config = function(_, opts)
