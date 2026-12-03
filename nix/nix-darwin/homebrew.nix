@@ -79,6 +79,7 @@ let
     "crisp"
     "thebrowsercompany-dia"
     "spotify"
+    "status-trio"
     "azookey"
     "a-bar"
     "keycastr"
