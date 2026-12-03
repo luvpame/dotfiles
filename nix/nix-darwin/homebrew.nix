@@ -51,6 +51,7 @@ let
     "crisp"
     "thebrowsercompany-dia"
     "spotify"
+    "status-trio"
     "azookey"
     "keycastr"
     "yetanotherbrowser/tap/yab"
