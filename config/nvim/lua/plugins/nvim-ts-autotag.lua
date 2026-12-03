@@ -1,7 +1,7 @@
 -- nvim-ts-autotag で HTML/JSX/TSX タグの自動補完とリネームを有効化します。
 return {
   "windwp/nvim-ts-autotag",
-  event = { "BufReadPre", "BufNewFile" },
+  ft = { "html", "javascript", "javascriptreact", "markdown", "typescript", "typescriptreact" },
   dependencies = {
     "nvim-treesitter/nvim-treesitter",
   },

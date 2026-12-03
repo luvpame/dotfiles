@@ -5,7 +5,9 @@ vim.g.maplocalleader = "\\"
 
 vim.keymap.set("i", "jj", "<Esc>", { desc = "インサートモードを抜ける" })
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR><Esc>", { desc = "検索ハイライトを消す", silent = true })
-vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "コードアクション" })
+vim.keymap.set({ "n", "x" }, "<leader>ca", function()
+  vim.lsp.buf.code_action()
+end, { desc = "コードアクション" })
 
 local delete_register_mappings = {
   d = { '"dd', "削除を d レジスタへ保存" },

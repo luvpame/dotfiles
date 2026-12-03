@@ -6,7 +6,7 @@ return {
   opts = {
     signcolumn = true,
     signs_staged_enable = true,
-    current_line_blame = true,
+    current_line_blame = false,
     word_diff = false,
     preview_config = {
       style = "minimal",
