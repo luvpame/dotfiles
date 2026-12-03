@@ -124,11 +124,11 @@
     "claude-code-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1796166064,
-        "narHash": "sha256-v5FdIYnU0+jdEnhC9ej69kM2nltUW6K37i94YuIvugc=",
+        "lastModified": 1796260483,
+        "narHash": "sha256-Ixh/jfnWMy0d9nm2plXFb87EhFs5leX2hdBF8NiMVPM=",
         "owner": "ryoppippi",
         "repo": "claude-code-overlay",
-        "rev": "990109826b4a7ffb56636583b354d2eda83282f7",
+        "rev": "79cbfc4aaf5abec15ef3e60be0632772f51d1fbf",
         "type": "github"
       },
       "original": {
@@ -309,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796186815,
-        "narHash": "sha256-lMvbpRIdHubqp/tL0YuTwtmKrP+RI0tlgXGk5A4evwQ=",
+        "lastModified": 1796276223,
+        "narHash": "sha256-7LcIVLzqZSy87qEXgUq4BEq4KWw0OYbQWkZa2UiTElk=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "69158493e0ffd71fe108432e9a5e7796cc17826e",
+        "rev": "ff699b9e4a93791f9c843338f162b39f666d5bd0",
         "type": "github"
       },
       "original": {
@@ -561,11 +561,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796052521,
-        "narHash": "sha256-bUJQB423DC26pCIu4+DcBunRJwoyz7GZxKD/k/NKUjg=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "19160084b0cc42000496021458929aa1b5c34f81",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
