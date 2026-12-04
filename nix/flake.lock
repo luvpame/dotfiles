@@ -124,11 +124,11 @@
     "claude-code-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1796260483,
-        "narHash": "sha256-Ixh/jfnWMy0d9nm2plXFb87EhFs5leX2hdBF8NiMVPM=",
+        "lastModified": 1796324476,
+        "narHash": "sha256-gOhfV/cttHbSAfHn+LRhYUX1FF5BD87TSJNYjFG6XGI=",
         "owner": "ryoppippi",
         "repo": "claude-code-overlay",
-        "rev": "79cbfc4aaf5abec15ef3e60be0632772f51d1fbf",
+        "rev": "33eef134b7d97d353818f8c83ccf2ad04c1246e0",
         "type": "github"
       },
       "original": {
@@ -159,11 +159,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795876133,
-        "narHash": "sha256-G2okrJIMlNfBU0NVcdooha2NhZlVKItiQwl0BoceYhs=",
+        "lastModified": 1796320121,
+        "narHash": "sha256-1a4ccDZhfQ+OrvlkRWmofDuST26o6rgbG6xDtPBkvt4=",
         "ref": "refs/heads/main",
-        "rev": "e583f3519e77498c995bb541930fa9502553a6b3",
-        "revCount": 1084,
+        "rev": "ab5e87c097fd54aed091cf0bfd7f11e0adfe7b4f",
+        "revCount": 1091,
         "type": "git",
         "url": "https://github.com/tomasz-tomczyk/crit.git"
       },
@@ -309,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276223,
-        "narHash": "sha256-7LcIVLzqZSy87qEXgUq4BEq4KWw0OYbQWkZa2UiTElk=",
+        "lastModified": 1796367208,
+        "narHash": "sha256-gBksuDRrAGbVAaaumiKyxVP6szxUq0UsonQJzMuxU2A=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "ff699b9e4a93791f9c843338f162b39f666d5bd0",
+        "rev": "bcfdd9471eba4324e24b8f64bd96dd7b14c50809",
         "type": "github"
       },
       "original": {
@@ -473,11 +473,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796097184,
-        "narHash": "sha256-ODt8fCTzG7Ijfja5S9j9Ea9Gle0XJrbeVRwuCG58ut8=",
+        "lastModified": 1796352728,
+        "narHash": "sha256-WCJhx2FSyKfD6WUafVV0uQdMSzxHh6deihCY1P5zvRg=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "1722c669c27ac41528d73e4933f4bbede026f34b",
+        "rev": "577bc862f3874459327c8b4cdf40c276c7e3f496",
         "type": "github"
       },
       "original": {
