@@ -12,6 +12,7 @@
   "appearance": {
     "theme": "system",
     "animations": true,
+    "iconStyle": "system",
     "interfaceSize": "larger",
     "compactMode": true,
     "compactBarCommands": [],
@@ -388,6 +389,8 @@
     "webSearch": true,
     "choices": true,
     "expandsReasoning": false,
+    "usageMenuBar": false,
+    "usageAlerts": true,
     "systemPrompt": "いついかなる時も必ず日本語で回答すること。",
     "systemPromptEnabled": true,
     "retentionDays": 7,
@@ -402,13 +405,13 @@
   },
   "dictation": {
     "mode": "pushToTalk",
-    "shortcut": "hyper+d",
+    "shortcut": "left option",
     "playsSounds": true,
     "model": "qwen-0.6b",
     "microphone": null,
     "destination": "both",
     "adaptsCapitalization": true,
-    "liveInsertion": false,
+    "liveInsertion": true,
     "releaseAfterMinutes": 1,
     "language": "Japanese"
   },
@@ -417,6 +420,7 @@
     "scopes": [
       "~"
     ],
+    "includesHiddenFiles": false,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
     "showInLauncher": true,
