@@ -57,7 +57,7 @@ let
     "yetanotherbrowser/tap/yab"
     "steam"
     "highball"
-    "cursor"
+    "grok-build-app"
     "cursor-cli"
     "grok-build"
     "grok-bot"
