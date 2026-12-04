@@ -83,7 +83,7 @@ let
     "azookey"
     "a-bar"
     "keycastr"
-    "cursor"
+    "grok-build-app"
     "cursor-cli"
     "grok-build"
     "devin-cli"
