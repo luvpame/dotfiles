@@ -109,11 +109,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796320121,
-        "narHash": "sha256-1a4ccDZhfQ+OrvlkRWmofDuST26o6rgbG6xDtPBkvt4=",
+        "lastModified": 1796384228,
+        "narHash": "sha256-6LBTnsHqh5CyoTBiDpzm8qMBvfy56FOFYwTUcpTtJJs=",
         "ref": "refs/heads/main",
-        "rev": "ab5e87c097fd54aed091cf0bfd7f11e0adfe7b4f",
-        "revCount": 1091,
+        "rev": "9f652134c319e725bb8ae61718dd49516d06ea0a",
+        "revCount": 1093,
         "type": "git",
         "url": "https://github.com/tomasz-tomczyk/crit.git"
       },
