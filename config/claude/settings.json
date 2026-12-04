@@ -35,6 +35,16 @@
             "statusMessage": "rtk 書き換え中"
           }
         ]
+      },
+      {
+        "matcher": "mcp__claude-artifacts__(guide|publish_files|publish_version|create_from_type|edit_version)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/artifact-skill-guard.py\"",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
