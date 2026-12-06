@@ -73,6 +73,7 @@ let
     "luvpame/dotfiles-local/mozkey"
     "tactile"
     "ghostvm"
+    "tailscale-app"
 
     ### Fonts
     "font-plemol-jp-nf"
