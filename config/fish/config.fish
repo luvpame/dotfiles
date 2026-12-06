@@ -8,3 +8,6 @@ source $config_dir/config.fish
 
 # Added by Devin
 fish_add_path /Users/nasuno.ayumu/.codeium/windsurf/bin
+
+# Added by Devin
+fish_add_path /Users/luvpame/.codeium/windsurf/bin
