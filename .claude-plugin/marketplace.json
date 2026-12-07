@@ -1,11 +1,11 @@
 {
   "name": "luvpame-dotfiles",
-  "description": "Experimental portable skills from dotfiles",
+  "description": "Skills and hooks from dotfiles for Claude Code on the web",
   "owner": { "name": "luvpame" },
   "plugins": [
     {
       "name": "dotfiles",
-      "description": "Experimental portable skills from dotfiles",
+      "description": "Skills and hooks from dotfiles for Claude Code on the web",
       "source": "./config/claude/cloud-skills/plugin"
     }
   ]

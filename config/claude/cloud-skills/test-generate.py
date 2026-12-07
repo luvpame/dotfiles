@@ -22,6 +22,10 @@ class GenerateTest(unittest.TestCase):
         self.target = self.root / "plugin/SKILL.md"
         self.target.parent.mkdir()
         self.target.write_text("old\n")
+        (self.root / "config/claude/hooks").mkdir(parents=True)
+        self.skills_nix = self.root / "nix/nix-darwin/home-manager/skills.nix"
+        self.skills_nix.parent.mkdir(parents=True)
+        self.skills_nix.write_text('localSkills = [ "eli33" ];\nskills.enable = [ "animate" ];\n')
         here = mock.patch.multiple(generate, HERE=self.root, ROOT=self.root)
         here.start()
         self.addCleanup(here.stop)
@@ -57,6 +61,13 @@ class GenerateTest(unittest.TestCase):
         cache.mkdir()
         (cache / "module.pyc").write_bytes(b"runtime cache")
         self.assertEqual(self.run_mode("--check"), 0)
+
+    def test_unclassified_skill_stops_generation_before_fetching(self):
+        self.skills_nix.write_text('localSkills = [ "eli33" ];\nskills.enable = [ "animate" "brand-new" ];\n')
+        with self.assertRaisesRegex(ValueError, "brand-new"):
+            self.run_mode()
+        self.build_mock.assert_not_called()
+        self.assertEqual(self.target.read_text(), "old\n")
 
     def test_failed_generation_preserves_existing_bundle(self):
         self.build_mock.side_effect = ValueError("upstream changed")

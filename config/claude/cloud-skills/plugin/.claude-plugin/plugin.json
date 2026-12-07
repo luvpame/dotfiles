@@ -1,7 +1,7 @@
 {
   "name": "dotfiles",
-  "version": "0.0.0-experiment.1d8721bba53e",
-  "description": "Experimental portable skills from dotfiles",
+  "version": "0.0.0-shaf60d1d06daf4",
+  "description": "Skills and hooks from dotfiles for Claude Code on the web",
   "author": {
     "name": "luvpame"
   }
