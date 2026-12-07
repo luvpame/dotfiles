@@ -112,7 +112,8 @@
     "demo-video@demo-video": true,
     "hyperframes@hyperframes": true,
     "lua-lsp@claude-plugins-official": true,
-    "obsidian@obsidian-skills": true
+    "obsidian@obsidian-skills": true,
+    "dotfiles@synced": false
   },
   "extraKnownMarketplaces": {
     "skills": {
