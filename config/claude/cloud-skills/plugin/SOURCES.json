@@ -1,109 +1,190 @@
 {
-  "local": [
-    "eli33",
-    "evidence-code-review",
-    "japanese",
-    "japanese-end-focus"
-  ],
-  "external": {
-    "agent-memory-repo": {
-      "input": "agent-memory-repo",
-      "path": "skills/agent-memory-repo"
+  "skills": {
+    "eli33": "local",
+    "evidence-code-review": "local",
+    "animate": {
+      "input": "emil-skills",
+      "path": "skills/animate"
+    },
+    "animate-expo": {
+      "input": "emil-skills",
+      "path": "skills/animate-expo"
+    },
+    "animation-performance": {
+      "input": "emil-skills",
+      "path": "skills/animation-performance"
+    },
+    "animation-vocabulary": {
+      "input": "emil-skills",
+      "path": "skills/animation-vocabulary"
+    },
+    "apple-design": {
+      "input": "emil-skills",
+      "path": "skills/apple-design"
+    },
+    "ask-sonner": {
+      "input": "emil-skills",
+      "path": "skills/ask-sonner"
+    },
+    "break-ui": {
+      "input": "emil-skills",
+      "path": "skills/break-ui"
+    },
+    "emil-design-eng": {
+      "input": "emil-skills",
+      "path": "skills/emil-design-eng"
+    },
+    "find-animation-opportunities": {
+      "input": "emil-skills",
+      "path": "skills/find-animation-opportunities"
+    },
+    "improve-animations": {
+      "input": "emil-skills",
+      "path": "skills/improve-animations"
+    },
+    "mobile-native": {
+      "input": "emil-skills",
+      "path": "skills/mobile-native"
+    },
+    "pick-ui-library": {
+      "input": "emil-skills",
+      "path": "skills/pick-ui-library"
+    },
+    "prototype": {
+      "input": "emil-skills",
+      "path": "skills/prototype"
+    },
+    "remove-animations": {
+      "input": "emil-skills",
+      "path": "skills/remove-animations"
+    },
+    "review-animations": {
+      "input": "emil-skills",
+      "path": "skills/review-animations"
+    },
+    "write-swift": {
+      "input": "emil-skills",
+      "path": "skills/write-swift"
     },
     "code-simplifier": {
       "input": "anthropic-skills",
       "path": "plugins/code-simplifier/agents/code-simplifier.md"
     },
-    "cognitive-rhythm-writing": {
-      "input": "cognitive-rhythm-writing",
-      "path": "SKILL.md"
-    },
     "empirical-prompt-tuning": {
       "input": "mizchi-skills",
       "path": "empirical-prompt-tuning/SKILL.md"
     },
-    "japanese-tech-writing": {
-      "input": "japanese-tech-writing",
-      "path": "SKILL.md"
-    },
-    "no-ai-slop": {
-      "input": "no-ai-slop",
-      "path": "skills/no-ai-slop"
-    },
     "show-me": {
       "input": "humanlayer-skills",
       "path": "plugins/show-me/skills/show-me/SKILL.md"
+    },
+    "imozuru": {
+      "input": "imozuru",
+      "path": "skills/imozuru"
+    },
+    "modern-web-guidance": {
+      "input": "modern-web-guidance",
+      "path": "skills/modern-web-guidance"
+    },
+    "natural-japanese": {
+      "input": "natural-japanese",
+      "path": "skills/natural-japanese"
+    },
+    "security-audit": {
+      "input": "security-audit-skill",
+      "path": "skills/security-audit"
+    },
+    "tsuzuri": {
+      "input": "tsuzuri",
+      "path": "skills/tsuzuri"
     },
     "yomiyasu": {
       "input": "yomiyasu",
       "path": "skills/yomiyasu"
     }
   },
+  "hooks": [
+    "poteto-mode.sh"
+  ],
   "locked": {
-    "agent-memory-repo": {
-      "lastModified": 1791180818,
-      "narHash": "sha256-OKaA7uqqlBRtZXtygJTGA0F4BH8+VD/vn15xBh1GlgA=",
-      "owner": "AgentMemoryRepo",
-      "repo": "agentmemoryrepo",
-      "rev": "1db04a5735adbc4f2158308f2077fd960e243c04",
-      "type": "github"
-    },
     "anthropic-skills": {
-      "lastModified": 1789340901,
-      "narHash": "sha256-aDBAfdm8zaRIHaMuMPL9tD7cjoy266fribVMAxPC2po=",
+      "lastModified": 1794265172,
+      "narHash": "sha256-EUvehkHApnokNsfBga5leo9sM288HKsUN2jPHZl4fyM=",
       "owner": "anthropics",
       "repo": "claude-plugins-official",
-      "rev": "022b3c274938ddfb9fd928fc582eb9b9ed0f537f",
+      "rev": "ea686bae367e20a4092b2fd4327ffd299bb60f24",
       "type": "github"
     },
-    "cognitive-rhythm-writing": {
-      "lastModified": 1783600534,
-      "narHash": "sha256-Zo3iVnTvVG6IfU9vBf4Zv/bEcKmNKnI2IY1D0uvzkNM=",
-      "ref": "refs/heads/main",
-      "rev": "a3b1e26beced71d582e13314fb6f5b179b023c76",
-      "revCount": 3,
-      "type": "git",
-      "url": "https://gist.github.com/eb2929f13ed19c97188393d297be8432.git"
+    "emil-skills": {
+      "lastModified": 1794226046,
+      "narHash": "sha256-C+d01N8ACWXcd5EGqQndkiQR8VFmOZ/lg6fTKMhWzYc=",
+      "owner": "emilkowalski",
+      "repo": "skills",
+      "rev": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "type": "github"
     },
     "humanlayer-skills": {
-      "lastModified": 1786633530,
-      "narHash": "sha256-lJvu9CGAN/+dzmzck0CodRXn/p7GUkCbfyZxys4nIoU=",
+      "lastModified": 1793567589,
+      "narHash": "sha256-ZuDObFjOFAahsvrxqDbL9FHrMVWx6Lnh5dttdsW+czo=",
       "owner": "humanlayer",
       "repo": "skills",
-      "rev": "3c2629142c5d437428269b1b722b08c0b87f574d",
+      "rev": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
       "type": "github"
     },
-    "japanese-tech-writing": {
-      "lastModified": 1781587188,
-      "narHash": "sha256-+3k6/lvdMCEUEbtWM4O8uyNQhDgNOVXxQgWulzT/eF4=",
-      "ref": "refs/heads/main",
-      "rev": "5ed08e4475365fd233aa0d3ab71c19b87e1a5732",
-      "revCount": 4,
-      "type": "git",
-      "url": "https://gist.github.com/fd287c3133457c4fd8f5601d34aa817d.git"
+    "imozuru": {
+      "lastModified": 1793197058,
+      "narHash": "sha256-LrYzlLo4LYLmgFdQcHjlL3ALP1jbOr+oqTgoAdunWGU=",
+      "owner": "MaryCache",
+      "repo": "imozuru",
+      "rev": "808407e501bc5a1e596655b0a6d62e1f3b20ba1b",
+      "type": "github"
     },
     "mizchi-skills": {
-      "lastModified": 1777041365,
-      "narHash": "sha256-bsqnnK0n/R4Ksc4SajCFG2cPp/PCElPmdv1Zdnmsfq8=",
+      "lastModified": 1792324323,
+      "narHash": "sha256-QYE0a9wYoMPaH+mnWzLx5DjDcuTtWE14fs60kX41fKA=",
       "owner": "mizchi",
       "repo": "skills",
-      "rev": "95b8a50edf0684620c29d09848591de453b99831",
+      "rev": "ab4eb2f7a92a13fb37c225ab427f2f492143ace1",
       "type": "github"
     },
-    "no-ai-slop": {
-      "lastModified": 1788322740,
-      "narHash": "sha256-l/BZaNnPvFKTUN7jVs5p5aEtRvOUbwMElu37cnP+k8E=",
-      "owner": "petergyang",
-      "repo": "no-ai-slop",
-      "rev": "000650b156983f5159695b441477f4e63b25dc85",
+    "modern-web-guidance": {
+      "lastModified": 1794280113,
+      "narHash": "sha256-bqsUEI1yaGy1sd8DBJzG5cOv4Yv0RSYac6e9egqYFJU=",
+      "owner": "GoogleChrome",
+      "repo": "modern-web-guidance",
+      "rev": "4dd968349e54ca45a05dd5c818fb035c9054b022",
+      "type": "github"
+    },
+    "natural-japanese": {
+      "lastModified": 1793968308,
+      "narHash": "sha256-9A0b6zuScFD7L6dfuVYTc/cfcDtveArBIkmfZrLHCcE=",
+      "owner": "coji",
+      "repo": "natural-japanese",
+      "rev": "840bd400cbcb64c8b64d492a144da54fc05776c5",
+      "type": "github"
+    },
+    "security-audit-skill": {
+      "lastModified": 1789414134,
+      "narHash": "sha256-oVVACjotkHvllQGxEP8yWaEt4c3GxT0d909TUM5P3NM=",
+      "owner": "cloudflare",
+      "repo": "security-audit-skill",
+      "rev": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "type": "github"
+    },
+    "tsuzuri": {
+      "lastModified": 1795465964,
+      "narHash": "sha256-AHzPOCLA6ZY9wsF+gFpkG15Xm4qYqW2A8x4VWeKqUwo=",
+      "owner": "MaryCache",
+      "repo": "tsuzuri",
+      "rev": "61e346b5d491b6b25b9b4be28f9496fdfc14789a",
       "type": "github"
     },
     "yomiyasu": {
-      "lastModified": 1791427304,
-      "narHash": "sha256-t/R2QBoktkTpvPcy88U6URKwW6Qz5Fmc2RjZovHZvXk=",
+      "lastModified": 1794341672,
+      "narHash": "sha256-6+CiX3zd2iMUNm6ZlMJ/UVbAAMnm46GpW8aig/SagLg=",
       "owner": "nanaism",
       "repo": "yomiyasu",
-      "rev": "c2ffae670994fec96daef92e0bc219f5c1923113",
+      "rev": "7b212ff2f037953b8c233ae315e5c08e7fc36da6",
       "type": "github"
     }
   }
