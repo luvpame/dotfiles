@@ -28,11 +28,8 @@ let
   brewPackages = [
     ### CLI Applications not available in nixpkgs
     "agent-browser"
-    "fisher"
     "mas" # Mac App Store CLI
-    "im-select"
     "worktrunk"
-    "media-control" # macOS Now Playing metadata
     "roots"
     # `mo` と `mole` は同名バイナリを含むため、必要な link だけ activation で戻す。
     {
@@ -80,8 +77,6 @@ let
     "azookey"
     "a-bar"
     "keycastr"
-    "cursor-cli"
-    "grok-build"
     "devin-cli"
     "devin-desktop"
     "portkiller"
