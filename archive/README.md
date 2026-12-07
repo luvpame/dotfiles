@@ -37,3 +37,12 @@ Codex には `config/codex/AGENTS.md` の遵守事項で同じ規則を渡して
 ```markdown
 - `IN_CAGE=1` のとき、Cage が書き込みを拒否したら意図された境界として扱い、操作を中止して拒否されたパスと理由を報告する。別のコマンドやパスで回避せず、追加の許可が必要ならユーザーへ対象パスを提案する。
 ```
+
+## RTK
+
+`rtk/RTK.md` は Claude Code に RTK の使い方を読み込ませていた補助指示、
+`rtk/rtk-rewrite.sh` は Bash コマンドを RTK 経由へ書き換える PreToolUse hook、
+`rtk/.rtk-hook.sha256` は hook の検証用チェックサムである。
+以前は `config/claude/RTK.md` から `~/.claude/RTK.md` へ Home Manager で配置し、
+hook は `config/claude/hooks` 配下として配布していた。
+RTK 本体は Home Manager の package として導入していた。

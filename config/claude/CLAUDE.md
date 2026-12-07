@@ -30,5 +30,4 @@ Claude が GitHub にレビューコメントを投稿するときは、各コ�
 - エントリには `added` を必ず付け、PR・Notion などの URL があれば `source` に入れる。
 
 @~/agent-memory/MEMORY.md
-@RTK.md
 @pstack-models.md
