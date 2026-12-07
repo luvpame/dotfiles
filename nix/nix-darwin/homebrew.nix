@@ -97,6 +97,7 @@ let
     "sequel-ace"
     "linear"
     "ghostvm"
+    # Yab（ブラウザ）は cask が無く、アプリ自身が更新するので宣言しない。手で入れたまま使う。
 
     ### Fonts
     "font-plemol-jp-nf"
