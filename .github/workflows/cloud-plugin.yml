@@ -1,0 +1,54 @@
+name: Cloud plugin
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "config/agents/skills/**"
+      - "config/claude/hooks/**"
+      - "config/claude/cloud-skills/**"
+      - "nix/flake.nix"
+      - "nix/flake.lock"
+      - "nix/nix-darwin/home-manager/skills.nix"
+      - "nix/nix-darwin/home-manager/skill-patches/**"
+      - ".github/workflows/cloud-plugin.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-plugin
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    name: Regenerate cloud plugin
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Test generator
+        run: python3 config/claude/cloud-skills/test-generate.py
+
+      - name: Generate plugin
+        run: python3 config/claude/cloud-skills/generate.py
+
+      - name: Commit and push plugin
+        run: |
+          if [[ -z "$(git status --porcelain -- config/claude/cloud-skills/plugin)" ]]; then
+            echo "The cloud plugin is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/claude/cloud-skills/plugin
+          git commit -m "chore(claude): クラウド用プラグインを再生成する"
+          # GITHUB_TOKEN の push はワークフローを起動しないので、再生成の連鎖は起きない。
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
