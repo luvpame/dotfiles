@@ -91,8 +91,6 @@
     "code-simplifier@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "ruby-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
     "claude-security@claude-plugins-official": true,
     "mattpocock-skills@mattpocock": true,
     "i-have-adhd@i-have-adhd": true,
@@ -101,9 +99,9 @@
     "pstack@cursor-plugins": true,
     "demo-video@demo-video": true,
     "hyperframes@hyperframes": true,
-    "lua-lsp@claude-plugins-official": true,
     "obsidian@obsidian-skills": true,
-    "dotfiles@synced": false
+    "dotfiles@synced": false,
+    "skill-creator@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "skills": {
