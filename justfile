@@ -41,6 +41,23 @@ alias c := check
 clean:
     nh clean all --keep-since 30d --keep 3
 
+
+lint:
+    python3 script/check-repo-conventions.py --require-tools
+
+test:
+    python3 script/test-repo-conventions.py
+    python3 script/test-issue-tracker.py
+    python3 config/agents/skills/voicevox-tts/scripts/test-synthesize.py
+    python3 config/claude/cloud-skills/test-generate.py
+    bash script/test-dotfiles-switch-guard.sh
+    bash script/test-start-ollama.sh
+
+doctor:
+    bash script/check-dotfiles-doctor.sh
+
+verify: lint test check doctor
+
 # 通常は GitHub Actions が更新して検証した flake.lock を git pull してから switch（j s）する。
 # 定期実行を待たずにローカルで flake input を更新して適用するときだけ update-and-switch（j us）を使う。
 [working-directory("nix")]
