@@ -69,7 +69,6 @@ in
     ov
     guardAndGuide
     inputs.hunk.packages.${system}.default
-    (callPackage ../../pkgs/pique/default.nix { })
     (callPackage ../../pkgs/explainer/default.nix { src = inputs.explainer; })
     (callPackage ../../pkgs/heygen/default.nix { })
     (callPackage ../../pkgs/site2skill/default.nix { })

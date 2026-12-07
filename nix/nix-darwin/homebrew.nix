@@ -52,7 +52,6 @@ let
     "k1LoW/tap" # mo (browser markdown viewer)
     "Jean-Tinland/a-bar" # menubar
     "productdevbook/tap" # portkiller
-    "driceroland/tap" # search
   ];
   trustedTaps = map (name: {
     inherit name;
@@ -77,24 +76,19 @@ let
     "logi-options+"
     "ankerwork"
     "crisp"
-    "thebrowsercompany-dia"
     "spotify"
-    "status-trio"
     "azookey"
     "a-bar"
     "keycastr"
-    "grok-build-app"
     "cursor-cli"
     "grok-build"
     "devin-cli"
     "devin-desktop"
     "portkiller"
     "nani"
-    "wallspace"
     "cap"
     "shottr"
     "firefox"
-    "search"
     "obsidian"
     "orbstack"
     "google-drive"
@@ -102,7 +96,6 @@ let
     "tablepro"
     "sequel-ace"
     "linear"
-    "tactile"
     "ghostvm"
 
     ### Fonts
