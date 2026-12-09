@@ -16,6 +16,7 @@ in
         claude-code = final.callPackage ../pkgs/claude-code/default.nix {
           claudeCodeSource = inputs.claude-code-source;
         };
+        leaf = final.callPackage ../pkgs/leaf/default.nix { };
       })
       (_: prev: {
         # Temporary workaround for statix snapshot tests failing on darwin.

@@ -52,6 +52,7 @@ in
     devenv
     nix-direnv
     lazygit
+    leaf
     openssl
     (yazi.override {
       _7zz = pkgs._7zz-rar;
