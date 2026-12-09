@@ -389,7 +389,7 @@
     "webSearch": true,
     "choices": true,
     "expandsReasoning": false,
-    "usageMenuBar": false,
+    "usageMenuBar": true,
     "usageAlerts": true,
     "systemPrompt": "いついかなる時も必ず日本語で回答すること。",
     "systemPromptEnabled": true,
@@ -545,7 +545,7 @@
     "menuBar": "meetingTitle",
     "menuBarUpcomingEvents": 30,
     "menuBarLinkedEventsOnly": true,
-    "menuBarHidesWhenEmpty": false,
+    "menuBarHidesWhenEmpty": true,
     "hideCurrentEventAfterMinutes": "never",
     "commands": {
       "create-event": {
