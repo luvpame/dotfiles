@@ -9,24 +9,24 @@
   stdenvNoCC,
 }:
 let
-  version = "0.20.0";
+  version = "0.21.0";
 
   targets = {
     aarch64-darwin = {
       target = "aarch64-apple-darwin";
-      hash = "sha256-PY5hlfOe1kdDNSIrQU+FK1NHv4U0d6BU1oNcKthuYxU=";
+      hash = "sha256-2VgLVdtWHE+Dlgw6fSAbVo36CkZpAqojtxl6jEdTBRg=";
     };
     aarch64-linux = {
       target = "aarch64-unknown-linux-gnu";
-      hash = "sha256-cCgRVayisAyx4EZVJZ/V0LgnisIba8Vxvt3Ec74KTDE=";
+      hash = "sha256-qDs28sI64jrfQGBjkZ+ZqiSqUkTD6HVxMC4durxglX0=";
     };
     x86_64-darwin = {
       target = "x86_64-apple-darwin";
-      hash = "sha256-MtF1BKJpZPV3JQPvJr3cpYk2jAnqAdCDHUw1AMgXv5A=";
+      hash = "sha256-+Z5be630KsRb1sQlmdr06lYWAEiGlFfVWjmYBif4DsA=";
     };
     x86_64-linux = {
       target = "x86_64-unknown-linux-gnu";
-      hash = "sha256-uR2ZHkgMNS3hrEM5PgF5Cfz48eRtzRZzwhl/xiFJ9Zo=";
+      hash = "sha256-SsWNlRcTU75WXwApfx2BJzgTi+J7FxKwNY7Gw2neKEg=";
     };
   };
 
@@ -37,8 +37,8 @@ let
   upstreamSrc = fetchFromGitHub {
     owner = "DeepanshuMishraa";
     repo = "leaf";
-    rev = "8531cb8df6c59b230ec7ec8b37c3f2f53adc3c75";
-    hash = "sha256-DVzVJDJn0GaaBLrCzxwBA1Z7VzYZk6tPyTMOF159T0s=";
+    rev = "2fbe5be6136aa4749dea2828522c36e1179c51b3";
+    hash = "sha256-edgkyiINvIX4D4OcvZdyhPWGO3th/7Ur+opLT6ZHynI=";
   };
 in
 stdenvNoCC.mkDerivation {
