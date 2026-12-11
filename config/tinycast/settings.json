@@ -418,13 +418,19 @@
   "fileSearch": {
     "enabled": true,
     "scopes": [
-      "~"
+      "~/Downloads"
     ],
-    "includesHiddenFiles": false,
+    "includesHiddenFiles": true,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
     "showInLauncher": true,
-    "commands": {}
+    "commands": {
+      "search-files": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      }
+    }
   },
   "notes": {
     "enabled": false,
