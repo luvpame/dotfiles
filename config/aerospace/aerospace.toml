@@ -110,10 +110,6 @@ if.app-id = "jp.kiok.nani" # Nani
 run = "layout floating"
 
 [[on-window-detected]]
-if.app-id = "com.openai.chat" # ChatGPT
-run = "layout floating"
-
-[[on-window-detected]]
 if.app-id = "so.cap.desktop" # Cap
 run = "layout floating"
 
