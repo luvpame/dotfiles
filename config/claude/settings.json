@@ -35,6 +35,16 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "^(mcp__.*[Ss]lack.*__slack_(send_message|send_message_draft|schedule_message)|mcp__.*Linear__save_comment|mcp__.*Notion__notion-create-comment|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/narisumasi-guard.py\"",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [

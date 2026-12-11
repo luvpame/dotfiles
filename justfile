@@ -50,6 +50,7 @@ test:
     python3 script/test-issue-tracker.py
     python3 config/agents/skills/voicevox-tts/scripts/test-synthesize.py
     python3 config/claude/cloud-skills/test-generate.py
+    python3 config/claude/test_narisumasi_guard.py
     bash script/test-dotfiles-switch-guard.sh
     bash script/test-start-ollama.sh
 

@@ -6,9 +6,9 @@ dotfiles のスキルとフックを、クラウドのセッション（Claude C
 
 ## 入れるもの・入れないもの
 
-スキル（27件）
+スキル（28件）
 
-- ローカル: eli33、evidence-code-review
+- ローカル: eli33、evidence-code-review、narisumasi
 - emil-skills: animate、animate-expo、animation-performance、animation-vocabulary、apple-design、ask-sonner、break-ui、emil-design-eng、find-animation-opportunities、improve-animations、mobile-native、pick-ui-library、prototype、remove-animations、review-animations、write-swift
 - そのほかの外部: code-simplifier、empirical-prompt-tuning、show-me、imozuru、modern-web-guidance、natural-japanese、security-audit、tsuzuri、yomiyasu
 
@@ -23,6 +23,7 @@ dotfiles のスキルとフックを、クラウドのセッション（Claude C
 フック
 
 - poteto-mode.sh: SessionStart で入れる。クラウド（`CLAUDE_CODE_REMOTE=true`）でだけ動く
+- narisumasi-guard.py: Slack・GitHub・Linear・Notion への投稿の PreToolUse で入れる。クラウドでだけ動く
 - agent-memory-reminder.sh: `~/agent-memory` が要るので入れない
 - artifact-skill-guard.py: ローカルの claude-artifacts MCP と frontend-design に頼り、呼び出しを止め続けうるので入れない
 - desktop-worktree-setup.sh: Claude desktop 専用なので入れない

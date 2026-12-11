@@ -24,6 +24,7 @@ EMIL = "emil-skills"
 SKILLS = {
     "eli33": LOCAL,
     "evidence-code-review": LOCAL,
+    "narisumasi": LOCAL,
     **{name: (EMIL, f"skills/{name}") for name in (
         "animate", "animate-expo", "animation-performance", "animation-vocabulary",
         "apple-design", "ask-sonner", "break-ui", "emil-design-eng",
@@ -54,6 +55,7 @@ HOOKS = {
     "agent-memory-reminder.sh": Skip("~/agent-memory が要る"),
     "artifact-skill-guard.py": Skip("ローカルの claude-artifacts MCP と frontend-design に頼り、止め続けうる"),
     "desktop-worktree-setup.sh": Skip("Claude desktop 専用"),
+    "narisumasi-guard.py": ("PreToolUse", "^(mcp__.*[Ss]lack.*__slack_(send_message|send_message_draft|schedule_message)|mcp__.*Linear__save_comment|mcp__.*Notion__notion-create-comment|Bash)$"),
     "rtk-rewrite.sh": Skip("rtk CLI が要る"),
 }
 # スキルフォルダに LICENSE が無いときに同梱する上流のファイル。既定は取得元直下の LICENSE。

@@ -15,6 +15,7 @@ let
     "conventional-commit"
     "eli33"
     "evidence-code-review"
+    "narisumasi"
     "pr-review-assist"
     "voicevox-tts"
   ];
