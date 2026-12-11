@@ -12,7 +12,7 @@
   "appearance": {
     "theme": "system",
     "animations": true,
-    "iconStyle": "system",
+    "iconStyle": "colorful",
     "interfaceSize": "larger",
     "compactMode": true,
     "compactBarCommands": [],
