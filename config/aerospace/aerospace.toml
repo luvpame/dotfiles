@@ -64,8 +64,9 @@ if.app-id = "com.tinyspeck.slackmacgap"
 run = "move-node-to-workspace 2" # Slackをワークスペース2に移動
 
 [[on-window-detected]]
-if.app-id = "com.superlogical.rex"
-run = ["move-node-to-workspace 3", "layout tiling"] # Rex Betaをワークスペース3に移動
+if.app-id = "com.anthropic.aibo.macOS"
+run = "move-node-to-workspace 3" # ClaudeDuetをワークスペース3に移動
+
 
 [[on-window-detected]]
 if.app-id = "com.linear"
@@ -77,7 +78,11 @@ run = "move-node-to-workspace 5" # Claudeをワークスペース5に移動
 
 [[on-window-detected]]
 if.app-id = "com.sequel-ace.sequel-ace"
-run = "move-node-to-workspace 6"
+run = "move-node-to-workspace 6" # Sequel Ace ワークスペース6に移動
+
+[[on-window-detected]]
+if.app-id = "com.superlogical.rex"
+run = ["layout tiling", "move-node-to-workspace 7"] # Rex Betaをワークスペース7に移動
 
 [[on-window-detected]]
 if.app-id = "com.spotify.client"
@@ -115,10 +120,6 @@ run = "layout floating"
 [[on-window-detected]]
 if.app-id = "cc.ffitch.shottr" # Shottr
 run = "layout floating"
-
-[[on-window-detected]]
-if.app-id = "com.superlogical.rex"
-run = "layout tiling"
 
 # 設定可能な値: (qwerty|dvorak|colemak)
 # 参照: https://nikitabobko.github.io/AeroSpace/guide#key-mapping
