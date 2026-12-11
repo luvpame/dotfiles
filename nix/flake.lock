@@ -159,11 +159,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796849774,
-        "narHash": "sha256-EI20ADIkU7PnxPVCiHV6D4pIev3ab+vWZAfQcML+CCs=",
+        "lastModified": 1796983436,
+        "narHash": "sha256-gwpUA6AJabnwTvYnxtt5g7dWT7W6xP6V21HdoPNdZF0=",
         "ref": "refs/heads/main",
-        "rev": "a8e071071ca52cc2e8c70e08b22c3380ab709713",
-        "revCount": 1105,
+        "rev": "bf12b0b33a522ad7c776373495dd875d32315eb4",
+        "revCount": 1106,
         "type": "git",
         "url": "https://github.com/tomasz-tomczyk/crit.git"
       },
@@ -309,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796938685,
-        "narHash": "sha256-sCcBn6yoziqR9ZBroI/FQIs8qliNzQhQ6nzIkmTAkOQ=",
+        "lastModified": 1796966574,
+        "narHash": "sha256-cDsv44spe1DFFJb9XsGSYySh7eN3/dzFq/emDwMPvLs=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "8cea517a145815f554876fc9217c0ff7aebcca8f",
+        "rev": "01c0a4174bd8fa64a7fec777773f2d56d69b90b5",
         "type": "github"
       },
       "original": {
@@ -561,11 +561,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796739320,
-        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
+        "lastModified": 1796878850,
+        "narHash": "sha256-TlmpqH6o1ciXoNPdBIHY8RT2AiH9EOpE5wBr7PCz4eI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
+        "rev": "aa994752b26810444f71141fd14eb427c0748824",
         "type": "github"
       },
       "original": {
