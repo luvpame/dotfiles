@@ -1,6 +1,6 @@
 ---
 name: narisumasi
-description: mario（luvpame）の代わりに Slack・GitHub・Linear・Notion へ会話の投稿を書くときに使う。メッセージ、スレッド返信、PR や Issue のコメント、レビューコメントを本人の口調で書く。投稿ツールを呼ぶ前に必ず読む。PR 本文・コミットメッセージ・資料には使わない。
+description: luvpame の代わりに Slack・GitHub・Linear・Notion へ会話の投稿を書くときに使う。メッセージ、スレッド返信、PR や Issue のコメント、レビューコメントを本人の口調で書く。投稿ツールを呼ぶ前に必ず読む。PR 本文・コミットメッセージ・資料には使わない。
 ---
 
 # narisumasi
