@@ -124,11 +124,11 @@
     "claude-code-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1796842859,
-        "narHash": "sha256-CRZgwgIMv6m9Hp67x4qEsUHbRFc0m4svzM4pS++Rthk=",
+        "lastModified": 1796932864,
+        "narHash": "sha256-iC/5D9ukxmnHCxMVe3egA51KIzP/3wkY5KlkaYMVWVo=",
         "owner": "ryoppippi",
         "repo": "claude-code-overlay",
-        "rev": "1019c7e69748a5aac682b1fadb23d77ef2fa8729",
+        "rev": "30ceac4ef8f1902d5472bfc25fc42b19688a6cb6",
         "type": "github"
       },
       "original": {
@@ -309,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796881193,
-        "narHash": "sha256-HA9eEo/tplHsuwQDv6E4sZ1ILNUxsFnozH7PPPab2ik=",
+        "lastModified": 1796938685,
+        "narHash": "sha256-sCcBn6yoziqR9ZBroI/FQIs8qliNzQhQ6nzIkmTAkOQ=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "2e0a0b79f05f444683e1dcbbe49758c6888e06d8",
+        "rev": "8cea517a145815f554876fc9217c0ff7aebcca8f",
         "type": "github"
       },
       "original": {
