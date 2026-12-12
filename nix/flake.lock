@@ -124,11 +124,11 @@
     "claude-code-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1796932864,
-        "narHash": "sha256-iC/5D9ukxmnHCxMVe3egA51KIzP/3wkY5KlkaYMVWVo=",
+        "lastModified": 1797015657,
+        "narHash": "sha256-hFgLZ5DwmsBDdhL8HjTaE6Q2rJvrYmpFCCCV0RMbHac=",
         "owner": "ryoppippi",
         "repo": "claude-code-overlay",
-        "rev": "30ceac4ef8f1902d5472bfc25fc42b19688a6cb6",
+        "rev": "47100fe681149ae102aacfd2cb8028371627675d",
         "type": "github"
       },
       "original": {
@@ -309,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796966574,
-        "narHash": "sha256-cDsv44spe1DFFJb9XsGSYySh7eN3/dzFq/emDwMPvLs=",
+        "lastModified": 1797058155,
+        "narHash": "sha256-WwBfAECXsYCnXNr6avSzfXySm++IAF11pqQv+hRm8RY=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "01c0a4174bd8fa64a7fec777773f2d56d69b90b5",
+        "rev": "2abef83cbb03cf3b8525d3555512ac28237ccc2a",
         "type": "github"
       },
       "original": {
@@ -473,11 +473,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796864769,
-        "narHash": "sha256-XcOK2DSuA0mAGNEpVyW9cffzc0SqEN7YtWn+FU0zV3A=",
+        "lastModified": 1797049287,
+        "narHash": "sha256-/yr7V0tJzNGnTlTKwgC9R4iTCGrxPJGntqD9C9vg/Qw=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "6aeca6d08f214472307be8f701f398307e2d0567",
+        "rev": "7204741c725648d4b954553c856139a7569a379f",
         "type": "github"
       },
       "original": {
