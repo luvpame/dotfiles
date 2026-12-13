@@ -68,6 +68,8 @@
       url = "github:modem-dev/hunk/43138ca1b997a1245fa3d2e5523a140f7d456766";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # upstream が検証した依存で package を提供するため、nixpkgs は follow させない。
+    pi.url = "github:earendil-works/pi/stable";
   };
 
   nixConfig = {
