@@ -3,6 +3,7 @@
   "packages": [
     "npm:devin-sub@0.4.0",
     "npm:pi-web-access",
+    "npm:@rwese/pi-question",
     "git:github.com/michael-denyer/pstack-claude"
   ],
   "showHardwareCursor": true,
