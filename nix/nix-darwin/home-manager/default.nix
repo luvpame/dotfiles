@@ -19,7 +19,8 @@ in
       imports = [
         ./packages.nix
         ./files.nix
-        ./devin.nix
+        # devin.nix は archive/devin/home-manager/devin.nix へ退避（2026-12-13）。
+        ./pi.nix
         ./skills.nix
         ./services/agent-browser.nix
         ./services/ollama.nix
