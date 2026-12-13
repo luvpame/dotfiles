@@ -43,6 +43,10 @@ on-mode-changed = []
 # 参照: https://nikitabobko.github.io/AeroSpace/goodies#automation
 
 [[on-window-detected]]
+if.app-id = "com.apple.ScreenContinuity"
+run = "layout tiling"
+
+[[on-window-detected]]
 if.app-id = "com.stengo.DeskPad"
 run = "move-node-to-workspace 1" # DeskPadをワークスペース1に移動
 
