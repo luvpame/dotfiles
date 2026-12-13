@@ -14,6 +14,7 @@ let
   localSkills = [
     "conventional-commit"
     "rex"
+    "voicevox-tts"
   ];
   # eli33 は棚卸しにより archive/agents/skills/eli33 へ退避（2026-11-16）。
   skillsRoot = "${config.home.homeDirectory}/.dotfiles/config/agents/skills";
@@ -138,7 +139,6 @@ in
       "remove-animations"
       "review-animations"
       "security-audit"
-      "tsuzuri"
       "tsuzuri"
       "write-swift"
       "yomiyasu"

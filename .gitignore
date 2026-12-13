@@ -5,7 +5,6 @@ config/git/config.local
 __pycache__/
 *.py[co]
 fish_variables
-config/fish/.env
 nix/result
 .nvimlog
 nvim.log
@@ -24,6 +23,7 @@ config/fish/completions/
 config/fish/conf.d/*
 !config/fish/conf.d/direnv.fish
 !config/fish/conf.d/git_keybindings.fish
+!config/fish/conf.d/load-dotenv.fish
 !config/fish/conf.d/nix.fish
 !config/fish/conf.d/yazi.fish
 config/fish/functions/*
@@ -34,4 +34,7 @@ config/fish/functions/*
 
 config/tmux/plugins/
 
+# Claude Code が Mod の読み込み時に生成する型と tsconfig
+config/claude/mods/*/.claude-plugin/types/
+config/claude/mods/*/tsconfig.json
 *.tsuzuri/

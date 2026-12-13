@@ -59,8 +59,9 @@ if.app-id = "com.openai.codex"
 run = "move-node-to-workspace 1" # Codexをワークスペース1に移動
 
 [[on-window-detected]]
-if.app-id = "com.superlogical.rex"
-run = ["move-node-to-workspace 3", "layout tiling"] # Rex Betaをワークスペース3に移動
+if.app-id = "com.anthropic.aibo.macOS"
+run = "move-node-to-workspace 3" # ClaudeDuetをワークスペース3に移動
+
 
 [[on-window-detected]]
 if.app-id = "com.linear"
@@ -72,7 +73,11 @@ run = "move-node-to-workspace 0" # Spotifyをワークスペース0に移動
 
 [[on-window-detected]]
 if.app-id = "com.sequel-ace.sequel-ace"
-run = "move-node-to-workspace 6"
+run = "move-node-to-workspace 6" # Sequel Ace ワークスペース6に移動
+
+[[on-window-detected]]
+if.app-id = "com.superlogical.rex"
+run = ["layout tiling", "move-node-to-workspace 7"] # Rex Betaをワークスペース7に移動
 
 [[on-window-detected]]
 if.app-id = "com.google.chrome.for.testing"

@@ -11,19 +11,19 @@ NC='\033[0m' # No Color
 
 # Function to print colored messages
 print_error() {
-    echo -e "${RED}Error: $1${NC}" >&2
+    printf '%b\n' "${RED}Error: $1${NC}" >&2
 }
 
 print_success() {
-    echo -e "${GREEN}Success: $1${NC}"
+    printf '%b\n' "${GREEN}Success: $1${NC}"
 }
 
 print_info() {
-    echo -e "${YELLOW}Info: $1${NC}"
+    printf '%b\n' "${YELLOW}Info: $1${NC}"
 }
 
 print_step() {
-    echo -e "${BLUE}Step: $1${NC}"
+    printf '%b\n' "${BLUE}Step: $1${NC}"
 }
 
 # Check if Fish is installed

@@ -523,3 +523,20 @@ rex.bind("resize/down", "pane.resize", { direction = "down" })
 rex.bind("resize/up", "pane.resize", { direction = "up" })
 rex.bind("resize/right", "pane.resize", { direction = "right" })
 rex.bind("resize/enter", "client.mode.exit")
+
+-- leaf の managed block は開いている画面に応じて leaf が書き換えるので、
+-- Git 管理するこのファイルには置かない。plugin だけを読み、常時出せる action を登録する。
+local leaf_plugin = os.getenv("HOME") .. "/.config/rex/plugins/leaf/init.lua"
+local leaf_bin = "/etc/profiles/per-user/"
+  .. (os.getenv("USER") or os.getenv("LOGNAME") or "")
+  .. "/bin/leaf"
+local leaf_plugin_file = io.open(leaf_plugin, "r")
+if leaf_plugin_file then
+  leaf_plugin_file:close()
+  dofile(leaf_plugin).setup({
+    bin = { leaf_bin },
+    path = command_path_prefix(),
+  })
+else
+  rex.log("warn", "leaf plugin is not installed; run just switch")
+end

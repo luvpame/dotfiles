@@ -24,6 +24,7 @@ in
     "tinycast/settings.json".source = oos "${configRoot}/tinycast/settings.json";
     "rex/init.lua".source = oos "${configRoot}/rex/init.lua";
     "rex/scripts".source = oos "${configRoot}/rex/scripts";
+    "rex/plugins/leaf/init.lua".source = "${pkgs.leaf}/share/rex/plugins/leaf/init.lua";
     # cage: archive/cage へ退避
 
     # Runtime stateを含むHunkの親directory linkはT24でfile単位へ分割する。
@@ -51,11 +52,6 @@ in
       source = oos "${configRoot}/zsh/.zshrc";
       force = true;
     };
-    ".codex/agents".source = oos "${configRoot}/codex/agents";
-    ".codex/hooks".source = oos "${configRoot}/codex/hooks";
-    ".codex/hooks.json".source = oos "${configRoot}/codex/hooks.json";
-    ".codex/AGENTS.md".source = oos "${configRoot}/codex/AGENTS.md";
-    ".codex/config.toml".source = oos "${configRoot}/codex/config.toml";
     ".agents/.skill-lock.json".source = oos "${configRoot}/agents/.skill-lock.json";
     ".agent-browser/config.json".source = oos "${configRoot}/agent-browser/config.json";
     # Grok の設定保存は葉のシンボリックリンクを辿り、リポジトリのファイルを書き換える。

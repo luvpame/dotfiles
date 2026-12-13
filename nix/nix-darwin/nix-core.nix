@@ -12,6 +12,9 @@ in
   nixpkgs = {
     config.allowUnfree = true;
     overlays = [
+      (final: _: {
+        leaf = final.callPackage ../pkgs/leaf/default.nix { };
+      })
       (_: prev: {
         # Temporary workaround for statix snapshot tests failing on darwin.
         statix = prev.statix.overrideAttrs (_: {

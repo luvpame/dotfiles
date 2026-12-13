@@ -12,7 +12,7 @@
   "appearance": {
     "theme": "system",
     "animations": true,
-    "iconStyle": "system",
+    "iconStyle": "colorful",
     "interfaceSize": "larger",
     "compactMode": true,
     "compactBarCommands": [],
@@ -389,7 +389,7 @@
     "webSearch": true,
     "choices": true,
     "expandsReasoning": false,
-    "usageMenuBar": false,
+    "usageMenuBar": true,
     "usageAlerts": true,
     "systemPrompt": "いついかなる時も必ず日本語で回答すること。",
     "systemPromptEnabled": true,
@@ -418,13 +418,19 @@
   "fileSearch": {
     "enabled": true,
     "scopes": [
-      "~"
+      "~/Downloads"
     ],
-    "includesHiddenFiles": false,
+    "includesHiddenFiles": true,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
     "showInLauncher": true,
-    "commands": {}
+    "commands": {
+      "search-files": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      }
+    }
   },
   "notes": {
     "enabled": false,
@@ -545,7 +551,7 @@
     "menuBar": "meetingTitle",
     "menuBarUpcomingEvents": 30,
     "menuBarLinkedEventsOnly": true,
-    "menuBarHidesWhenEmpty": false,
+    "menuBarHidesWhenEmpty": true,
     "hideCurrentEventAfterMinutes": "never",
     "commands": {
       "create-event": {

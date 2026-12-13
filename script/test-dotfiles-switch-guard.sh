@@ -4,7 +4,7 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repo_root="$(cd "$script_dir/../../../.." && pwd)"
+repo_root="$(cd "$script_dir/.." && pwd)"
 evidence="${EVIDENCE:-$repo_root/.state/verify-dotfiles/evidence/switch-guard}"
 temps="$repo_root/.state/verify-dotfiles/temps"
 mkdir -p "$evidence" "$temps"

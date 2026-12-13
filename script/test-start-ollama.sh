@@ -17,7 +17,7 @@ open() { printf '%s\n' "$*" >>"$test_dir/calls"; }
 export -f launchctl pgrep pkill sleep open
 
 launcher="$(cd "$(dirname "$0")" && pwd)/start-ollama.sh"
-expected=$'setenv OLLAMA_ORIGINS chrome-extension://bpoadfkcbjbfhfodiogcnhhhpibjhbnh\n-g -a Ollama'
+expected=$'setenv OLLAMA_ORIGINS chrome-extension://bpoadfkcbjbfhfodiogcnhhhpibjhbnh,chrome-extension://gcnajhebohnllhhogomhmkndgfehaipo\n-g -a Ollama'
 
 bash "$launcher"
 [[ "$(cat "$test_dir/calls")" == "$expected" ]]
@@ -34,6 +34,6 @@ if bash "$launcher" 2>"$test_dir/error"; then
     printf '%s\n' 'Expected failure when Ollama cannot exit.' >&2
     exit 1
 fi
-[[ "$(cat "$test_dir/calls")" == 'setenv OLLAMA_ORIGINS chrome-extension://bpoadfkcbjbfhfodiogcnhhhpibjhbnh' ]]
+[[ "$(cat "$test_dir/calls")" == 'setenv OLLAMA_ORIGINS chrome-extension://bpoadfkcbjbfhfodiogcnhhhpibjhbnh,chrome-extension://gcnajhebohnllhhogomhmkndgfehaipo' ]]
 [[ -s "$test_dir/error" ]]
 printf '%s\n' 'PASS: stopped, running, and unresponsive Ollama'
