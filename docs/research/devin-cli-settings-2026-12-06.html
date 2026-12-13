@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Devin CLI v3000.16.16 の設定項目、設定ファイル、環境変数、実行時フラグを網羅した日本語カタログ">
+  <title>Devin CLI 設定カタログ v3000.16.16</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6f3;
+      --surface: rgba(255, 255, 252, 0.94);
+      --surface-strong: #fffffc;
+      --surface-muted: #e9ede7;
+      --surface-code: #eef1ed;
+      --text: #1e2923;
+      --muted: #647068;
+      --line: #cbd4cc;
+      --accent: #176349;
+      --accent-strong: #0e4936;
+      --accent-soft: #dcefe5;
+      --warning: #8a5f13;
+      --warning-soft: #f4e7c7;
+      --danger: #9f3f37;
+      --focus: #1b7b5b;
+      --shadow: 0 20px 60px rgba(29, 45, 36, 0.09);
+      --radius: 18px;
+      --target-size: 24px;
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101713;
+        --surface: rgba(24, 33, 28, 0.95);
+        --surface-strong: #1a241e;
+        --surface-muted: #223027;
+        --surface-code: #18231d;
+        --text: #eef4ef;
+        --muted: #a9b7ad;
+        --line: #3a4a40;
+        --accent: #78d8ad;
+        --accent-strong: #a7e9ca;
+        --accent-soft: #203d30;
+        --warning: #e9c36f;
+        --warning-soft: #443719;
+        --danger: #ff9e95;
+        --focus: #83deb7;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 1rem;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 34rem),
+        linear-gradient(180deg, color-mix(in srgb, var(--surface-muted) 42%, transparent), transparent 34rem),
+        var(--bg);
+      line-height: 1.72;
+      overflow-wrap: break-word;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    input[type="search"] {
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--focus) 65%, transparent);
+      outline-offset: 3px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      line-height: 1.22;
+      text-wrap: balance;
+    }
+
+    p,
+    li {
+      text-wrap: pretty;
+    }
+
+    code,
+    kbd,
+    pre {
+      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    code {
+      padding: 0.08em 0.32em;
+      border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      border-radius: 0.35em;
+      background: var(--surface-code);
+      font-size: 0.91em;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 1rem 0 0;
+      padding: 1rem;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: var(--surface-code);
+      line-height: 1.55;
+    }
+
+    pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: 0.86rem;
+    }
+
+    a {
+      color: var(--accent-strong);
+      text-underline-offset: 0.18em;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+      gap: 1.25rem;
+      width: min(1320px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1rem 0 5rem;
+    }
+
+    .hero {
+      grid-column: 1 / -1;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 10px);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.55rem;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 16ch;
+      margin: 0;
+      font-size: clamp(2.25rem, 1.5rem + 3vw, 4.8rem);
+      letter-spacing: -0.055em;
+    }
+
+    .lead {
+      max-width: 68rem;
+      margin: 1.15rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--target-size);
+      padding: 0.24rem 0.72rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-strong);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .pill--accent {
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .pill--warning {
+      border-color: color-mix(in srgb, var(--warning) 42%, var(--line));
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .toc {
+      position: sticky;
+      top: 1rem;
+      align-self: start;
+      max-height: calc(100vh - 2rem);
+      overflow: auto;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgba(29, 45, 36, 0.05);
+    }
+
+    .toc h2 {
+      margin: 0 0 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .toc search {
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+
+    .toc label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .toc input[type="search"] {
+      width: 100%;
+      min-height: var(--target-size);
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: var(--surface-strong);
+    }
+
+    .search-status {
+      min-height: 1.4em;
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .toc nav ul {
+      display: grid;
+      gap: 0.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .toc nav a {
+      display: flex;
+      align-items: center;
+      min-height: var(--target-size);
+      padding: 0.38rem 0.5rem;
+      border-radius: 0.55rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+
+    .toc nav a:hover,
+    .toc nav a:focus-visible {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .section {
+      margin-bottom: 1.25rem;
+      padding: clamp(1rem, 2.5vw, 1.8rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 12px 34px rgba(29, 45, 36, 0.045);
+    }
+
+    .section > h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.45rem, 1.25rem + 0.7vw, 2rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section > h2 .section-number {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section > p:first-of-type {
+      max-width: 74rem;
+      color: var(--muted);
+    }
+
+    .group {
+      margin-top: 1.15rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    }
+
+    .group h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.12rem;
+    }
+
+    .group h4 {
+      margin: 1rem 0 0.35rem;
+      font-size: 0.98rem;
+    }
+
+    .group > p {
+      color: var(--muted);
+    }
+
+    .note,
+    .warning {
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+      border-radius: 0.85rem;
+      background: var(--accent-soft);
+    }
+
+    .warning {
+      border-color: color-mix(in srgb, var(--warning) 42%, var(--line));
+      background: var(--warning-soft);
+    }
+
+    .note p,
+    .warning p {
+      margin: 0;
+    }
+
+    .table-wrapper {
+      max-inline-size: 100%;
+      margin: 0.8rem 0 1rem;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: var(--surface-strong);
+      container-type: inline-size;
+    }
+
+    table {
+      width: 100%;
+      min-width: 46rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+      line-height: 1.58;
+    }
+
+    caption {
+      padding: 0.8rem 0.95rem 0.35rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 750;
+      text-align: left;
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 3;
+    }
+
+    thead th {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-muted);
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      text-align: left;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.74rem 0.85rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 62%, transparent);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 2;
+      min-width: 13rem;
+      background: var(--surface-strong);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    tbody td {
+      color: var(--muted);
+    }
+
+    tbody td:first-of-type {
+      color: var(--text);
+    }
+
+    .settings-table {
+      --label-2: "型・値";
+      --label-3: "既定";
+      --label-4: "説明";
+    }
+
+    .file-table {
+      --label-2: "用途";
+      --label-3: "共有";
+      --label-4: "補足";
+    }
+
+    .hook-table {
+      --label-2: "発火タイミング";
+      --label-3: "主な入力";
+      --label-4: "用途";
+    }
+
+    .env-table {
+      --label-2: "種別";
+      --label-3: "相当設定";
+      --label-4: "説明";
+    }
+
+    .flag-table {
+      --label-2: "環境変数";
+      --label-3: "対応設定";
+      --label-4: "説明";
+    }
+
+    @container (width < 38rem) {
+      table,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      table {
+        min-width: 0;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        border-top: 1px solid var(--line);
+      }
+
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        inset-inline-start: auto;
+        z-index: 2;
+        min-width: 0;
+        border-bottom-color: color-mix(in srgb, var(--line) 45%, transparent);
+        background: var(--surface-muted);
+      }
+
+      tbody td {
+        border-bottom: 0;
+        padding-block: 0.45rem;
+      }
+
+      tbody td::before {
+        display: block;
+        margin-bottom: 0.12rem;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      tbody td:nth-child(2)::before {
+        content: var(--label-2);
+      }
+
+      tbody td:nth-child(3)::before {
+        content: var(--label-3);
+      }
+
+      tbody td:nth-child(4)::before {
+        content: var(--label-4);
+      }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .card {
+      min-height: 100%;
+      padding: 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 0.95rem;
+      background: var(--surface-strong);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--accent-strong);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    dl.compact {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.45rem 1rem;
+      margin: 0.8rem 0;
+    }
+
+    dl.compact dt {
+      font-weight: 750;
+    }
+
+    dl.compact dd {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    details {
+      margin: 0.85rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+      background: var(--surface-strong);
+    }
+
+    summary {
+      min-height: var(--target-size);
+      padding: 0.75rem 0.95rem;
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    details[open] summary {
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 64%, transparent);
+    }
+
+    details > div {
+      padding: 0.9rem 0.95rem 1rem;
+    }
+
+    .source-list {
+      padding-left: 1.1rem;
+    }
+
+    .source-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .empty-state {
+      padding: 2rem;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    @media (width < 56rem) {
+      .shell {
+        display: block;
+        width: min(100% - 1rem, 70rem);
+      }
+
+      .hero {
+        margin-top: 0.5rem;
+      }
+
+      .toc {
+        position: static;
+        max-height: none;
+        margin: 1rem 0;
+      }
+
+      .toc nav ul {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .toc,
+      .footer {
+        display: none;
+      }
+
+      .shell {
+        display: block;
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      .section {
+        border: 0;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .section {
+        margin-bottom: 0;
+        border-top: 1px solid #ccc;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <p class="eyebrow">Devin CLI configuration catalog</p>
+      <h1>Devin CLI 設定カタログ</h1>
+      <p class="lead">
+        Devin CLI v3000.16.16 を対象に、同梱ドキュメント、<code>/config</code> エディタ、changelog を突き合わせて整理した設定項目の一覧です。公式リファレンスに未掲載の新しいキーと、互換目的の古いキーも区別して記載しています。
+      </p>
+      <ul class="hero__meta" aria-label="このドキュメントの対象範囲">
+        <li class="pill pill--accent">v3000.16.16</li>
+        <li class="pill">2026-12-06 調査</li>
+        <li class="pill">/config 表示 36 項目</li>
+        <li class="pill">import 10 種類</li>
+        <li class="pill">hook event 10 種類</li>
+        <li class="pill pill--warning">network filtering は unstable</li>
+      </ul>
+    </header>
+
+    <aside class="toc" aria-label="目次と検索">
+      <h2>目次</h2>
+      <search>
+        <label for="catalog-search">設定名・説明を検索</label>
+        <input type="search" id="catalog-search" placeholder="例: permission_mode, MCP, proxy" autocomplete="off">
+        <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      </search>
+      <nav aria-label="セクション一覧">
+        <ul>
+          <li><a href="#files">1. 設定ファイルと優先順位</a></li>
+          <li><a href="#user-config">2. ユーザー config.json</a></li>
+          <li><a href="#project-config">3. プロジェクト config</a></li>
+          <li><a href="#mcp">4. MCP サーバー</a></li>
+          <li><a href="#hooks">5. hooks</a></li>
+          <li><a href="#extensibility">6. plugin / skill / rule</a></li>
+          <li><a href="#enterprise">7. enterprise 設定</a></li>
+          <li><a href="#env">8. 環境変数</a></li>
+          <li><a href="#flags">9. 実行時フラグと UI</a></li>
+          <li><a href="#sources">10. 参照元</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="section" id="files" data-search-section>
+        <h2><span class="section-number">1.</span> 設定ファイルと優先順位</h2>
+        <p>Devin CLI は複数の JSON ファイルを読み、同じ設定を上書きしながら動作します。ユーザー config はコメント付き JSON、<code>system.json</code> だけは厳密な JSON です。</p>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="file-table-caption">
+          <table class="file-table">
+            <caption id="file-table-caption">設定ファイルの配置場所</caption>
+            <thead>
+              <tr><th>ファイル</th><th>用途</th><th>共有</th><th>補足</th></tr>
+            </thead>
+            <tbody>
+              <tr data-search-item>
+                <th scope="row"><code>~/.config/devin/config.json</code></th>
+                <td>ユーザー全体の設定</td>
+                <td>しない</td>
+                <td>Windows では <code>%APPDATA%\devin\config.json</code></td>
+              </tr>
+              <tr data-search-item>
+                <th scope="row"><code>.devin/config.json</code></th>
+                <td>プロジェクト設定</td>
+                <td>コミットして共有</td>
+                <td>使えるキーは限られる</td>
+              </tr>
+              <tr data-search-item>
+                <th scope="row"><code>.devin/config.local.json</code></th>
+                <td>プロジェクト個人設定</td>
+                <td>しない</td>
+                <td>gitignore 相当。個人の権限や上書き向け</td>
+              </tr>
+              <tr data-search-item>
+                <th scope="row"><code>~/.config/devin/mcp_config.json</code></th>
+                <td>ユーザー全体の MCP</td>
+                <td>しない</td>
+                <td>Windows では <code>%APPDATA%\devin\mcp_config.json</code></td>
+              </tr>
+              <tr data-search-item>
+                <th scope="row"><code>.devin/mcp_config.json</code></th>
+                <td>プロジェクト共有の MCP</td>
+                <td>コミットして共有</td>
+                <td>secret は置かない</td>
+              </tr>
+              <tr data-search-item>
+                <th scope="row"><code>.devin/mcp_config.local.json</code></th>
+                <td>プロジェクト個人の MCP</td>
+                <td>しない</td>
+                <td>個人 token や client secret 向け</td>
+              </tr>
+              <tr data-search-item>
+                <th scope="row"><code>system.json</code></th>
+                <td>管理者配布のマシン全体ポリシー</td>
+                <td>MDM で配布</td>
+                <td>厳密な JSON。コメントと trailing comma は不可</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="group">
+          <h3>優先順位</h3>
+          <ol>
+            <li>Organization / Team Settings</li>
+            <li>セッション中の対話的な承認</li>
+            <li><code>.devin/config.local.json</code></li>
+            <li><code>.devin/config.json</code></li>
+            <li>ユーザーの <code>config.json</code></li>
+          </ol>
+          <p>権限ルールはマージされ、上位の <code>deny</code> は下位の <code>allow</code> で解除できません。MCP サーバーは名前単位で上位が上書きし、hooks は全階層のものが実行されます。</p>
+          <p>プロジェクトルートは <code>.git</code> または <code>.jj</code> を上位に探して決まります。ネストした <code>.devin/</code> がある場合は、現在位置に近い側が優先されます。</p>
+        </div>
+      </section>
+
+      <section class="section" id="user-config" data-search-section>
+        <h2><span class="section-number">2.</span> ユーザー <code>config.json</code> の全項目</h2>
+        <p><code>/config</code> で確認できる現行のトップレベル項目は 36 個です。ここでは用途別に分け、エディタに出ない互換キーと内部キーも最後にまとめています。</p>
+
+        <div class="group">
+          <h3>2.1 モデルとエージェント: <code>agent</code></h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="agent-table-caption">
+            <table class="settings-table">
+              <caption id="agent-table-caption">agent セクション</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.model</code></th>
+                  <td>文字列。モデル UID、ファミリー名、エイリアス</td>
+                  <td>チーム/内蔵既定</td>
+                  <td>新しい会話の既定モデル。<code>/model</code>、<code>--model</code>、<code>DEVIN_MODEL</code> でも変更できる。チームの許可リストが優先される。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.subagent_model</code></th>
+                  <td>文字列</td>
+                  <td>未設定</td>
+                  <td><code>subagent_explore</code> と、モデルを持たない custom subagent に使う。<code>subagent_general</code> は親と同じモデル。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.preferred_family_models</code></th>
+                  <td>オブジェクト</td>
+                  <td><code>{}</code></td>
+                  <td>モデルファミリーごとの選択を記憶する。例: <code>{"swe-2-1":"swe-2-1-high"}</code></td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.pinned_models</code></th>
+                  <td>文字列配列</td>
+                  <td><code>[]</code></td>
+                  <td><code>Alt+N</code> で切り替える pinned models。<code>/model</code> で <code>Alt+P</code> を押して編集できる。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.show_history_on_continue</code></th>
+                  <td>boolean</td>
+                  <td><code>true</code></td>
+                  <td><code>devin -c</code> / <code>devin -r</code> で再開したときに過去のメッセージを表示する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.thinking.mode</code></th>
+                  <td><code>stream</code> / <code>show_full_thinking</code></td>
+                  <td><code>stream</code></td>
+                  <td>thinking の表示方法。reasoning level そのものではない。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.compaction_threshold_tokens</code></th>
+                  <td>整数</td>
+                  <td>自動</td>
+                  <td>自動 compaction を始めるトークン数を前倒しする。未設定ならコンテキストウィンドウから計算する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.codex_tools</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td>GPT 系モデルに Codex 形式のツール群を使わせる。shell ベースの読み取り・検索と <code>apply_patch</code> が有効になる。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>agent.verbosity</code></th>
+                  <td><code>0</code> quiet / <code>1</code> compact / <code>2</code> detailed / <code>3</code> verbose</td>
+                  <td><code>1</code></td>
+                  <td>transcript の詳細度。<code>--verbosity</code> または <code>DEVIN_VERBOSITY</code> で一時上書きできる。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>2.2 shell と実行方法</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="runtime-table-caption">
+            <table class="settings-table">
+              <caption id="runtime-table-caption">shell、process、session store</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>shell.setup_complete</code></th>
+                  <td>boolean</td>
+                  <td>未設定</td>
+                  <td>初回セットアップウィザードを完了したか。通常は CLI が自動で書き込む。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>shell.exec_shell</code></th>
+                  <td><code>bash</code> / <code>zsh</code> / <code>fish</code> / <code>pwsh</code></td>
+                  <td>システム既定</td>
+                  <td>エージェントの <code>exec</code> ツールが使う shell。ベータ扱い。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>process_model</code></th>
+                  <td><code>daemon</code> / <code>in-process</code></td>
+                  <td>内蔵既定。現行は daemon 側</td>
+                  <td>ローカルエージェントをバックグラウンドデーモンで動かすか、起動した CLI プロセス内で動かすか。<code>--process-model</code> が優先。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>session_store</code></th>
+                  <td><code>sqlite</code> / <code>files</code></td>
+                  <td><code>sqlite</code></td>
+                  <td>実験的なセッション履歴ストア。<code>DEVIN_SESSION_STORE</code> が優先。ホームが NFS/SMB 上にある場合は <code>files</code> 向け。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>pty_for_noninteractive_exec</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td>非対話コマンドも PTY 経由で実行する。色付き出力が必要なコマンド向け。Unix 系のみ。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>2.3 権限と安全側の動作</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="permission-table-caption">
+            <table class="settings-table">
+              <caption id="permission-table-caption">permission 関連のトップレベル設定</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>permission_mode</code></th>
+                  <td><code>normal</code> / <code>accept-edits</code> / <code>smart</code> / <code>dangerous</code> / <code>autonomous</code></td>
+                  <td><code>null</code> = normal</td>
+                  <td>新しいローカルセッションの初期 permission mode。<code>autonomous</code> は <code>--sandbox</code> が必要。CLI では <code>auto</code>、<code>yolo</code>、<code>bypass</code> のエイリアスも案内される。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>permissions.allow</code></th>
+                  <td>文字列配列</td>
+                  <td><code>[]</code></td>
+                  <td>自動許可するルール。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>permissions.deny</code></th>
+                  <td>文字列配列</td>
+                  <td><code>[]</code></td>
+                  <td>常に拒否するルール。最優先。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>permissions.ask</code></th>
+                  <td>文字列配列</td>
+                  <td><code>[]</code></td>
+                  <td>必ず確認するルール。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>skip_workspace_trust</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td>workspace trust の確認を省略する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>respect_gitignore</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td><code>.gitignore</code> に一致するパスへのツールアクセスを止める。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>subagents_enabled</code></th>
+                  <td>boolean</td>
+                  <td><code>true</code></td>
+                  <td>subagent の利用を許可する。<code>false</code> では <code>run_subagent</code> と <code>read_subagent</code> がなくなる。組織ポリシーが優先。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>disabled_tools</code></th>
+                  <td>文字列配列</td>
+                  <td><code>[]</code></td>
+                  <td>ツール名を指定して無効化する。例: <code>["webfetch","web_search"]</code>。新しいセッションから効く。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>local_tools_approval_mode</code></th>
+                  <td><code>normal</code> / <code>smart</code> / <code>bypass</code></td>
+                  <td>未設定</td>
+                  <td><code>devin connect</code> など Local Hands 接続の権限モード。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>local_tools_bypass_permissions</code><br><code>local_tools_smart_permissions</code></th>
+                  <td>boolean</td>
+                  <td>互換キー</td>
+                  <td>旧 Local Hands 設定。新しく設定するなら <code>local_tools_approval_mode</code> を使う。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>permission matcher</h4>
+          <div class="grid">
+            <div class="card"><strong><code>Read(glob)</code></strong><p>ファイル読み取り。例: <code>Read(src/**)</code></p></div>
+            <div class="card"><strong><code>Write(glob)</code></strong><p>ファイル書き込み。例: <code>Write(tests/**)</code></p></div>
+            <div class="card"><strong><code>Exec(prefix)</code></strong><p>コマンド実行。例: <code>Exec(git status)</code></p></div>
+            <div class="card"><strong><code>Fetch(pattern)</code></strong><p>HTTP fetch。例: <code>Fetch(https://api.github.com/*)</code></p></div>
+            <div class="card"><strong>ツール名</strong><p><code>read</code>, <code>edit</code>, <code>grep</code>, <code>glob</code>, <code>exec</code></p></div>
+            <div class="card"><strong>MCP</strong><p><code>mcp__server__tool</code>, <code>mcp__server__*</code>, <code>mcp__*</code></p></div>
+          </div>
+
+          <details>
+            <summary>permissions の例</summary>
+            <div>
+              <pre role="region" aria-label="permissions の JSON 例" tabindex="0"><code>{
+  "permissions": {
+    "allow": [
+      "Read(src/**)",
+      "Write(tests/**)",
+      "Exec(git status)",
+      "Fetch(https://api.github.com/*)",
+      "mcp__github__list_issues"
+    ],
+    "deny": [
+      "Exec(sudo)",
+      "Write(.env*)"
+    ],
+    "ask": [
+      "exec"
+    ]
+  }
+}</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group">
+          <h3>2.4 sandbox: <code>sandbox</code></h3>
+          <div class="warning"><p>sandbox の network filtering は現行ドキュメントでも unstable と明記されています。利用前にアカウント担当者へ確認してください。</p></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="sandbox-table-caption">
+            <table class="settings-table">
+              <caption id="sandbox-table-caption">sandbox セクション</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>sandbox.allowed_domains</code></th>
+                  <td>文字列配列</td>
+                  <td><code>[]</code></td>
+                  <td>空ならフィルタリングなし。1 件以上ある場合は allowlist モード。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>sandbox.denied_domains</code></th>
+                  <td>文字列配列</td>
+                  <td><code>[]</code></td>
+                  <td>allowlist より優先して拒否する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>sandbox.network_mode</code></th>
+                  <td><code>full</code> / <code>limited</code></td>
+                  <td><code>full</code></td>
+                  <td><code>limited</code> では <code>GET</code> / <code>HEAD</code> / <code>OPTIONS</code> のみ許可する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>sandbox.excluded.allow</code></th>
+                  <td><code>Exec(...)</code> 配列</td>
+                  <td><code>[]</code></td>
+                  <td>sandbox の外で自動実行してよいコマンド。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>sandbox.excluded.ask</code></th>
+                  <td><code>Exec(...)</code> 配列</td>
+                  <td><code>[]</code></td>
+                  <td>承認後に sandbox の外で実行できるコマンド。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>sandbox.excluded.deny</code></th>
+                  <td><code>Exec(...)</code> 配列</td>
+                  <td><code>[]</code></td>
+                  <td>常に sandbox 内に閉じ込めるコマンド。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>ドメイン指定は <code>example.com</code> が apex のみ、<code>*.example.com</code> がサブドメインのみ、<code>**.example.com</code> が apex とサブドメインです。</p>
+        </div>
+
+        <div class="group">
+          <h3>2.5 proxy: <code>proxy</code></h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="proxy-table-caption">
+            <table class="settings-table">
+              <caption id="proxy-table-caption">proxy セクション</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>proxy.mode</code></th>
+                  <td><code>system</code> / <code>manual</code> / <code>off</code></td>
+                  <td><code>system</code></td>
+                  <td><code>system</code> では proxy 環境変数と macOS/Windows の PAC を使う。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>proxy.url</code></th>
+                  <td>URL または null</td>
+                  <td><code>null</code></td>
+                  <td><code>manual</code> 時の proxy URL。<code>http://</code>、<code>https://</code>、<code>socks5://</code> を使える。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>proxy.no_proxy</code></th>
+                  <td>文字列または null</td>
+                  <td><code>null</code></td>
+                  <td>proxy を使わないホストのカンマ区切りリスト。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>proxy.gzip</code></th>
+                  <td>boolean</td>
+                  <td><code>true</code></td>
+                  <td>Devin API への大きなリクエスト本文を gzip するか。proxy が gzip を拒否する環境で <code>false</code> にする。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>管理者が <code>system.json</code> に proxy を設定している場合、ユーザー側にも <code>proxy</code> があると起動時エラーになります。</p>
+        </div>
+
+        <div class="group">
+          <h3>2.6 表示、入力、通知</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ui-table-caption">
+            <table class="settings-table">
+              <caption id="ui-table-caption">UI と入力の設定</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>theme_mode</code></th>
+                  <td><code>light</code> / <code>dark</code> / <code>terminal-dark</code> / <code>terminal-light</code> / <code>nocolor</code> / null</td>
+                  <td>null = 自動</td>
+                  <td>配色テーマ。<code>terminal-*</code> は 16 ANSI 色に合わせる。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>theme_auto_detect</code></th>
+                  <td><code>ask</code> / <code>always</code> / <code>never</code></td>
+                  <td><code>ask</code></td>
+                  <td>起動時のテーマ自動検出の扱い。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>unicode_mode</code></th>
+                  <td><code>auto</code> / <code>unicode</code> / <code>ascii</code></td>
+                  <td><code>auto</code></td>
+                  <td>端末やフォントが Unicode を表示できない場合は <code>ascii</code>。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>show_path</code></th>
+                  <td>boolean</td>
+                  <td><code>true</code></td>
+                  <td>入力欄の上にカレントディレクトリを表示する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>show_hints</code></th>
+                  <td>boolean</td>
+                  <td><code>true</code></td>
+                  <td>ターンの合間に使い方のヒントを表示する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>typewriter</code></th>
+                  <td>boolean</td>
+                  <td><code>true</code></td>
+                  <td>応答をタイプライター風に描画する。<code>false</code> では到着したテキストをすぐ表示する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>notify</code></th>
+                  <td><code>never</code> / <code>smart</code> / <code>always</code></td>
+                  <td>未設定 = smart 相当</td>
+                  <td>完了時や入力待ちの通知。BEL、OSC 9、OSC 777 を使う。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>mouse_capture</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td>マウスクリックやスクロールイベントを取り込む。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>vim_mode</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td>プロンプト入力を Vim キーバインドにする。<code>/vim</code> からも切り替えられる。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>legacy_terminal</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td>VT100 系端末向け。キーボード拡張の検出、OSC、テーマ自動検出を止める。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>disable_osc</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td>OSC シーケンスの出力を止める。ターミナルタイトル、ハイパーリンク、OSC 7501 の状態通知などに関係する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>auto_update</code></th>
+                  <td>boolean</td>
+                  <td>有効</td>
+                  <td>自己管理インストールで新しいバージョンをバックグラウンド取得する。Windsurf など親アプリ同梱版では使われない。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>keymap</code></th>
+                  <td>オブジェクト</td>
+                  <td><code>{}</code></td>
+                  <td><code>context -&gt; action -&gt; key spec</code> のキーバインド上書き。<code>/shortcuts</code> からも編集できる。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details>
+            <summary>keymap の例</summary>
+            <div>
+              <pre role="region" aria-label="keymap の JSON 例" tabindex="0"><code>{
+  "keymap": {
+    "global": {
+      "clear_screen": "ctrl-shift-k",
+      "history_search": ["ctrl-r", "f5"],
+      "feedback_up": []
+    },
+    "editor": {
+      "insert_newline": ["shift-enter", "alt-enter", "ctrl-j"]
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group">
+          <h3>2.7 ファイル補完、生成物、import</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="file-access-caption">
+            <table class="settings-table">
+              <caption id="file-access-caption">ファイルと生成物の設定</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>include_gitignored_files</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td><code>@</code> 補完に gitignore 済みファイルを含める。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>attribution</code></th>
+                  <td>boolean</td>
+                  <td><code>true</code></td>
+                  <td>コミットと PR に <code>Generated with [Devin]</code> と <code>Co-Authored-By</code> を付ける。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>skip_home_directory_warning</code></th>
+                  <td>boolean</td>
+                  <td><code>false</code></td>
+                  <td>ホームディレクトリで起動したときの警告を出さない。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4><code>read_config_from</code></h4>
+          <p>すべて既定で有効です。<code>false</code> にするとその import を止めます。<code>null</code> は有効扱いです。</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="import-table-caption">
+            <table class="settings-table">
+              <caption id="import-table-caption">他ツール設定の import</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item><th scope="row"><code>agents_standard</code></th><td>boolean/null</td><td><code>true</code></td><td><code>AGENTS.md</code>、<code>AGENTS.local.md</code>、<code>AGENT.md</code>、<code>.windsurfrules</code></td></tr>
+                <tr data-search-item><th scope="row"><code>cursor</code></th><td>boolean/null</td><td><code>true</code></td><td>Cursor の rules と MCP</td></tr>
+                <tr data-search-item><th scope="row"><code>windsurf</code></th><td>boolean/null</td><td><code>true</code></td><td>Windsurf の rules、skills、MCP</td></tr>
+                <tr data-search-item><th scope="row"><code>claude</code></th><td>boolean/null</td><td><code>true</code></td><td>Claude Code の rules、skills、MCP、hooks</td></tr>
+                <tr data-search-item><th scope="row"><code>copilot</code></th><td>boolean/null</td><td><code>true</code></td><td>GitHub Copilot の skills</td></tr>
+                <tr data-search-item><th scope="row"><code>codex</code></th><td>boolean/null</td><td><code>true</code></td><td>Codex の skills</td></tr>
+                <tr data-search-item><th scope="row"><code>kiro</code></th><td>boolean/null</td><td><code>true</code></td><td>Kiro の skills</td></tr>
+                <tr data-search-item><th scope="row"><code>opencode</code></th><td>boolean/null</td><td><code>true</code></td><td>OpenCode の MCP</td></tr>
+                <tr data-search-item><th scope="row"><code>zed</code></th><td>boolean/null</td><td><code>true</code></td><td>Zed の MCP</td></tr>
+                <tr data-search-item><th scope="row"><code>cloud</code></th><td>boolean/null</td><td><code>true</code></td><td>Devin Cloud アカウントの MCP サーバーと personal plugins。ユーザー config でのみ効く。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>2.8 Devin Cloud と組織</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cloud-table-caption">
+            <table class="settings-table">
+              <caption id="cloud-table-caption">cloud / devin セクション</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>devin.org_id</code></th>
+                  <td>文字列</td>
+                  <td>未設定</td>
+                  <td>使用する Devin organization の ID。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>cloud.platform</code></th>
+                  <td>文字列。例: <code>ubuntu</code></td>
+                  <td>未設定</td>
+                  <td><code>/handoff</code> で使う既定 OS。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>cloud.environment</code></th>
+                  <td>公開リファレンス未記載</td>
+                  <td>未設定</td>
+                  <td>cloud 環境の既定値を保持するキーとして <code>/config</code> 上に存在する。手動設定は避け、<code>/handoff</code> や <code>/platform</code> から選ぶほうが安全。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>2.9 OpenTelemetry: <code>otel</code></h3>
+          <p>ユーザー config だけで設定できます。export を始めるには少なくとも 1 つの endpoint が必要です。</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="otel-table-caption">
+            <table class="settings-table">
+              <caption id="otel-table-caption">otel セクション</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item><th scope="row"><code>otel.enabled</code></th><td>boolean</td><td><code>true</code></td><td>export の master switch。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.endpoint</code></th><td>URL</td><td>未設定</td><td>共通 OTLP collector base URL。<code>/v1/logs</code> と <code>/v1/metrics</code> が自動で付く。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.logs_endpoint</code></th><td>URL</td><td>未設定</td><td>logs 専用の完全 URL。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.metrics_endpoint</code></th><td>URL</td><td>未設定</td><td>metrics 専用の完全 URL。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.headers</code></th><td>オブジェクト</td><td><code>{}</code></td><td>両 signal 共通の HTTP ヘッダー。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.logs_headers</code></th><td>オブジェクト</td><td><code>{}</code></td><td>logs 専用ヘッダー。同名なら共通ヘッダーより優先。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.metrics_headers</code></th><td>オブジェクト</td><td><code>{}</code></td><td>metrics 専用ヘッダー。同名なら共通ヘッダーより優先。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.resource_attributes</code></th><td>オブジェクト</td><td><code>{}</code></td><td>OTLP resource に追加する属性。例: <code>team.id</code>。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.timeout_ms</code></th><td>整数</td><td>10000</td><td>リクエスト timeout。1000〜60000ms に丸められる。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.log_export_interval_ms</code></th><td>整数</td><td>5000</td><td>logs の送信間隔。1000〜60000ms。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.metric_export_interval_ms</code></th><td>整数</td><td>60000</td><td>metrics の送信間隔。1000〜3600000ms。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.disable_user_prompt_logging</code></th><td>boolean</td><td><code>false</code></td><td>プロンプトと assistant response の本文を送らない。</td></tr>
+                <tr data-search-item><th scope="row"><code>otel.disable_tool_logging</code></th><td>boolean</td><td><code>false</code></td><td>tool input と error 本文を送らない。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>2.10 hooks、MCP、内部・互換キー</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="misc-table-caption">
+            <table class="settings-table">
+              <caption id="misc-table-caption">その他のトップレベル設定</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item>
+                  <th scope="row"><code>hooks</code></th>
+                  <td>オブジェクト</td>
+                  <td><code>{}</code></td>
+                  <td>lifecycle hooks。詳細は 5 章。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>mcpServers</code></th>
+                  <td>オブジェクト</td>
+                  <td><code>{}</code></td>
+                  <td>旧来は <code>config.json</code> 内にあった。v3000.3 以降は専用の <code>mcp_config.json</code> に自動移行される。新しく書く場合は専用ファイルを使う。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>version</code></th>
+                  <td>整数</td>
+                  <td>自動管理</td>
+                  <td>config schema のバージョン。CLI が管理する。</td>
+                </tr>
+                <tr data-search-item>
+                  <th scope="row"><code>workspace-dirs</code></th>
+                  <td>配列。旧/非公開寄り</td>
+                  <td>未設定</td>
+                  <td>過去の changelog にある workspace directories の設定キー。現行の <code>/config</code> と config reference には出ていない。通常は <code>/add-dir</code> や <code>/workspace</code> を使う。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="project-config" data-search-section>
+        <h2><span class="section-number">3.</span> プロジェクト config に書けるもの</h2>
+        <p><code>.devin/config.json</code> と <code>.devin/config.local.json</code> で意味を持つのは、主に次のキーです。</p>
+        <div class="grid">
+          <div class="card" data-search-item><strong><code>permissions</code></strong><p>チーム共有または個人の権限ルール。</p></div>
+          <div class="card" data-search-item><strong><code>read_config_from</code></strong><p>他ツール設定の import 制御。</p></div>
+          <div class="card" data-search-item><strong><code>hooks</code></strong><p>プロジェクトまたは個人の lifecycle hooks。</p></div>
+          <div class="card" data-search-item><strong><code>requiredPlugins</code></strong><p>リポジトリで必須にする plugins。</p></div>
+          <div class="card" data-search-item><strong><code>optionalPlugins</code></strong><p>リポジトリが許可・推奨する plugins。</p></div>
+          <div class="card" data-search-item><strong><code>forbiddenPlugins</code></strong><p>リポジトリで禁止する plugins。</p></div>
+        </div>
+        <pre role="region" aria-label="プロジェクト plugin governance の JSON 例" tabindex="0"><code>{
+  "requiredPlugins": ["acme/secure-base"],
+  "optionalPlugins": ["acme/deploy-tools"],
+  "forbiddenPlugins": ["acme/deprecated-*"]
+}</code></pre>
+        <p>MCP サーバーは <code>config.json</code> ではなく、横に置く <code>.devin/mcp_config.json</code> と <code>.devin/mcp_config.local.json</code> に書きます。</p>
+      </section>
+
+      <section class="section" id="mcp" data-search-section>
+        <h2><span class="section-number">4.</span> MCP サーバーの設定項目</h2>
+        <p><code>mcpServers</code> はサーバー名をキーにしたマップです。stdio と remote HTTP の両方を設定できます。</p>
+
+        <div class="group">
+          <h3>stdio サーバー</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="mcp-stdio-caption">
+            <table class="settings-table">
+              <caption id="mcp-stdio-caption">stdio MCP サーバー</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item><th scope="row"><code>command</code></th><td>文字列。必須</td><td>なし</td><td>実行ファイル。</td></tr>
+                <tr data-search-item><th scope="row"><code>args</code></th><td>文字列配列</td><td><code>[]</code></td><td>コマンドライン引数。</td></tr>
+                <tr data-search-item><th scope="row"><code>env</code></th><td>オブジェクト</td><td><code>{}</code></td><td>サーバープロセスに渡す環境変数。</td></tr>
+                <tr data-search-item><th scope="row"><code>cwd</code></th><td>文字列</td><td>未設定</td><td>作業ディレクトリ。Agent Plugins では plugin root/data 内に制限される。</td></tr>
+                <tr data-search-item><th scope="row"><code>disabled</code></th><td>boolean</td><td><code>false</code></td><td>設定を残したままサーバーを無効化する。</td></tr>
+                <tr data-search-item><th scope="row"><code>disabledTools</code></th><td>文字列配列</td><td><code>[]</code></td><td>そのサーバーの特定ツールをエージェントから隠す。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>remote サーバー</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="mcp-remote-caption">
+            <table class="settings-table">
+              <caption id="mcp-remote-caption">remote MCP サーバー</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item><th scope="row"><code>url</code></th><td>URL。必須</td><td>なし</td><td>MCP server endpoint。</td></tr>
+                <tr data-search-item><th scope="row"><code>transport</code></th><td><code>http</code> / <code>sse</code></td><td><code>http</code></td><td>Streamable HTTP を優先し、非認証系 4xx では legacy SSE にフォールバックする。SSE endpoint が別パスなら <code>sse</code> を明示する。</td></tr>
+                <tr data-search-item><th scope="row"><code>headers</code></th><td>オブジェクト</td><td><code>{}</code></td><td>固定 HTTP ヘッダー。</td></tr>
+                <tr data-search-item><th scope="row"><code>oauthClientId</code></th><td>文字列</td><td>未設定</td><td>dynamic client registration を使わない provider 向けの client ID。</td></tr>
+                <tr data-search-item><th scope="row"><code>oauthClientSecret</code></th><td>文字列</td><td>未設定</td><td>confidential client 用 secret。共有 config に直接書かない。</td></tr>
+                <tr data-search-item><th scope="row"><code>oauthResource</code></th><td>文字列</td><td>未設定</td><td>未設定なら MCP サーバー URL、非空ならその値、空文字列なら RFC 8707 の <code>resource</code> を送らない。</td></tr>
+                <tr data-search-item><th scope="row"><code>oauthScopes</code></th><td>文字列配列</td><td>未設定</td><td>サーバーの challenge に scope がないときに要求する OAuth scope。</td></tr>
+                <tr data-search-item><th scope="row"><code>disabled</code></th><td>boolean</td><td><code>false</code></td><td>設定を残したままサーバーを無効化する。</td></tr>
+                <tr data-search-item><th scope="row"><code>disabledTools</code></th><td>文字列配列</td><td><code>[]</code></td><td>そのサーバーの特定ツールをエージェントから隠す。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <details>
+          <summary>MCP 設定例と secret 参照</summary>
+          <div>
+            <pre role="region" aria-label="MCP の JSON 例" tabindex="0"><code>{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${env:GITHUB_TOKEN}"
+      }
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp",
+      "transport": "http",
+      "oauthClientSecret": "${file:/secrets/linear-client-secret}"
+    }
+  }
+}</code></pre>
+            <p>OAuth 系の値では <code>${env:VAR}</code> と <code>${file:/path}</code> を使えます。secret は <code>.devin/mcp_config.local.json</code> か環境変数参照にします。</p>
+          </div>
+        </details>
+
+        <p>管理コマンドは <code>devin mcp add/list/get/remove/login/logout/enable/disable</code> です。<code>-s local</code>、<code>-s project</code>、<code>-s user</code> で保存先を選べます。既定は local です。</p>
+      </section>
+
+      <section class="section" id="hooks" data-search-section>
+        <h2><span class="section-number">5.</span> hooks の設定項目</h2>
+        <p>hooks は <code>.devin/hooks.v1.json</code>、各種 config の <code>hooks</code> キー、Claude 互換設定ファイルから読み込まれます。全階層の hooks が集約されて実行されます。</p>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="hook-events-caption">
+          <table class="hook-table">
+            <caption id="hook-events-caption">hook events</caption>
+            <thead>
+              <tr><th>イベント</th><th>発火タイミング</th><th>主な入力</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr data-search-item><th scope="row"><code>PreToolUse</code></th><td>tool 実行前</td><td><code>tool_name</code>, <code>tool_input</code></td><td>ブロック、承認、入力の書き換え、context 注入</td></tr>
+              <tr data-search-item><th scope="row"><code>PostToolUse</code></th><td>tool 実行後</td><td><code>tool_input</code>, <code>tool_response</code></td><td>ログ、検証、tool result の書き換え</td></tr>
+              <tr data-search-item><th scope="row"><code>PermissionRequest</code></th><td>権限判断が必要なとき</td><td><code>tool_name</code>, <code>tool_input</code></td><td>独自の承認ロジック</td></tr>
+              <tr data-search-item><th scope="row"><code>UserPromptSubmit</code></th><td>ユーザーがメッセージを送ったとき</td><td><code>prompt</code></td><td>context 注入、ワークフロー起動</td></tr>
+              <tr data-search-item><th scope="row"><code>Stop</code></th><td>エージェントがターンを終えようとしたとき</td><td><code>stop_hook_active</code>, <code>last_assistant_message</code></td><td>終了前チェック。loop に注意</td></tr>
+              <tr data-search-item><th scope="row"><code>PreCompact</code></th><td>compaction 前</td><td><code>manual</code> / <code>auto</code> matcher</td><td>compaction 前処理。失敗しても compaction は止まらない</td></tr>
+              <tr data-search-item><th scope="row"><code>PostCompact</code></th><td>compaction 後</td><td><code>manual</code> / <code>auto</code> matcher</td><td>compaction 後処理。失敗しても compaction は止まらない</td></tr>
+              <tr data-search-item><th scope="row"><code>PostCompaction</code></th><td>compaction 成功後</td><td><code>summary</code></td><td>旧来のイベント名。現在もサポートされる</td></tr>
+              <tr data-search-item><th scope="row"><code>SessionStart</code></th><td>session start / resume</td><td><code>source</code></td><td>初期化、ログ、環境準備</td></tr>
+              <tr data-search-item><th scope="row"><code>SessionEnd</code></th><td>session 終了時</td><td><code>reason</code></td><td>後処理。cloud session では発火しない</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="group">
+          <h3>hook のフィールドと出力</h3>
+          <dl class="compact">
+            <dt><code>matcher</code></dt><dd><code>tool_name</code> に適用する regex。空または省略で全対象。compaction では <code>manual</code> / <code>auto</code>。</dd>
+            <dt><code>type</code></dt><dd><code>command</code> または <code>prompt</code>。</dd>
+            <dt><code>command</code></dt><dd>command hook の実行コマンド。</dd>
+            <dt><code>prompt</code></dt><dd>prompt hook の LLM プロンプト。</dd>
+            <dt><code>timeout</code></dt><dd>秒数。</dd>
+            <dt><code>fail_closed</code></dt><dd>hook 自体が失敗したときに対象操作も止める。</dd>
+          </dl>
+
+          <pre role="region" aria-label="hooks の JSON 例" tabindex="0"><code>{
+  "PreToolUse": [
+    {
+      "matcher": "exec",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "./scripts/check-command.sh",
+          "timeout": 10,
+          "fail_closed": true
+        }
+      ]
+    }
+  ]
+}</code></pre>
+
+          <p>主な出力は <code>decision</code>、<code>reason</code>、<code>hookSpecificOutput.additionalContext</code>、<code>hookSpecificOutput.updatedInput</code>、<code>hookSpecificOutput.updatedToolOutput</code>、<code>stop</code> です。Claude 互換形式として <code>continue: false</code> / <code>stopReason</code> も使えます。</p>
+          <p>hook には <code>session_id</code>、<code>prompt_id</code>、イベント固有のデータが stdin に JSON で渡ります。<code>DEVIN_PROJECT_DIR</code> は自動で設定されます。</p>
+        </div>
+      </section>
+
+      <section class="section" id="extensibility" data-search-section>
+        <h2><span class="section-number">6.</span> plugin、skill、rule、custom subagent</h2>
+        <p><code>config.json</code> のキーではありませんが、Devin CLI の動作を変えるファイル形式として設定できます。</p>
+
+        <div class="group">
+          <h3>plugin manifest: <code>.devin-plugin/plugin.json</code></h3>
+          <div class="grid">
+            <div class="card" data-search-item><strong>metadata</strong><p><code>name</code>, <code>version</code>, <code>description</code>, <code>author</code>, <code>homepage</code>, <code>repository</code>, <code>license</code>, <code>keywords</code>, <code>logo</code></p></div>
+            <div class="card" data-search-item><strong><code>platforms</code></strong><p><code>cloud</code> / <code>local</code> / <code>security</code></p></div>
+            <div class="card" data-search-item><strong><code>skills</code></strong><p>文字列、配列、または空配列。skill 読み込み先を変える。</p></div>
+            <div class="card" data-search-item><strong><code>mcpServers</code></strong><p>ファイルパス、パス配列、<code>paths</code> + <code>exclusive</code>、または inline map。</p></div>
+            <div class="card" data-search-item><strong><code>requiredPlugins</code></strong><p>install 時に再帰的に入る依存 plugins。</p></div>
+            <div class="card" data-search-item><strong><code>optionalPlugins</code></strong><p>denylist の例外になる推奨 plugins。</p></div>
+            <div class="card" data-search-item><strong><code>forbiddenPlugins</code></strong><p>plugin identity と glob の denylist。</p></div>
+          </div>
+          <p>plugin には <code>AGENTS.md</code>、<code>rules/*.md</code>、<code>hooks.json</code>、<code>.mcp.json</code>、custom subagents、skills を同梱できます。</p>
+        </div>
+
+        <div class="group">
+          <h3><code>SKILL.md</code> frontmatter</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="skill-table-caption">
+            <table class="settings-table">
+              <caption id="skill-table-caption">skill frontmatter</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item><th scope="row"><code>name</code></th><td>文字列</td><td>ディレクトリ名</td><td>skill の表示名。</td></tr>
+                <tr data-search-item><th scope="row"><code>description</code></th><td>文字列</td><td>なし</td><td>slash command completion に表示する説明。</td></tr>
+                <tr data-search-item><th scope="row"><code>argument-hint</code></th><td>文字列</td><td>なし</td><td>コマンド名の後に表示する引数ヒント。</td></tr>
+                <tr data-search-item><th scope="row"><code>model</code></th><td>文字列</td><td>現在モデル</td><td>skill 実行時のモデル。</td></tr>
+                <tr data-search-item><th scope="row"><code>subagent</code></th><td>boolean</td><td><code>false</code></td><td>skill を subagent として実行する。実験的。</td></tr>
+                <tr data-search-item><th scope="row"><code>agent</code></th><td>文字列</td><td>なし</td><td>使う custom subagent profile。<code>subagent</code> より優先。</td></tr>
+                <tr data-search-item><th scope="row"><code>allowed-tools</code></th><td>配列</td><td>なし</td><td>inline skill の実行中に自動承認するツール。利用可能ツールを制限するものではない。</td></tr>
+                <tr data-search-item><th scope="row"><code>permissions</code></th><td>オブジェクト</td><td>継承</td><td>skill 固有の <code>allow</code> / <code>deny</code> / <code>ask</code>。subagent 実行では適用されない。</td></tr>
+                <tr data-search-item><th scope="row"><code>triggers</code></th><td><code>user</code> / <code>model</code></td><td>両方</td><td>ユーザーとモデルのどちらが呼べるか。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>custom subagent frontmatter</h3>
+          <p><code>.devin/agents/</code>、<code>.agents/agents/</code>、<code>~/.config/devin/agents/</code> に置けます。</p>
+          <div class="grid">
+            <div class="card" data-search-item><strong><code>name</code></strong><p>profile 識別子。</p></div>
+            <div class="card" data-search-item><strong><code>description</code></strong><p>親エージェントが profile を選ぶときの説明。</p></div>
+            <div class="card" data-search-item><strong><code>model</code></strong><p>subagent のモデル。未設定なら default subagent model。</p></div>
+            <div class="card" data-search-item><strong><code>allowed-tools</code></strong><p>使えるツールの制限。エイリアス <code>tools</code> も可。</p></div>
+            <div class="card" data-search-item><strong><code>max-nesting</code></strong><p>nested subagent を許可する深さ。</p></div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>rules</h3>
+          <p><code>AGENTS.md</code>、<code>AGENTS.local.md</code>、<code>AGENT.md</code>、<code>.windsurfrules</code>、<code>CLAUDE.md</code>、<code>.devin/global_rules.md</code>、<code>.devin/rules/*.md</code> を読みます。</p>
+          <p><code>.devin/rules/*.md</code> では <code>trigger</code>、Cursor 形式では <code>alwaysApply</code>、<code>globs</code>、<code>description</code> などを使えます。</p>
+        </div>
+      </section>
+
+      <section class="section" id="enterprise" data-search-section>
+        <h2><span class="section-number">7.</span> enterprise 設定</h2>
+        <div class="group">
+          <h3><code>system.json</code></h3>
+          <p>macOS は <code>/Library/Application Support/Devin/system.json</code>、Linux は <code>/etc/devin/system.json</code>、Windows は <code>C:\ProgramData\Devin\system.json</code> です。</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="system-table-caption">
+            <table class="settings-table">
+              <caption id="system-table-caption">system.json</caption>
+              <thead>
+                <tr><th>キー</th><th>型・値</th><th>既定</th><th>説明</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search-item><th scope="row"><code>enterprise_host</code></th><td>文字列</td><td>未設定</td><td>ログイン先 enterprise host を固定する。</td></tr>
+                <tr data-search-item><th scope="row"><code>account_id</code></th><td>文字列</td><td>未設定</td><td>所属していなければならない account を固定する。</td></tr>
+                <tr data-search-item><th scope="row"><code>proxy</code></th><td>オブジェクト</td><td>未設定</td><td><code>mode</code> / <code>url</code> / <code>no_proxy</code> / <code>gzip</code>。ユーザー config より優先。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Team Settings</h3>
+          <p>サーバー側で設定され、ローカル設定より優先されます。</p>
+          <ul>
+            <li data-search-item>利用可能モデルの allowlist</li>
+            <li data-search-item>team-wide default model</li>
+            <li data-search-item>default subagent model。router、特定モデル、None</li>
+            <li data-search-item>Web search の有効化</li>
+            <li data-search-item>MCP の有効/無効、server allowlist、registry URLs、registry enforcement</li>
+            <li data-search-item>Terminal Permissions の <code>allow</code> / <code>deny</code> / <code>ask</code></li>
+            <li data-search-item>Sandbox enforcement。Optional / Required、domain allowlist/denylist、excluded command の allow/ask/deny</li>
+            <li data-search-item>Attribution filtering</li>
+            <li data-search-item>Devin Desktop の command palette に「Install Devin CLI」を出すか</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="env" data-search-section>
+        <h2><span class="section-number">8.</span> 環境変数</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="env-table-caption">
+          <table class="env-table">
+            <caption id="env-table-caption">環境変数</caption>
+            <thead>
+              <tr><th>環境変数</th><th>種別</th><th>相当設定</th><th>説明</th></tr>
+            </thead>
+            <tbody>
+              <tr data-search-item><th scope="row"><code>DEVIN_MODEL</code></th><td>実行上書き</td><td><code>agent.model</code></td><td><code>--model</code> 相当。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_PERMISSION_MODE</code></th><td>実行上書き</td><td><code>permission_mode</code></td><td><code>--permission-mode</code> 相当。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_SANDBOX</code></th><td>実行上書き</td><td><code>--sandbox</code></td><td>sandbox を有効にする。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_VERBOSITY</code></th><td>実行上書き</td><td><code>agent.verbosity</code></td><td>transcript の詳細度。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_SESSIONS_DIR</code></th><td>保存先</td><td>なし</td><td>セッション履歴 DB の保存先を変える。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_SESSION_STORE</code></th><td>保存形式</td><td><code>session_store</code></td><td><code>sqlite</code> / <code>files</code>。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_REFUSAL_FALLBACK</code></th><td>モデル fallback</td><td>なし</td><td>provider が拒否したときに retry するモデルのカンマ区切りリスト。</td></tr>
+              <tr data-search-item><th scope="row"><code>COPILOT_HOME</code></th><td>import</td><td><code>read_config_from.copilot</code> の探索先</td><td>Copilot global skills の場所を変える。</td></tr>
+              <tr data-search-item><th scope="row"><code>HTTP_PROXY</code> など</th><td>proxy</td><td><code>proxy.mode=system</code></td><td><code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code> / <code>ALL_PROXY</code> / <code>NO_PROXY</code>。</td></tr>
+              <tr data-search-item><th scope="row"><code>NO_COLOR</code></th><td>表示</td><td>色出力</td><td>色付き出力を抑える一般的な環境変数。</td></tr>
+              <tr data-search-item><th scope="row"><code>OTEL_EXPORTER_OTLP_*</code></th><td>telemetry</td><td><code>otel</code></td><td>endpoint、headers、timeout、protocol。logs/metrics 専用変数もある。</td></tr>
+              <tr data-search-item><th scope="row"><code>OTEL_LOG_USER_PROMPTS</code></th><td>telemetry privacy</td><td><code>disable_user_prompt_logging</code></td><td><code>0</code> または <code>false</code> で prompt/response 本文を無効化する。再有効化はできない。</td></tr>
+              <tr data-search-item><th scope="row"><code>OTEL_LOG_TOOL_DETAILS</code></th><td>telemetry privacy</td><td><code>disable_tool_logging</code></td><td><code>0</code> または <code>false</code> で tool 詳細を無効化する。再有効化はできない。</td></tr>
+              <tr data-search-item><th scope="row"><code>RUST_LOG</code></th><td>診断</td><td>なし</td><td>Rust 側ログレベル。</td></tr>
+              <tr data-search-item><th scope="row"><code>CHISEL_LOG_STDOUT</code><br><code>CHISEL_LOG_STDERR</code></th><td>診断</td><td>なし</td><td>CLI の診断ログ。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_API_KEY</code><br><code>DEVIN_ORG_ID</code></th><td>partner/API</td><td>なし</td><td>主に partner build や API 経由セットアップ用。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_OUTPOSTS_TOKEN</code></th><td>worker/outposts</td><td>なし</td><td>高度な worker/outposts 用途。</td></tr>
+              <tr data-search-item><th scope="row"><code>CHISEL_OPENAI_*</code></th><td>partner build</td><td>なし</td><td><code>EXTRA_FIELDS</code>、<code>EXTRA_HEADERS</code>、<code>REASONING_FIELD</code>、<code>USE_STREAMING</code>。</td></tr>
+              <tr data-search-item><th scope="row"><code>DEVIN_PROJECT_DIR</code></th><td>hook runtime</td><td>なし</td><td>hook 実行時に CLI が設定する。ユーザーが永続設定するものではない。</td></tr>
+              <tr data-search-item><th scope="row"><code>PLUGIN_ROOT</code> / <code>PLUGIN_DATA</code></th><td>plugin runtime</td><td>なし</td><td>plugin の hook/MCP 実行時に使われる。<code>DEVIN_PLUGIN_ROOT</code> も plugin hook に入る。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>OTLP 環境変数だけでは export は始まりません。ユーザー config 側に endpoint が必要です。</p>
+      </section>
+
+      <section class="section" id="flags" data-search-section>
+        <h2><span class="section-number">9.</span> 実行時フラグと対話 UI</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="flag-table-caption">
+          <table class="flag-table">
+            <caption id="flag-table-caption">global flags</caption>
+            <thead>
+              <tr><th>フラグ</th><th>環境変数</th><th>対応設定</th><th>説明</th></tr>
+            </thead>
+            <tbody>
+              <tr data-search-item><th scope="row"><code>--config &lt;PATH&gt;</code></th><td>なし</td><td>ユーザー config パス</td><td>既定のユーザー config ファイルを差し替える。</td></tr>
+              <tr data-search-item><th scope="row"><code>--model &lt;MODEL&gt;</code></th><td><code>DEVIN_MODEL</code></td><td><code>agent.model</code></td><td>そのセッションのモデル。</td></tr>
+              <tr data-search-item><th scope="row"><code>--permission-mode &lt;MODE&gt;</code></th><td><code>DEVIN_PERMISSION_MODE</code></td><td><code>permission_mode</code></td><td>その起動の permission mode。</td></tr>
+              <tr data-search-item><th scope="row"><code>--sandbox</code></th><td><code>DEVIN_SANDBOX</code></td><td><code>sandbox</code></td><td>exec-tool プロセスを OS レベルで隔離する。</td></tr>
+              <tr data-search-item><th scope="row"><code>--cloud</code></th><td>なし</td><td>cloud session</td><td>ローカルではなく Devin Cloud session を駆動する。</td></tr>
+              <tr data-search-item><th scope="row"><code>--process-model</code></th><td>なし</td><td><code>process_model</code></td><td><code>daemon</code> / <code>in-process</code>。</td></tr>
+              <tr data-search-item><th scope="row"><code>--verbosity &lt;LEVEL&gt;</code></th><td><code>DEVIN_VERBOSITY</code></td><td><code>agent.verbosity</code></td><td><code>0</code>〜<code>3</code>。</td></tr>
+              <tr data-search-item><th scope="row"><code>--prompt-file &lt;FILE&gt;</code></th><td>なし</td><td>初期 prompt</td><td>最初のプロンプトをファイルから読む。</td></tr>
+              <tr data-search-item><th scope="row"><code>--print</code> / <code>-p</code></th><td>なし</td><td>非対話実行</td><td>応答を出力して終了する。</td></tr>
+              <tr data-search-item><th scope="row"><code>--export [PATH]</code></th><td>なし</td><td>会話 export</td><td>各ターン後に会話を export する。</td></tr>
+              <tr data-search-item><th scope="row"><code>--continue</code> / <code>-c</code></th><td>なし</td><td>session resume</td><td>直近の会話に戻る。</td></tr>
+              <tr data-search-item><th scope="row"><code>--resume [ID]</code> / <code>-r</code></th><td>なし</td><td>session resume</td><td>指定または選択した会話に戻る。</td></tr>
+              <tr data-search-item><th scope="row"><code>--respect-workspace-trust</code></th><td>なし</td><td><code>skip_workspace_trust</code> に近い</td><td>workspace trust check を尊重するか。<code>false</code> でスキップ。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="group">
+          <h3>対話 UI から変えられるもの</h3>
+          <div class="grid">
+            <div class="card" data-search-item><strong><code>/config</code></strong><p>ほぼすべてのユーザー設定を検索・編集できる。</p></div>
+            <div class="card" data-search-item><strong><code>/model</code></strong><p>現在モデルと既定モデル。<code>Alt+P</code> で pinned models、<code>Alt+T</code> で reasoning/thinking level。</p></div>
+            <div class="card" data-search-item><strong><code>/shortcuts</code></strong><p><code>keymap</code> の対話的編集。</p></div>
+            <div class="card" data-search-item><strong><code>/vim</code></strong><p><code>vim_mode</code> の切り替え。</p></div>
+            <div class="card" data-search-item><strong>権限プロンプト</strong><p>once、session、project、project local、global を選んで保存できる。</p></div>
+            <div class="card" data-search-item><strong><code>/mcp</code> / <code>/hooks</code></strong><p>MCP の状態、読み込まれた hooks と出所を確認できる。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sources" data-search-section>
+        <h2><span class="section-number">10.</span> 参照元</h2>
+        <p>調査に使ったローカルドキュメントです。いずれも v3000.16.16 インストールに同梱されていました。</p>
+        <ul class="source-list">
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/reference/configuration/config-file.mdx"><code>reference/configuration/config-file.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/reference/configuration/global-vs-local.mdx"><code>reference/configuration/global-vs-local.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/reference/configuration/read-config-from.mdx"><code>reference/configuration/read-config-from.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/reference/permissions.mdx"><code>reference/permissions.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/extensibility/mcp/configuration.mdx"><code>extensibility/mcp/configuration.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/extensibility/hooks/overview.mdx"><code>extensibility/hooks/overview.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/extensibility/hooks/lifecycle-hooks.mdx"><code>extensibility/hooks/lifecycle-hooks.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/reference/otel.mdx"><code>reference/otel.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/enterprise/system-config.mdx"><code>enterprise/system-config.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/enterprise/team-settings.mdx"><code>enterprise/team-settings.mdx</code></a></li>
+          <li><a href="file:///opt/homebrew/Caskroom/devin-cli/3000.16.16/share/devin/docs/changelog/stable.mdx"><code>changelog/stable.mdx</code></a></li>
+        </ul>
+        <div class="note">
+          <p>補足: <code>cloud.environment</code> と <code>workspace-dirs</code> は現行バイナリや changelog では確認できる一方、公開リファレンスに十分な説明がありません。そのため、このカタログでも undocumented として明示しています。</p>
+        </div>
+      </section>
+
+      <div class="empty-state" id="empty-state" hidden>
+        検索条件に一致する設定項目がありません。別の語で試してください。
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Generated as a standalone local HTML document. No external assets are required.</p>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const input = document.getElementById("catalog-search");
+      const status = document.getElementById("search-status");
+      const emptyState = document.getElementById("empty-state");
+      const items = Array.from(document.querySelectorAll("[data-search-item]"));
+      const sections = Array.from(document.querySelectorAll("[data-search-section]"));
+
+      function normalize(value) {
+        return value.trim().toLowerCase();
+      }
+
+      function update() {
+        const query = normalize(input.value);
+        let visibleCount = 0;
+
+        for (const item of items) {
+          const visible = !query || item.textContent.toLowerCase().includes(query);
+          item.hidden = !visible;
+          if (visible) visibleCount += 1;
+        }
+
+        for (const section of sections) {
+          if (!query) {
+            section.hidden = false;
+            continue;
+          }
+          const hasVisibleItem = Array.from(section.querySelectorAll("[data-search-item]")).some((item) => !item.hidden);
+          section.hidden = !hasVisibleItem;
+        }
+
+        emptyState.hidden = !query || visibleCount > 0;
+        status.textContent = query ? `${visibleCount} 件の項目が一致` : "";
+      }
+
+      input.addEventListener("input", update);
+    })();
+  </script>
+</body>
+</html>
