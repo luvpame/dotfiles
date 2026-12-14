@@ -197,7 +197,7 @@
   },
   "autoMemoryEnabled": false,
   "skipWorkflowUsageWarning": true,
-  "theme": "light-daltonized",
+  "theme": "light",
   "editorMode": "vim",
   "verbose": false,
   "switchModelsOnFlag": true,
