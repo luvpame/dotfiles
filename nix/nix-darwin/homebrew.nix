@@ -77,7 +77,7 @@ let
     "azookey"
     "a-bar"
     "keycastr"
-    "devin-cli"
+    # devin-cli は Pi の devin-sub 利用へ移行（2026-12-13）。
     "devin-desktop"
     "portkiller"
     "nani"

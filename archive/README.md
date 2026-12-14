@@ -9,6 +9,13 @@
 2. Home Manager の配置宣言を削除し、同じ位置へ `archive/` 以下の退避先を示す一行コメントを残す。
 3. 退避した設定は `archive/<tool>/` に保存し、現行の起動経路やパッケージ宣言から参照しない。
 
+## Devin CLI
+
+`archive/devin/` は、Devin CLI 向けの subagent guard hook と agent 定義、および
+その Home Manager module である。Pi では `devin-sub` package と Pi 側の pstack を
+使う構成へ移行したため、2026-12-13 に現行配布から外した。`devin-desktop` は引き続
+き現行設定に残る。
+
 ## Cage
 
 `cage/presets.yaml` は、Claude Code と Codex の書き込み先を Cage で制限していたときの設定である。

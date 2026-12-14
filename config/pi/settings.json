@@ -1,0 +1,24 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "packages": [
+    "npm:devin-sub@0.4.0",
+    "npm:pi-web-access",
+    "git:github.com/rwese/pi-question",
+    "git:github.com/michael-denyer/pstack-claude"
+  ],
+  "showHardwareCursor": true,
+  "terminal": {
+    "clearOnShrink": true,
+    "showTerminalProgress": true
+  },
+  "steeringMode": "one-at-a-time",
+  "hideThinkingBlock": true,
+  "markdown": {
+    "mermaid": "streaming"
+  },
+  "collapseChangelog": true,
+  "defaultProjectTrust": "always",
+  "tuiMode": "fullscreen",
+  "defaultProvider": "devin",
+  "defaultModel": "swe-2-1-medium"
+}
