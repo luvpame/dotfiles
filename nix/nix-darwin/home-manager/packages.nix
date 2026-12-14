@@ -67,6 +67,7 @@ in
     ov
     guardAndGuide
     inputs.hunk.packages.${system}.default
+    inputs.pi.packages.${system}.default
     (callPackage ../../pkgs/heygen/default.nix { })
     (callPackage ../../pkgs/site2skill/default.nix { })
     (callPackage ../../pkgs/tree-sitter-cli/default.nix { })
