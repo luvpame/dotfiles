@@ -92,6 +92,7 @@ let
     "sequel-ace"
     "linear"
     "ghostvm"
+    "git-credential-manager" # git.smartcamp.asia（Forgejo）のブラウザ認可
     # Yab（ブラウザ）は cask が無く、アプリ自身が更新するので宣言しない。手で入れたまま使う。
 
     ### Fonts

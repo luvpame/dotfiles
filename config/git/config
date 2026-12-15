@@ -41,3 +41,13 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+[credential "https://git.smartcamp.asia"]
+	helper = 
+	helper = manager
+	provider = generic
+	oauthclientid = e90ee53c-94e2-48ac-9358-a874fb9e0662
+	oauthredirecturi = http://127.0.0.1
+	oauthauthorizeendpoint = /login/oauth/authorize
+	oauthtokenendpoint = /login/oauth/access_token
