@@ -4,15 +4,9 @@ config-version = 2
 # AeroSpace起動後に実行するコマンドを追加できます
 # 利用可能なコマンド: https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = []
-on-focus-changed = [
-  "exec-and-forget osascript -e 'tell application \"a-bar\" to refresh \"aerospace\"'",
-]
+on-focus-changed = []
 
-exec-on-workspace-change = [
-  '/bin/zsh',
-  '-c',
-  '/usr/bin/osascript -e "tell application \"a-bar\" to refresh \"aerospace\""',
-]
+exec-on-workspace-change = []
 # ログイン時にAeroSpaceを起動する
 start-at-login = true
 # 正規化設定。参照: https://nikitabobko.github.io/AeroSpace/guide#normalization
@@ -157,12 +151,7 @@ preset = "qwerty"
 inner.horizontal = 4
 inner.vertical = 4
 outer.left = 4
-outer.bottom = [
-  { monitor.main = 34 },
-  { monitor.'DeskPad*' = 34 },
-  { monitor.'Built-in' = 34 },
-  4
-]
+outer.bottom = 4
 outer.top = 4
 outer.right = 4
 
@@ -257,3 +246,15 @@ alt-shift-h = ["join-with left", "mode main"]
 alt-shift-j = ["join-with down", "mode main"]
 alt-shift-k = ["join-with up", "mode main"]
 alt-shift-l = ["join-with right", "mode main"]
+
+# --- luvpame fork features ---
+[border]
+enable = true
+width = 2
+color = "#ff2e93"
+
+[workspace-bar]
+enable = true
+position = "left"
+height = 32
+show-app-icons = true
