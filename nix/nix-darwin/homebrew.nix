@@ -44,7 +44,7 @@ let
 
   tapNames = [
     "abue-ammar/tinycast"
-    "nikitabobko/tap" # aerospace
+    "luvpame/tap" # aerospace (fork)
     "daipeihust/tap" # im-select
     "k1LoW/tap" # mo (browser markdown viewer)
     "Jean-Tinland/a-bar" # menubar
@@ -60,7 +60,7 @@ let
     "wezterm"
     "1password"
     "1password-cli"
-    "aerospace"
+    "luvpame/tap/aerospace"
     "thaw"
     "figma"
     "tinycast"
