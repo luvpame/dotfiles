@@ -19,6 +19,8 @@ let
   ];
   skillsRoot = "${config.home.homeDirectory}/.dotfiles/config/agents/skills";
   # ローカルスキルの配布先。変更時は下の programs.agent-skills.targets も揃える。
+  # 同じ場所に rex・yab-browser などアプリ提供スキル（GUI / CLI アプリが自身で入れるもの）が
+  # 実体ディレクトリで残りうるが、nix では管理しない。CONTEXT.md の「アプリ提供スキル」を参照。
   targets = [
     ".agents/skills"
     ".claude/skills"
