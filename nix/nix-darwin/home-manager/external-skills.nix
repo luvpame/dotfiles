@@ -6,10 +6,8 @@
 # ここではファイル名を揃え、コピー時からの変更を skill-patches/ で維持する。
 # 上流更新後にパッチや置換が適用できなければ、ビルドを止めて差分を確認する。
 pkgs.runCommand "external-agent-skill-sources" { nativeBuildInputs = [ pkgs.patch ]; } ''
-  mkdir -p "$out"/{show-me,code-simplifier,empirical-prompt-tuning}
+  mkdir -p "$out"/{code-simplifier,empirical-prompt-tuning}
 
-  cp ${inputs.humanlayer-skills}/plugins/show-me/skills/show-me/SKILL.md "$out/show-me/SKILL.md"
-  cp ${inputs.humanlayer-skills}/LICENSE "$out/show-me/LICENSE"
   cp ${inputs.anthropic-skills}/plugins/code-simplifier/agents/code-simplifier.md "$out/code-simplifier/SKILL.md"
   cp ${inputs.anthropic-skills}/plugins/code-simplifier/LICENSE "$out/code-simplifier/LICENSE"
   cp ${inputs.mizchi-skills}/empirical-prompt-tuning/SKILL.md "$out/empirical-prompt-tuning/SKILL.md"

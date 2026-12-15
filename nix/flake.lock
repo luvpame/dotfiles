@@ -172,40 +172,6 @@
         "url": "https://github.com/tomasz-tomczyk/crit.git"
       }
     },
-    "emil-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794226046,
-        "narHash": "sha256-C+d01N8ACWXcd5EGqQndkiQR8VFmOZ/lg6fTKMhWzYc=",
-        "owner": "emilkowalski",
-        "repo": "skills",
-        "rev": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "emilkowalski",
-        "repo": "skills",
-        "rev": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
-        "type": "github"
-      }
-    },
-    "explainer": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791650600,
-        "narHash": "sha256-XY4wnEtw3regcnDZ4BDZEM/a3jQ6jraSfkf+CPAH1v4=",
-        "owner": "mizchi",
-        "repo": "explainer",
-        "rev": "ccdd7bacfb47451e38506d837af8a629504960b2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mizchi",
-        "repo": "explainer",
-        "rev": "ccdd7bacfb47451e38506d837af8a629504960b2",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -343,23 +309,6 @@
         "type": "github"
       }
     },
-    "humanlayer-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793567589,
-        "narHash": "sha256-ZuDObFjOFAahsvrxqDbL9FHrMVWx6Lnh5dttdsW+czo=",
-        "owner": "humanlayer",
-        "repo": "skills",
-        "rev": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
-        "type": "github"
-      },
-      "original": {
-        "owner": "humanlayer",
-        "repo": "skills",
-        "rev": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
-        "type": "github"
-      }
-    },
     "hunk": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -446,23 +395,6 @@
         "owner": "GoogleChrome",
         "repo": "modern-web-guidance",
         "rev": "4dd968349e54ca45a05dd5c818fb035c9054b022",
-        "type": "github"
-      }
-    },
-    "natural-japanese": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793968308,
-        "narHash": "sha256-9A0b6zuScFD7L6dfuVYTc/cfcDtveArBIkmfZrLHCcE=",
-        "owner": "coji",
-        "repo": "natural-japanese",
-        "rev": "840bd400cbcb64c8b64d492a144da54fc05776c5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "coji",
-        "repo": "natural-japanese",
-        "rev": "840bd400cbcb64c8b64d492a144da54fc05776c5",
         "type": "github"
       }
     },
@@ -636,17 +568,13 @@
         "cclens": "cclens",
         "claude-code-source": "claude-code-source",
         "crit": "crit",
-        "emil-skills": "emil-skills",
-        "explainer": "explainer",
         "git-surgeon": "git-surgeon",
         "guard-and-guide": "guard-and-guide",
         "home-manager": "home-manager",
-        "humanlayer-skills": "humanlayer-skills",
         "hunk": "hunk",
         "imozuru": "imozuru",
         "mizchi-skills": "mizchi-skills",
         "modern-web-guidance": "modern-web-guidance",
-        "natural-japanese": "natural-japanese",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",

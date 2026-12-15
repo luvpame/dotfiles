@@ -14,9 +14,7 @@ let
   localSkills = [
     "conventional-commit"
     "eli33"
-    "evidence-code-review"
     "narisumasi"
-    "pr-review-assist"
     "voicevox-tts"
   ];
   skillsRoot = "${config.home.homeDirectory}/.dotfiles/config/agents/skills";
@@ -88,10 +86,6 @@ in
       subdir = "skills";
       filter.nameRegex = "agent-browser";
     };
-    sources.emil-skills = {
-      input = "emil-skills";
-      subdir = "skills";
-    };
     sources.external = {
       # 既存3スキルのファイル名変換と差分保持は external-skills.nix で行う。
       # この取得元の追加・削除時は、同ファイルのコピー処理と原本hashも更新する。
@@ -118,11 +112,6 @@ in
       subdir = "skills";
       filter.nameRegex = "modern-web-guidance";
     };
-    sources.natural-japanese = {
-      input = "natural-japanese";
-      subdir = "skills";
-      filter.nameRegex = "natural-japanese";
-    };
     sources.security-audit = {
       input = "security-audit-skill";
       subdir = "skills";
@@ -138,44 +127,19 @@ in
       subdir = "skills";
       filter.nameRegex = "yomiyasu";
     };
-    sources.explainer = {
-      path = "${
-        (pkgs.callPackage ../../pkgs/explainer/default.nix { src = inputs.explainer; }).runtime
-      }/skills";
-      filter.nameRegex = "explainer";
-    };
     # 外部スキルの追加・配布停止はこの一覧で指定する。sources の絞り込み条件にも含める。
     # 変更後は just switch。入力も変更した場合は、その前に nix/ で nix flake lock path:. を実行。
     # 内容の更新は nix/flake.nix の取得リビジョンを変更する（配布済みファイルは編集しない）。
-    # コピー済み3件の内容変更は skill-patches/ と external-skills.nix で管理する。
+    # コピー済み2件の内容変更は skill-patches/ と external-skills.nix で管理する。
     skills.enable = [
       "agent-browser"
-      "animate"
-      "animate-expo"
-      "animation-performance"
-      "animation-vocabulary"
-      "apple-design"
-      "ask-sonner"
-      "break-ui"
       "code-simplifier"
-      "emil-design-eng"
       "empirical-prompt-tuning"
-      "explainer"
-      "find-animation-opportunities"
       "git-surgeon"
       "imozuru"
-      "improve-animations"
-      "mobile-native"
       "modern-web-guidance"
-      "natural-japanese"
-      "pick-ui-library"
-      "prototype"
-      "remove-animations"
-      "review-animations"
       "security-audit"
-      "show-me"
       "tsuzuri"
-      "write-swift"
       "yomiyasu"
     ];
     # Claude Code 専用。.agents/skills には配らない。

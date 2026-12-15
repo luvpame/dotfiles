@@ -23,18 +23,6 @@
       url = "github:anthropics/claude-plugins-official/ea686bae367e20a4092b2fd4327ffd299bb60f24";
       flake = false;
     };
-    emil-skills = {
-      url = "github:emilkowalski/skills/715c1807e08c497cfd1dc4feb450a2a3300ef2a9";
-      flake = false;
-    };
-    explainer = {
-      url = "github:mizchi/explainer/ccdd7bacfb47451e38506d837af8a629504960b2";
-      flake = false;
-    };
-    humanlayer-skills = {
-      url = "github:humanlayer/skills/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329";
-      flake = false;
-    };
     imozuru = {
       url = "github:MaryCache/imozuru/808407e501bc5a1e596655b0a6d62e1f3b20ba1b";
       flake = false;
@@ -45,10 +33,6 @@
     };
     mizchi-skills = {
       url = "github:mizchi/skills/ab4eb2f7a92a13fb37c225ab427f2f492143ace1";
-      flake = false;
-    };
-    natural-japanese = {
-      url = "github:coji/natural-japanese/840bd400cbcb64c8b64d492a144da54fc05776c5";
       flake = false;
     };
     agent-memory-repo = {
