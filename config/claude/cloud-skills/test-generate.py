@@ -25,7 +25,7 @@ class GenerateTest(unittest.TestCase):
         (self.root / "config/claude/hooks").mkdir(parents=True)
         self.skills_nix = self.root / "nix/nix-darwin/home-manager/skills.nix"
         self.skills_nix.parent.mkdir(parents=True)
-        self.skills_nix.write_text('localSkills = [ "eli33" ];\nskills.enable = [ "animate" ];\n')
+        self.skills_nix.write_text('localSkills = [ "eli33" ];\nskills.enable = [ "git-surgeon" ];\n')
         here = mock.patch.multiple(generate, HERE=self.root, ROOT=self.root)
         here.start()
         self.addCleanup(here.stop)
@@ -63,7 +63,7 @@ class GenerateTest(unittest.TestCase):
         self.assertEqual(self.run_mode("--check"), 0)
 
     def test_unclassified_skill_stops_generation_before_fetching(self):
-        self.skills_nix.write_text('localSkills = [ "eli33" ];\nskills.enable = [ "animate" "brand-new" ];\n')
+        self.skills_nix.write_text('localSkills = [ "eli33" ];\nskills.enable = [ "git-surgeon" "brand-new" ];\n')
         with self.assertRaisesRegex(ValueError, "brand-new"):
             self.run_mode()
         self.build_mock.assert_not_called()
