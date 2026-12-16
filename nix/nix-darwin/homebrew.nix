@@ -31,6 +31,7 @@ let
     "mas" # Mac App Store CLI
     "worktrunk"
     "roots"
+    "swiftly" # AeroSpace release build の Swift toolchain manager
     # `mo` と `mole` は同名バイナリを含むため、必要な link だけ activation で戻す。
     {
       name = "mo";
