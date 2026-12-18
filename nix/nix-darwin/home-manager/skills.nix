@@ -125,9 +125,16 @@ in
       filter.nameRegex = "tsuzuri";
     };
     # emil のスキルは互いを ../<名前>/SKILL.md で参照するため、全件を同じ場所へ配る。
+    # 上流は 5 件に disable-model-invocation を付けて明示起動専用にしているが、
+    # ここでは剥がして配り、モデルの自動選択にも載せる。
+    # 剥がしきれない行が残ればビルドを止めて上流の変更を確認する。
     sources.emil-skills = {
-      input = "emil-skills";
-      subdir = "skills";
+      path = pkgs.runCommand "emil-skills-model-invokable" { } ''
+        cp -R ${inputs.emil-skills}/skills "$out"
+        chmod -R u+w "$out"
+        find "$out" -name SKILL.md -exec sed -i '/^disable-model-invocation: true$/d' {} +
+        ! grep -rl "disable-model-invocation" "$out"
+      '';
       filter.maxDepth = 1;
     };
     sources.yomiyasu = {
