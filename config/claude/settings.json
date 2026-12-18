@@ -116,7 +116,7 @@
     "hyperframes@hyperframes": true,
     "obsidian@obsidian-skills": true,
     "dotfiles@synced": false,
-    "emil@emilkowalski": true,
+    "emil@emilkowalski": false,
     "pstack@pstack-claude": true
   },
   "extraKnownMarketplaces": {

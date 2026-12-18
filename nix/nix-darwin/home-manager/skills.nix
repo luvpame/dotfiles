@@ -124,6 +124,12 @@ in
       subdir = "skills";
       filter.nameRegex = "tsuzuri";
     };
+    # emil のスキルは互いを ../<名前>/SKILL.md で参照するため、全件を同じ場所へ配る。
+    sources.emil-skills = {
+      input = "emil-skills";
+      subdir = "skills";
+      filter.maxDepth = 1;
+    };
     sources.yomiyasu = {
       input = "yomiyasu";
       subdir = "skills";
@@ -135,8 +141,31 @@ in
     # コピー済み2件の内容変更は skill-patches/ と external-skills.nix で管理する。
     skills.enable = [
       "agent-browser"
+      "animate"
+      "animate-expo"
+      "animation-performance"
+      "animation-vocabulary"
+      "apple-design"
+      "ask-emil"
+      "ask-sonner"
+      "break-ui"
+      "choreograph"
       "code-simplifier"
+      "emil-design-eng"
       "empirical-prompt-tuning"
+      "find-animation-opportunities"
+      "fix-layout-shift"
+      "gestures"
+      "improve-animations"
+      "interrupt-ui"
+      "learn-taste"
+      "mobile-native"
+      "pick-ui-library"
+      "prototype"
+      "remove-animations"
+      "review-animations"
+      "ui-research"
+      "write-swift"
       "git-surgeon"
       "imozuru"
       "modern-web-guidance"

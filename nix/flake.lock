@@ -172,6 +172,23 @@
         "url": "https://github.com/tomasz-tomczyk/crit.git"
       }
     },
+    "emil-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797520543,
+        "narHash": "sha256-STIhhfZKmn0X4rbX7gdbmL3+RnMH6yo54pQ7qQFZutE=",
+        "owner": "emilkowalski",
+        "repo": "skills",
+        "rev": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emilkowalski",
+        "repo": "skills",
+        "rev": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -568,6 +585,7 @@
         "cclens": "cclens",
         "claude-code-source": "claude-code-source",
         "crit": "crit",
+        "emil-skills": "emil-skills",
         "git-surgeon": "git-surgeon",
         "guard-and-guide": "guard-and-guide",
         "home-manager": "home-manager",

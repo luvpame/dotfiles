@@ -47,6 +47,10 @@
       url = "github:nanaism/yomiyasu/7b212ff2f037953b8c233ae315e5c08e7fc36da6";
       flake = false;
     };
+    emil-skills = {
+      url = "github:emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95";
+      flake = false;
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-darwin = {
       url = "github:LnL7/nix-darwin";
