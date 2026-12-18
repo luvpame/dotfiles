@@ -124,11 +124,11 @@
     "claude-code-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1797523256,
-        "narHash": "sha256-nuK4XrNvfyWefoR3RhMhUdgW3PVtHqvVuNsriI3bDhM=",
+        "lastModified": 1797616870,
+        "narHash": "sha256-pnR7KUHgHwobVjx0R8Ke82/z3RZMEXu2hcowIGT2Vuc=",
         "owner": "ryoppippi",
         "repo": "claude-code-overlay",
-        "rev": "18ea985e2abb42197dbfd2663660cb6e92a19492",
+        "rev": "d03363a4c2a15923d11eed2fedcb1daced8b3633",
         "type": "github"
       },
       "original": {
@@ -159,11 +159,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797530961,
-        "narHash": "sha256-uurnjP8Frg2pkZG9bL48J0mMMhDd5W/jtNZlP5gZm2E=",
+        "lastModified": 1797601756,
+        "narHash": "sha256-eLpr1m6WILbr5T0enNX7trk6e4zHHxF4I6azMB9Bj2Y=",
         "ref": "refs/heads/main",
-        "rev": "88cb689d0d9ad3d9ec63395beeaee5024e7cc101",
-        "revCount": 1118,
+        "rev": "8ff4ad3ad453c2ff36d8a88bcd6adeab7690af88",
+        "revCount": 1119,
         "type": "git",
         "url": "https://github.com/tomasz-tomczyk/crit.git"
       },
