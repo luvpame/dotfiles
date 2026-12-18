@@ -4,7 +4,9 @@ import hashlib
 import json
 import re
 import shutil
+import tarfile
 import tempfile
+import urllib.request
 from pathlib import Path
 
 
@@ -17,8 +19,11 @@ class Skip(str):
 
 
 LOCAL = "local"
-# 配布するのはフックと、フックが使うスキル（narisumasi-guard.py が読む narisumasi）だけ。
-# skills.nix に載るスキルは、LOCAL か除外の理由のどちらかをここに書く。
+# ローカルに原本がなく、nix/flake.lock の emil-skills が指すリビジョンから生成時に取り込む。
+EMIL = "emilkowalski/skills"
+# 配布するのはフックと、フックが使うスキル（narisumasi-guard.py が読む narisumasi）、
+# それにクラウドではマーケットプレイス名の衝突で直接追加できない emil のスキル。
+# skills.nix に載るスキルは、LOCAL・EMIL か除外の理由のどれかをここに書く。
 SKILLS = {
     "narisumasi": LOCAL,
     "eli33": Skip("フックが使うスキル以外は配布しない"),
@@ -34,30 +39,31 @@ SKILLS = {
     "agent-browser": Skip("フックが使うスキル以外は配布しない"),
     "git-surgeon": Skip("フックが使うスキル以外は配布しない"),
     "agent-memory-repo": Skip("フックが使うスキル以外は配布しない"),
-    # emilkowalski/skills 由来。
-    "animate": Skip("フックが使うスキル以外は配布しない"),
-    "animate-expo": Skip("フックが使うスキル以外は配布しない"),
-    "animation-performance": Skip("フックが使うスキル以外は配布しない"),
-    "animation-vocabulary": Skip("フックが使うスキル以外は配布しない"),
-    "apple-design": Skip("フックが使うスキル以外は配布しない"),
-    "ask-emil": Skip("フックが使うスキル以外は配布しない"),
-    "ask-sonner": Skip("フックが使うスキル以外は配布しない"),
-    "break-ui": Skip("フックが使うスキル以外は配布しない"),
-    "choreograph": Skip("フックが使うスキル以外は配布しない"),
-    "emil-design-eng": Skip("フックが使うスキル以外は配布しない"),
-    "find-animation-opportunities": Skip("フックが使うスキル以外は配布しない"),
-    "fix-layout-shift": Skip("フックが使うスキル以外は配布しない"),
-    "gestures": Skip("フックが使うスキル以外は配布しない"),
-    "improve-animations": Skip("フックが使うスキル以外は配布しない"),
-    "interrupt-ui": Skip("フックが使うスキル以外は配布しない"),
-    "learn-taste": Skip("フックが使うスキル以外は配布しない"),
-    "mobile-native": Skip("フックが使うスキル以外は配布しない"),
-    "pick-ui-library": Skip("フックが使うスキル以外は配布しない"),
-    "prototype": Skip("フックが使うスキル以外は配布しない"),
-    "remove-animations": Skip("フックが使うスキル以外は配布しない"),
-    "review-animations": Skip("フックが使うスキル以外は配布しない"),
-    "ui-research": Skip("フックが使うスキル以外は配布しない"),
-    "write-swift": Skip("フックが使うスキル以外は配布しない"),
+    # emilkowalski/skills 由来。上流リポジトリはマーケットプレイスだが、
+    # 名前の衝突でクラウドに直接追加できないため、このプラグインに同梱する。
+    "animate": EMIL,
+    "animate-expo": EMIL,
+    "animation-performance": EMIL,
+    "animation-vocabulary": EMIL,
+    "apple-design": EMIL,
+    "ask-emil": EMIL,
+    "ask-sonner": EMIL,
+    "break-ui": EMIL,
+    "choreograph": EMIL,
+    "emil-design-eng": EMIL,
+    "find-animation-opportunities": EMIL,
+    "fix-layout-shift": EMIL,
+    "gestures": EMIL,
+    "improve-animations": EMIL,
+    "interrupt-ui": EMIL,
+    "learn-taste": EMIL,
+    "mobile-native": EMIL,
+    "pick-ui-library": EMIL,
+    "prototype": EMIL,
+    "remove-animations": EMIL,
+    "review-animations": EMIL,
+    "ui-research": EMIL,
+    "write-swift": EMIL,
 }
 # config/claude/hooks/ のフックは、(イベント, matcher) か除外の理由をここに書く。
 HOOKS = {
@@ -103,14 +109,41 @@ def files(root):
     }
 
 
+def fetch_emil_skills(work):
+    # nix 配布と同じリビジョンを使うため、flake.lock のピンを読んで上流のアーカイブを取る。
+    locked = json.loads((ROOT / "nix/flake.lock").read_text())["nodes"]["emil-skills"]["locked"]
+    archive = work / "emil-skills.tar.gz"
+    urllib.request.urlretrieve(
+        f"https://codeload.github.com/{locked['owner']}/{locked['repo']}/tar.gz/{locked['rev']}",
+        archive,
+    )
+    with tarfile.open(archive) as tar:
+        tar.extractall(work, filter="data")
+    return next(work.glob(f"{locked['repo']}-*/skills"))
+
+
 def generate(work):
     included = sorted(name for name, spec in SKILLS.items() if not isinstance(spec, Skip))
 
     bundle = work / "plugin"
     skills = bundle / "skills"
     skills.mkdir(parents=True)
+    emil_root = fetch_emil_skills(work) if any(SKILLS[name] == EMIL for name in included) else None
     for name in included:
-        shutil.copytree(ROOT / "config/agents/skills" / name, skills / name)
+        if SKILLS[name] == EMIL:
+            source = emil_root / name
+            if not (source / "SKILL.md").is_file():
+                raise ValueError(f"上流にスキルがありません: {name}")
+            shutil.copytree(source, skills / name)
+            # ローカルの nix 配布と揃え、明示起動専用の指定を剥がしてモデルの自動選択に載せる。
+            # 上流の記法が変わって剥がしきれなければ、生成を止めて差分を確認する。
+            skill_md = skills / name / "SKILL.md"
+            stripped = re.sub(r"(?m)^disable-model-invocation: true\n", "", skill_md.read_text())
+            skill_md.write_text(stripped)
+            if "disable-model-invocation" in stripped:
+                raise ValueError(f"disable-model-invocation を剥がせません: {name}")
+        else:
+            shutil.copytree(ROOT / "config/agents/skills" / name, skills / name)
 
     hooks = {}
     for name, (event, matcher) in ((n, s) for n, s in HOOKS.items() if not isinstance(s, Skip)):
@@ -127,7 +160,7 @@ def generate(work):
         write_json(bundle / "hooks/hooks.json", {"hooks": hooks})
 
     write_json(bundle / "SOURCES.json", {
-        "skills": {name: LOCAL for name in included},
+        "skills": {name: SKILLS[name] for name in included},
         "hooks": sorted(n for n, s in HOOKS.items() if not isinstance(s, Skip)),
     })
     for name in included:

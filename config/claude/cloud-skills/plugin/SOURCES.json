@@ -1,6 +1,29 @@
 {
   "skills": {
-    "narisumasi": "local"
+    "animate": "emilkowalski/skills",
+    "animate-expo": "emilkowalski/skills",
+    "animation-performance": "emilkowalski/skills",
+    "animation-vocabulary": "emilkowalski/skills",
+    "apple-design": "emilkowalski/skills",
+    "ask-emil": "emilkowalski/skills",
+    "ask-sonner": "emilkowalski/skills",
+    "break-ui": "emilkowalski/skills",
+    "choreograph": "emilkowalski/skills",
+    "emil-design-eng": "emilkowalski/skills",
+    "find-animation-opportunities": "emilkowalski/skills",
+    "fix-layout-shift": "emilkowalski/skills",
+    "gestures": "emilkowalski/skills",
+    "improve-animations": "emilkowalski/skills",
+    "interrupt-ui": "emilkowalski/skills",
+    "learn-taste": "emilkowalski/skills",
+    "mobile-native": "emilkowalski/skills",
+    "narisumasi": "local",
+    "pick-ui-library": "emilkowalski/skills",
+    "prototype": "emilkowalski/skills",
+    "remove-animations": "emilkowalski/skills",
+    "review-animations": "emilkowalski/skills",
+    "ui-research": "emilkowalski/skills",
+    "write-swift": "emilkowalski/skills"
   },
   "hooks": [
     "narisumasi-guard.py",

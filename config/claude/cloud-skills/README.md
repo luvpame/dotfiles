@@ -1,14 +1,15 @@
 # Claude Code on the web 用プラグイン
 
-dotfiles のフックと、フックが使うスキルを、クラウドのセッション（Claude Code on the web）で使う `dotfiles` プラグインにまとめたもの。
-配布するのはフックとフックが使うスキルだけで、それ以外のスキルは配布しない。
+dotfiles のフックと、フックが使うスキルと、emil のスキルを、クラウドのセッション（Claude Code on the web）で使う `dotfiles` プラグインにまとめたもの。
+配布するのはフックとフックが使うスキルと emil のスキルだけで、それ以外のスキルは配布しない。
 `plugin/` は `generate.py` の生成物なので、直接編集しない。原本は `config/agents/skills/` と `config/claude/hooks/` を使う。
 
 ## 入れるもの・入れないもの
 
-スキル（1件）
+スキル
 
 - narisumasi: narisumasi-guard.py が読む
+- emilkowalski/skills の 23 件: 上流リポジトリはマーケットプレイスとして公開されているが、名前 `skills` が衝突してクラウドに直接追加できないため同梱する。ローカル原本は持たず、生成時に `nix/flake.lock` の `emil-skills` が指すリビジョンのアーカイブから取り込む。ローカルの nix 配布と揃えて `disable-model-invocation` は剥がす。上流の更新は emil-skills のピン更新に乗って入る
 
 フック
 
@@ -35,14 +36,14 @@ python3 config/claude/cloud-skills/generate.py --check
 ## クラウドで使う
 
 1. [Claude のプラグイン設定](https://claude.ai/customize/plugins)でマーケットプレイス `luvpame/dotfiles` を追加し、`dotfiles` を有効にする。
-2. 新しいクラウドのセッションでフックが効く。スキルは narisumasi だけで、フック経由で読まれる。
+2. 新しいクラウドのセッションでフックが効く。narisumasi はフック経由で読まれ、emil のスキルはプラグインのスキルとして使える。
 
 claude.ai で有効にしたプラグインはローカルの CLI にも `dotfiles@synced` として同期されるため、`config/claude/settings.json` の `"dotfiles@synced": false` でローカルでは切っている。
 
 ## 新しいスキル・フックを足したとき
 
 `skills.nix` や `config/claude/hooks/` に載っていて `generate.py` の `SKILLS`・`HOOKS` に無い名前があると、生成は止まる。
-入れるなら `LOCAL`（フックはイベントと matcher）を、入れないなら `Skip("理由")` を書く。スキルを入れるのはフックが使うときだけにする。
+入れるなら `LOCAL` か `EMIL`（フックはイベントと matcher）を、入れないなら `Skip("理由")` を書く。`EMIL` は emilkowalski/skills 由来のスキルだけに使い、それ以外の外部スキルを入れる仕組みはない。それらを入れたくなったら generate.py の取得まわりを拡張するところから考える。
 
 ## まだ確かめていないこと
 
