@@ -292,11 +292,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797582665,
-        "narHash": "sha256-v98PEb2M0uUA18WO+x8H0lDB19Ok/6cwaKKyvdsAj5E=",
+        "lastModified": 1797635490,
+        "narHash": "sha256-u6AMg34JSUFAdhHaUSdkZOVMvNRKnCuf3zMY+uo/1nE=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "4b3290ba6723372ceeb56daba576657b50010511",
+        "rev": "7ae6f96527fc3c93cd66d32976d5653517190aec",
         "type": "github"
       },
       "original": {
