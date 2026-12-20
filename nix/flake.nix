@@ -27,10 +27,6 @@
       url = "github:MaryCache/tsuzuri/61e346b5d491b6b25b9b4be28f9496fdfc14789a";
       flake = false;
     };
-    natural-japanese = {
-      url = "github:coji/natural-japanese/840bd400cbcb64c8b64d492a144da54fc05776c5";
-      flake = false;
-    };
     security-audit-skill = {
       url = "github:cloudflare/security-audit-skill/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8";
       flake = false;

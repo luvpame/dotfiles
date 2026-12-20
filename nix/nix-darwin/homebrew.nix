@@ -20,7 +20,7 @@ let
   tapNames = [
     "abue-ammar/tinycast"
     "yetanotherbrowser/tap"
-    "nikitabobko/tap" # aerospace
+    "luvpame/tap" # aerospace (fork)
     "gauthierpiarrette/highball"
     "luvpame/dotfiles-local"
   ];
@@ -37,7 +37,7 @@ let
     "wezterm"
     "1password"
     "1password-cli"
-    "aerospace"
+    "luvpame/tap/aerospace"
     # thaw 3.0.0 は macOS 27 必須。macOS 26 の間は 2.1.0 ピンのローカル cask を使う。
     # macOS 27 以降に上げたら mainline の "thaw" に戻すこと。
     "luvpame/dotfiles-local/thaw@2.1.0"

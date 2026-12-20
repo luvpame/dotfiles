@@ -1,5 +1,6 @@
 {
   "extensions": [
+    "github/gh-pr-artifact",
     "koki-develop/gh-grass"
   ]
 }

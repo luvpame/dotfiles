@@ -4,6 +4,9 @@ config-version = 2
 # AeroSpace起動後に実行するコマンドを追加できます
 # 利用可能なコマンド: https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = []
+on-focus-changed = []
+
+exec-on-workspace-change = []
 # ログイン時にAeroSpaceを起動する
 start-at-login = true
 # 正規化設定。参照: https://nikitabobko.github.io/AeroSpace/guide#normalization
@@ -43,10 +46,6 @@ on-mode-changed = []
 # 参照: https://nikitabobko.github.io/AeroSpace/goodies#automation
 
 [[on-window-detected]]
-if.app-id = "com.apple.ScreenContinuity"
-run = "layout tiling"
-
-[[on-window-detected]]
 if.app-id = "com.stengo.DeskPad"
 run = "move-node-to-workspace 1" # DeskPadをワークスペース1に移動
 
@@ -55,8 +54,8 @@ if.app-id = "dev.serafim.fast"
 run = "move-node-to-workspace 1" # yabをワークスペース1に移動
 
 [[on-window-detected]]
-if.app-id = "com.openai.codex"
-run = "move-node-to-workspace 1" # Codexをワークスペース1に移動
+if.app-id = "com.tinyspeck.slackmacgap"
+run = "move-node-to-workspace 2" # Slackをワークスペース2に移動
 
 [[on-window-detected]]
 if.app-id = "com.anthropic.aibo.macOS"
@@ -68,8 +67,8 @@ if.app-id = "com.linear"
 run = "move-node-to-workspace 4" # Linearをワークスペース4に移動
 
 [[on-window-detected]]
-if.app-id = "com.spotify.client"
-run = "move-node-to-workspace 0" # Spotifyをワークスペース0に移動
+if.app-id = "com.anthropic.claudefordesktop"
+run = "move-node-to-workspace 5" # Claudeをワークスペース5に移動
 
 [[on-window-detected]]
 if.app-id = "com.sequel-ace.sequel-ace"
@@ -78,6 +77,14 @@ run = "move-node-to-workspace 6" # Sequel Ace ワークスペース6に移動
 [[on-window-detected]]
 if.app-id = "com.superlogical.rex"
 run = ["layout tiling", "move-node-to-workspace 7"] # Rex Betaをワークスペース7に移動
+
+[[on-window-detected]]
+if.app-id = "com.spotify.client"
+run = "move-node-to-workspace 8" # Spotifyをワークスペース8に移動
+
+[[on-window-detected]]
+if.app-id = "md.obsidian"
+run = "move-node-to-workspace 9" # Obsidianをワークスペース9に移動
 
 [[on-window-detected]]
 if.app-id = "com.google.chrome.for.testing"
@@ -120,7 +127,7 @@ preset = "qwerty"
 #   複数のパターンを配列で指定可能（最初にマッチしたものが使用される）
 
 [workspace-to-monitor-force-assignment]
-0 = "secondary"      # ワークスペース0をセカンダリモニターに割り当て
+0 = "DeskPad*"  # ワークスペース0をDeskPad(仮想ディスプレイ)に割り当て
 1 = "main"      # ワークスペース1をメインモニターに割り当て
 2 = "main"      # ワークスペース2をメインモニターに割り当て
 3 = "main"      # ワークスペース3をメインモニターに割り当て
@@ -128,8 +135,8 @@ preset = "qwerty"
 5 = "main"      # ワークスペース5をメインモニターに割り当て
 6 = "main"      # ワークスペース6をメインモニターに割り当て
 7 = "main"      # ワークスペース7をメインモニターに割り当て
-8 = "main"      # ワークスペース8をメインモニターに割り当て
-9 = "main"      # ワークスペース9をメインモニターに割り当て
+8 = "^built-in retina display$" # ワークスペース8をセカンダリモニターに割り当て
+9 = "^built-in retina display$" # ワークスペース9をセカンダリモニターに割り当て
 
 
 # ウィンドウ間のギャップ(inner-*)とモニター端とのギャップ(outer-*)
@@ -239,3 +246,15 @@ alt-shift-h = ["join-with left", "mode main"]
 alt-shift-j = ["join-with down", "mode main"]
 alt-shift-k = ["join-with up", "mode main"]
 alt-shift-l = ["join-with right", "mode main"]
+
+# --- luvpame fork features ---
+[border]
+enable = true
+width = 2
+color = "#ff2e93"
+
+[workspace-bar]
+enable = true
+position = "left"
+height = 32
+show-app-icons = true
