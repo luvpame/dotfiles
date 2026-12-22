@@ -159,11 +159,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797672776,
-        "narHash": "sha256-zqM/UnF/bsoRT/Gku9iP7zAQAJ8Rh4uej7mMvwlEaCI=",
+        "lastModified": 1797960502,
+        "narHash": "sha256-wk87W3OA56oYkqMpikmVTyqG2vtJ0/qN9+BYP7TUioc=",
         "ref": "refs/heads/main",
-        "rev": "48b0915d4ffacfe3fcaa760fc2c511701c40a693",
-        "revCount": 1121,
+        "rev": "4e8676056e16dd94e5bcdbaa92b3885d58b1a266",
+        "revCount": 1124,
         "type": "git",
         "url": "https://github.com/tomasz-tomczyk/crit.git"
       },
@@ -292,11 +292,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797685625,
-        "narHash": "sha256-sGuxstj30RWEqPNxlZbvzBQL8jIWcEP3PZbggaOlJ8E=",
+        "lastModified": 1797952253,
+        "narHash": "sha256-q3UvLe2mi5+RXg+5uf08oSPkiyboKwX/ksMkknuqobc=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "dc10660520d03cc3e961f824dbf28f6cf546605c",
+        "rev": "1bb722d9273cf4fce9f72af718b6de853f2bfc46",
         "type": "github"
       },
       "original": {
