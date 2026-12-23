@@ -124,11 +124,11 @@
     "claude-code-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1797932319,
-        "narHash": "sha256-WhRhP2J1gS5rti23APf9f38GL3zjKJ+VItFbyPKFYOg=",
+        "lastModified": 1797978779,
+        "narHash": "sha256-s0Td2hnsp2KJ/3xJ8sSqrlO1QOE791tibUCnd9nxAr8=",
         "owner": "ryoppippi",
         "repo": "claude-code-overlay",
-        "rev": "62f2a1d67e075f614604e231ca1671675e819cc7",
+        "rev": "4038e684e340db64efd811372a07bdb6074270b6",
         "type": "github"
       },
       "original": {
