@@ -75,6 +75,7 @@ let
     "luvpame/dotfiles-local/mozkey"
     "tactile"
     "ghostvm"
+    "ollama-app"
     "tailscale-app"
 
     ### Fonts

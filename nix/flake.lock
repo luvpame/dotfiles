@@ -1,5 +1,39 @@
 {
   "nodes": {
+    "agent-browser-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793748958,
+        "narHash": "sha256-dN9PIp0ir3rg6Gv57cdcCZ65n5eHW0icfloaVCdSVys=",
+        "owner": "vercel-labs",
+        "repo": "agent-browser",
+        "rev": "d52a5e90c372ec4710c69adc3837ac14bbd852aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vercel-labs",
+        "ref": "v0.41.2",
+        "repo": "agent-browser",
+        "type": "github"
+      }
+    },
+    "agent-memory-repo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791330739,
+        "narHash": "sha256-JVJBthVHSlmOei1/HyfP5hPBEYFtGI2j8a/1pzaOA1U=",
+        "owner": "AgentMemoryRepo",
+        "repo": "agentmemoryrepo",
+        "rev": "8798cb26c817d451a5ed6cba0ad8d9eca8d5ec3e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AgentMemoryRepo",
+        "repo": "agentmemoryrepo",
+        "rev": "8798cb26c817d451a5ed6cba0ad8d9eca8d5ec3e",
+        "type": "github"
+      }
+    },
     "agent-skills": {
       "inputs": {
         "nixpkgs": [
@@ -87,6 +121,22 @@
         "type": "github"
       }
     },
+    "claude-code-source": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798100493,
+        "narHash": "sha256-JmILMdSeRfktJIsiyOCBb2qNXvq2SGKAWmn2St/EXRg=",
+        "owner": "ryoppippi",
+        "repo": "claude-code-overlay",
+        "rev": "bd296ded72a124149ed4c900a1e69029fca4442f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ryoppippi",
+        "repo": "claude-code-overlay",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1781825982,
@@ -109,11 +159,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797087544,
-        "narHash": "sha256-3EPYizi+JjCC/AaE4brdtegvp+NKvwh06iTHIOVIvAI=",
+        "lastModified": 1797960502,
+        "narHash": "sha256-wk87W3OA56oYkqMpikmVTyqG2vtJ0/qN9+BYP7TUioc=",
         "ref": "refs/heads/main",
-        "rev": "f8e9bca21823dee58e1d76d9bc367c6e9f69f27f",
-        "revCount": 1107,
+        "rev": "4e8676056e16dd94e5bcdbaa92b3885d58b1a266",
+        "revCount": 1124,
         "type": "git",
         "url": "https://github.com/tomasz-tomczyk/crit.git"
       },
@@ -125,17 +175,17 @@
     "emil-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1794226046,
-        "narHash": "sha256-C+d01N8ACWXcd5EGqQndkiQR8VFmOZ/lg6fTKMhWzYc=",
+        "lastModified": 1797520543,
+        "narHash": "sha256-STIhhfZKmn0X4rbX7gdbmL3+RnMH6yo54pQ7qQFZutE=",
         "owner": "emilkowalski",
         "repo": "skills",
-        "rev": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+        "rev": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
         "type": "github"
       },
       "original": {
         "owner": "emilkowalski",
         "repo": "skills",
-        "rev": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+        "rev": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
         "type": "github"
       }
     },
@@ -213,6 +263,27 @@
         "type": "github"
       }
     },
+    "git-surgeon": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791662132,
+        "narHash": "sha256-oWrPbQHa9IVlhFnJen/lf/DS73/zNTyBeh/Gb3ioaSo=",
+        "owner": "raine",
+        "repo": "git-surgeon",
+        "rev": "ecf6dc42172ba757cc03bce1800ba1db45779f46",
+        "type": "github"
+      },
+      "original": {
+        "owner": "raine",
+        "repo": "git-surgeon",
+        "rev": "ecf6dc42172ba757cc03bce1800ba1db45779f46",
+        "type": "github"
+      }
+    },
     "guard-and-guide": {
       "inputs": {
         "git-hooks": "git-hooks",
@@ -221,11 +292,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797058155,
-        "narHash": "sha256-WwBfAECXsYCnXNr6avSzfXySm++IAF11pqQv+hRm8RY=",
+        "lastModified": 1798012100,
+        "narHash": "sha256-zBACzziZxbvNibL5nKIfqEb88EYWfYXuQkHBfB9AtwY=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "2abef83cbb03cf3b8525d3555512ac28237ccc2a",
+        "rev": "b52f6fae64deb5ee4934085f3ba8fd37d471fa73",
         "type": "github"
       },
       "original": {
@@ -278,6 +349,23 @@
         "type": "github"
       }
     },
+    "imozuru": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793197058,
+        "narHash": "sha256-LrYzlLo4LYLmgFdQcHjlL3ALP1jbOr+oqTgoAdunWGU=",
+        "owner": "MaryCache",
+        "repo": "imozuru",
+        "rev": "808407e501bc5a1e596655b0a6d62e1f3b20ba1b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MaryCache",
+        "repo": "imozuru",
+        "rev": "808407e501bc5a1e596655b0a6d62e1f3b20ba1b",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1763762820,
@@ -290,6 +378,23 @@
       "original": {
         "owner": "vic",
         "repo": "import-tree",
+        "type": "github"
+      }
+    },
+    "mizchi-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792324323,
+        "narHash": "sha256-QYE0a9wYoMPaH+mnWzLx5DjDcuTtWE14fs60kX41fKA=",
+        "owner": "mizchi",
+        "repo": "skills",
+        "rev": "ab4eb2f7a92a13fb37c225ab427f2f492143ace1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mizchi",
+        "repo": "skills",
+        "rev": "ab4eb2f7a92a13fb37c225ab427f2f492143ace1",
         "type": "github"
       }
     },
@@ -317,11 +422,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797049287,
-        "narHash": "sha256-/yr7V0tJzNGnTlTKwgC9R4iTCGrxPJGntqD9C9vg/Qw=",
+        "lastModified": 1798087614,
+        "narHash": "sha256-8Wr9GxYa8qw1hUvZrAhEn4ajCYqEgOszpx+JADcBlWE=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "7204741c725648d4b954553c856139a7569a379f",
+        "rev": "193967a6b7ee10901e53b71eb3a8570f7519bfed",
         "type": "github"
       },
       "original": {
@@ -359,11 +464,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796554698,
-        "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
+        "lastModified": 1797756384,
+        "narHash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
+        "rev": "4894db370ace3c3b695b176365a012301beff053",
         "type": "github"
       },
       "original": {
@@ -421,11 +526,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797024251,
-        "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5845f98838c97f955775009bea141c8e442b692c",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -457,11 +562,11 @@
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64"
       },
       "locked": {
-        "lastModified": 1797026322,
-        "narHash": "sha256-ip/MzyjVi29f2MoYCYYPIN3UpeUmAElD2U7D/h5A6KE=",
+        "lastModified": 1797890021,
+        "narHash": "sha256-mpYCgSricM4sIPjjlb88CszuQAwZXpFoWERLAKnA3MI=",
         "owner": "earendil-works",
         "repo": "pi",
-        "rev": "23b38e60d3506a7fefc2b31db65e680f4d7a8350",
+        "rev": "968e93846beaa5c881d32ed95dd8b7be072e323f",
         "type": "github"
       },
       "original": {
@@ -473,14 +578,20 @@
     },
     "root": {
       "inputs": {
+        "agent-browser-skills": "agent-browser-skills",
+        "agent-memory-repo": "agent-memory-repo",
         "agent-skills": "agent-skills",
         "anthropic-skills": "anthropic-skills",
         "cclens": "cclens",
+        "claude-code-source": "claude-code-source",
         "crit": "crit",
         "emil-skills": "emil-skills",
+        "git-surgeon": "git-surgeon",
         "guard-and-guide": "guard-and-guide",
         "home-manager": "home-manager",
         "hunk": "hunk",
+        "imozuru": "imozuru",
+        "mizchi-skills": "mizchi-skills",
         "modern-web-guidance": "modern-web-guidance",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
