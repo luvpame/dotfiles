@@ -8,8 +8,8 @@ hook_env.cache_ttl = "1h"
 compile = false
 
 [tools]
-bun = "1.3.13"
-node = "26.12.1"
+bun = "latest"
+node = "latest"
 python = "3.14.4"
 lua = "5.1"
 pnpm = "latest"
