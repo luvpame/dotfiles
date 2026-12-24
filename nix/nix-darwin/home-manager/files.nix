@@ -27,8 +27,6 @@ in
     "rex/plugins/leaf/init.lua".source = "${pkgs.leaf}/share/rex/plugins/leaf/init.lua";
     # cage: archive/cage へ退避
 
-    # Runtime stateを含むHunkの親directory linkはT24でfile単位へ分割する。
-    hunk.source = oos "${configRoot}/hunk";
     wezterm.source = oos "${configRoot}/wezterm";
     zed.source = oos "${configRoot}/zed";
     guard-and-guide.source = oos "${configRoot}/guard-and-guide";

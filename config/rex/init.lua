@@ -9,7 +9,6 @@ rex.bind("ctrl+j>l", "pane.focus", { direction = "right" })
 rex.bind("ctrl+j>r", "client.mode.enter", { name = "resize" })
 rex.bind("ctrl+j>t", "floating_terminal")
 rex.bind("ctrl+j>g", "lazygit_pane")
-rex.bind("ctrl+j>d", "hunk_diff")
 rex.bind("ctrl+j>b", "repository_picker")
 rex.bind("ctrl+j>p", "worktree_picker")
 rex.bind("ctrl+j>shift+r", "pr_review")
@@ -397,20 +396,6 @@ rex.action {
     local result, err = rex.session.new_layer {
       bounds = { 0.1, 0.1, 0.8, 0.8 },
       layout = terminal_layout(ctx, { "fish" }),
-      focus = true,
-    }
-    if err then error(err, 0) end
-    return result
-  end,
-}
-
-rex.action {
-  name = "hunk_diff",
-  title = "Open Hunk Diff",
-  run = function(ctx)
-    local result, err = rex.session.new_layer {
-      bounds = { 0, 0, 1, 1 },
-      layout = terminal_layout(ctx, { "hunk", "diff" }),
       focus = true,
     }
     if err then error(err, 0) end

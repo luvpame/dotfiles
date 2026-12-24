@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUI/CLI 棚卸し</title>
+<style>
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --bg: #f5f5f4;
+    --card: #ffffff;
+    --border: #e4e4e0;
+    --text: #1c1c1a;
+    --muted: #6b6b66;
+    --keep: #16a34a;
+    --delete: #dc2626;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: -apple-system, "Hiragino Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 32px 16px 120px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    padding: 12px 0;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform 120ms var(--ease-out), background 120ms;
+  }
+  .chip:active { transform: scale(0.95); }
+  .chip[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+  .spacer { flex: 1; }
+  .export {
+    background: var(--accent); color: #fff; border: none;
+    border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms var(--ease-out);
+  }
+  .export:active { transform: scale(0.97); }
+  .export.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+  .stats { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
+  .stats b { color: var(--text); }
+
+  .table-wrap { overflow-x: auto; border-radius: 12px; }
+  table { width: 100%; min-width: 940px; table-layout: fixed; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  col.c-name { width: 150px; }
+  col.c-kind { width: 42px; }
+  col.c-src { width: 92px; }
+  col.c-decision { width: 172px; }
+  col.c-memo { width: 170px; }
+  th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; overflow-wrap: break-word; }
+  tr:last-child td { border-bottom: none; }
+  tr[data-decision="keep"] { background: #f0fdf4; }
+  tr[data-decision="delete"] { background: #fef2f2; }
+  .name { font-weight: 600; font-family: ui-monospace, monospace; font-size: 12.5px; }
+  .src { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .cat { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  .decision { display: flex; gap: 4px; flex-wrap: nowrap; }
+  .decision button {
+    flex: 1;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform 120ms var(--ease-out);
+  }
+  .decision button:active { transform: scale(0.94); }
+  .decision button.on-keep { background: var(--keep); color: #fff; border-color: var(--keep); }
+  .decision button.on-delete { background: var(--delete); color: #fff; border-color: var(--delete); }
+  .decision button.on-undecided { background: #52525b; color: #fff; border-color: #52525b; }
+
+  .desc { font-size: 12px; color: #3f3f3c; min-width: 180px; }
+  .memo input {
+    width: 100%; min-width: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    background: transparent;
+    transition: border-color 120ms;
+  }
+  .memo input:focus { outline: none; border-color: var(--accent); background: #fff; }
+  .memo input:not(:placeholder-shown) { border-color: var(--border); background: #fff; }
+
+  #toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: #1c1c1a; color: #fff;
+    padding: 8px 16px; border-radius: 8px; font-size: 13px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  details { margin-top: 20px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GUI / CLI 棚卸し</h1>
+  <p class="sub">各項目に 残す / 消す / 未定 をつけてメモを書き、「JSON をエクスポート」で出力。状態は localStorage に自動保存されます。</p>
+
+  <div class="toolbar" id="filters">
+    <button class="chip" data-f="all" aria-pressed="true">すべて</button>
+    <button class="chip" data-f="gui" aria-pressed="false">GUI</button>
+    <button class="chip" data-f="cli" aria-pressed="false">CLI</button>
+    <button class="chip" data-f="undecided" aria-pressed="false">未判定のみ</button>
+    <div class="spacer"></div>
+    <button class="export secondary" id="copy">コピー</button>
+    <button class="export" id="download">JSON をエクスポート</button>
+  </div>
+  <div class="stats" id="stats"></div>
+
+  <div class="table-wrap">
+  <table>
+    <colgroup><col class="c-name"><col><col class="c-kind"><col class="c-src"><col class="c-decision"><col class="c-memo"></colgroup>
+    <thead>
+      <tr><th>名前</th><th>説明</th><th>種別</th><th>ソース</th><th>判定</th><th>メモ</th></tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  </div>
+
+  <details>
+    <summary>出力 JSON の形式</summary>
+    <pre>{ "exportedAt": "...", "items": [ { "name", "kind", "source", "decision": "keep|delete|undecided", "memo" } ] }</pre>
+  </details>
+</div>
+<div id="toast"></div>
+
+<script>
+const ITEMS = [
+  // GUI — Homebrew cask
+  ...cask(["1password","aerospace","altserver","ankerwork","azookey","cap","capsomnia","crisp","cursor","devin-desktop","discord","ghostvm","grok-bot","grok-build","grok-build-app","hhkb","highball","keycastr","logi-options+","logitech-g-hub","mozkey","nani","notchnook","ollama-app","portkiller","rekordbox","rex-beta","scroll-reverser","shottr","spotify","status-trio","steam","tactile","tailscale-app","thaw@2.1.0","thebrowsercompany-dia","tinycast","visual-studio-code","wallspace","wezterm","yab","zed"]),
+  // GUI — Mac App Store
+  ...mas(["Klack","RunCatNeo","Xcode"]),
+  // GUI — 手動インストール等(管理元不明)
+  ...manual(["Compass","Helium","MillenVPN","Mozc","Muse","SoundCloud","Vane","Pique","hhkb-keymap-tool"]),
+  // GUI — フォント(cask)
+  { name: "font-monaspace", kind: "gui", source: "brew-cask(font)" },
+  { name: "font-plemol-jp-nf", kind: "gui", source: "brew-cask(font)" },
+  // CLI — Homebrew formula
+  { name: "1password-cli", kind: "cli", source: "brew-cask" },
+  { name: "cursor-cli", kind: "cli", source: "brew-cask" },
+  ...brewf(["fisher","mas","mole","ripgrep","worktrunk"]),
+  // CLI — nix (home-manager packages.nix)
+  ...nix(["efm-langserver","oxfmt","nixfmt","nixd","statix","deadnix","shellcheck","shfmt","stylua","lua-language-server","css-variables-language-server","yamllint","fzf","bat","ripgrep","eza","fish","zoxide","gh","git","mergiraf","just","nh","mise","jq","jnv","luarocks","neovim","tre-command","ffmpeg","hyperfine","fd","wget","cloudflared","just-lsp","tmux","ghq","direnv","devenv","nix-direnv","lazygit","leaf","openssl","yazi","7zz-rar","imagemagick","resvg","poppler-utils","python3","tesseract","yt-dlp","socat","ov","guard-and-guide","hunk","crit","pi","cliamp"]),
+];
+function cask(n){ return n.map(name => ({name, kind:"gui", source:"brew-cask"})); }
+function mas(n){ return n.map(name => ({name, kind:"gui", source:"mas"})); }
+function manual(n){ return n.map(name => ({name, kind:"gui", source:"manual"})); }
+function brewf(n){ return n.map(name => ({name, kind:"cli", source:"brew-formula"})); }
+function nix(n){ return n.map(name => ({name, kind:"cli", source:"nix"})); }
+
+// ツール説明(1行)
+const DESC = {
+  // GUI cask
+  "1password": "パスワードマネージャー",
+  "aerospace": "i3ライクなタイル型ウィンドウマネージャー",
+  "altserver": "iPhoneへAltStoreをサイドロードするための companion アプリ",
+  "ankerwork": "Anker製Webカメラ/スピーカーの設定ツール",
+  "azookey": "日本語IME(macOS版)",
+  "cap": "画面録画アプリ(Cap)",
+  "capsomnia": "Macをスリープさせない常時起動ユーティリティ",
+  "crisp": "カスタマーサポート向けチャットアプリ",
+  "cursor": "AIエディタ(Cursor)",
+  "devin-desktop": "Devinのデスクトップクライアント",
+  "discord": "チャット/通話アプリ",
+  "ghostvm": "macOS向け仮想マシンアプリ",
+  "grok-bot": "Grok関連アプリ(用途確認推奨)",
+  "grok-build": "Grok関連アプリ(用途確認推奨)",
+  "grok-build-app": "Grok関連アプリ(用途確認推奨)",
+  "hhkb": "HHKBキーマップ変更ツール",
+  "highball": "メニューバー/ユーティリティアプリ(用途確認推奨)",
+  "keycastr": "キー入力を画面に表示するツール(配信・収録用)",
+  "logi-options+": "Logicoolマウス/キーボード設定ツール",
+  "logitech-g-hub": "Logicool G デバイス設定ツール",
+  "mozkey": "日本語入力関連(azookey/Mozc系・用途確認推奨)",
+  "nani": "ユーティリティアプリ(用途確認推奨)",
+  "notchnook": "ノッチを活用するDynamic Island風アプリ",
+  "ollama-app": "ローカルLLM実行環境 Ollama のGUI/メニューバーアプリ",
+  "portkiller": "ポート占有プロセスを殺すメニューバーアプリ",
+  "rekordbox": "Pioneer DJ向け楽曲管理/DJソフト",
+  "rex-beta": "ターミナルマルチプレクサ系アプリ Rex(β)",
+  "scroll-reverser": "スクロール方向をデバイス別に反転",
+  "shottr": "スクリーンショット/注釈/計測ツール",
+  "spotify": "音楽ストリーミング",
+  "status-trio": "メニューバーステータス表示アプリ(用途確認推奨)",
+  "steam": "ゲームプラットフォーム",
+  "tactile": "マルチタッチ/触覚系ユーティリティ(用途確認推奨)",
+  "tailscale-app": "WireGuardベースのVPN(Tailscale)",
+  "thaw@2.1.0": "メニューバーアイコン整理アプリ(バージョン固定)",
+  "thebrowsercompany-dia": "Browser Company製AIブラウザ Dia",
+  "tinycast": "小さなキャスト/再生アプリ(用途確認推奨)",
+  "visual-studio-code": "エディタ(VS Code)",
+  "wallspace": "壁紙変更アプリ",
+  "wezterm": "GPU描画ターミナルエミュレーター",
+  "yab": "ローカルLLM系アプリ(用途確認推奨)",
+  "zed": "高速エディタ(Zed)",
+  // mas
+  "Klack": "タイピング音を鳴らすメカニカルキーボード音アプリ",
+  "RunCatNeo": "メニューバーで猫がCPU使用率に応じて走るアプリ",
+  "Xcode": "Apple公式IDE( iOS/macOS開発・証明書にも必要)",
+  // manual
+  "Compass": "手動インストール(用途確認推奨)",
+  "Helium": "手動インストール(用途確認推奨)",
+  "MillenVPN": "VPNクライアント(手動インストール)",
+  "Mozc": "Google日本語入力エンジン",
+  "Muse": "手動インストール(用途確認推奨)",
+  "SoundCloud": "音楽ストリーミング",
+  "Vane": "手動インストール(用途確認推奨)",
+  "Pique": "手動インストール(用途確認推奨)",
+  "hhkb-keymap-tool": "HHKBキーマップ変更ツール",
+  // font
+  "font-monaspace": "GitHub製プログラミングフォント",
+  "font-plemol-jp-nf": "日本語プログラミングフォント PlemolJP(Nerd Font版)",
+  // CLI cask/formula
+  "1password-cli": "1Password CLI (opコマンド。シェル連携・secret参照)",
+  "cursor-cli": "CursorのCLI/agentモード起動用",
+  "fisher": "fishシェルのプラグインマネージャー",
+  "mas": "Mac App Store CLIインターフェース",
+  "mole": "macOSクリーンアップ/最適化CLI",
+  "ripgrep": "高速grep(rg)。brewとnixで重複",
+  "worktrunk": "git worktree管理CLI",
+  // nix
+  "efm-langserver": "汎用LSPブリッジ(任意ツールをLSP化)",
+  "oxfmt": "フォーマッタ(用途確認推奨)",
+  "nixfmt": "Nixコードフォーマッタ",
+  "nixd": "Nix言語サーバー",
+  "statix": "Nixリンタ",
+  "deadnix": "未使用Nixコード検出",
+  "shellcheck": "シェルスクリプトリンタ",
+  "shfmt": "シェルスクリプトフォーマッタ",
+  "stylua": "Luaフォーマッタ",
+  "lua-language-server": "Lua LSP",
+  "css-variables-language-server": "CSS変数補完LSP",
+  "yamllint": "YAMLリンタ",
+  "fzf": "ファジーファインダー",
+  "bat": "cat代替(シンタックスハイライト付き)",
+  "eza": "ls代替(アイコン・Git表示)",
+  "fish": "fishシェル本体",
+  "zoxide": "賢いcd(頻度ベースジャンプ)",
+  "gh": "GitHub CLI",
+  "git": "バージョン管理",
+  "mergiraf": "構文木ベースのマージコンフリクト解消ツール",
+  "just": "コマンドランナー(justfile)",
+  "nh": "Nix/NixOS/home-manager操作ヘルパー",
+  "mise": "ランタイムバージョン管理(asdf互換)",
+  "jq": "JSONクエリ/加工",
+  "jnv": "jqをインタラクティブに試せるビューア",
+  "luarocks": "Luaパッケージマネージャー",
+  "neovim": "エディタ",
+  "tre-command": "tree代替(エイリアスジャンプ付き)",
+  "ffmpeg": "動画/音声変換",
+  "hyperfine": "コマンドベンチマーク",
+  "fd": "find代替",
+  "wget": "ファイルダウンロード",
+  "cloudflared": "Cloudflare Tunnelクライアント",
+  "just-lsp": "justfile用LSP",
+  "tmux": "ターミナルマルチプレクサ",
+  "ghq": "リポジトリクローン管理",
+  "direnv": "ディレクトリ単位の環境変数ロード",
+  "devenv": "Nixベース開発環境構築",
+  "nix-direnv": "direnvのnix連携高速版",
+  "lazygit": "git TUI",
+  "leaf": "pkgs配下の自作パッケージ(用途確認推奨)",
+  "openssl": "TLS/暗号ライブラリ・CLI",
+  "yazi": "ターミナルファイルマネージャー",
+  "7zz-rar": "7zアーカイバ(RAR対応版)",
+  "imagemagick": "画像変換/加工",
+  "resvg": "SVGレンダリング",
+  "poppler-utils": "PDF処理(pdftotext等)",
+  "python3": "Pythonランタイム",
+  "tesseract": "OCRエンジン",
+  "yt-dlp": "動画ダウンローダー",
+  "socat": "ソケット多目的リレー",
+  "ov": "高機能ページャー",
+  "guard-and-guide": "外部flake入力のツール(用途確認推奨)",
+  "hunk": "外部flake入力のツール(用途確認推奨)",
+  "crit": "外部flake入力のツール(用途確認推奨)",
+  "pi": "このコーディングエージェント(pi)",
+  "cliamp": "用途確認推奨",
+};
+for (const item of ITEMS) item.description = DESC[item.name] || "";
+
+const STORE_KEY = "inventory-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
+
+const tbody = document.getElementById("tbody");
+for (const item of ITEMS) {
+  const saved = state[item.name] || {};
+  const tr = document.createElement("tr");
+  tr.dataset.kind = item.kind;
+  tr.dataset.decision = saved.decision || "";
+  tr.innerHTML = `
+    <td class="name"></td>
+    <td class="desc">${item.description}</td>
+    <td class="cat">${item.kind}</td>
+    <td class="src">${item.source}</td>
+    <td class="decision">
+      <button data-d="keep">残す</button>
+      <button data-d="delete">消す</button>
+      <button data-d="undecided">未定</button>
+    </td>
+    <td class="memo"><input type="text" placeholder="メモ…" value="${(saved.memo||"").replace(/"/g,"&quot;")}"></td>
+  `;
+  tr.querySelector(".name").textContent = item.name;
+  const input = tr.querySelector("input");
+  input.addEventListener("input", () => { save(item.name, tr.dataset.decision, input.value); updateStats(); });
+  for (const btn of tr.querySelectorAll(".decision button")) {
+    btn.addEventListener("click", () => {
+      const d = tr.dataset.decision === btn.dataset.d ? "" : btn.dataset.d;
+      tr.dataset.decision = d;
+      save(item.name, d, input.value);
+      paint(tr); updateStats();
+    });
+  }
+  paint(tr);
+  tbody.appendChild(tr);
+}
+
+function paint(tr) {
+  for (const btn of tr.querySelectorAll(".decision button")) {
+    btn.className = tr.dataset.decision === btn.dataset.d ? "on-" + btn.dataset.d : "";
+  }
+}
+function save(name, decision, memo) {
+  state[name] = { decision: decision || "undecided", memo };
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+function updateStats() {
+  const counts = { keep: 0, delete: 0, undecided: 0 };
+  for (const item of ITEMS) {
+    const d = (state[item.name] && state[item.name].decision) || "undecided";
+    counts[d] = (counts[d] || 0) + 1;
+  }
+  document.getElementById("stats").innerHTML =
+    `全 <b>${ITEMS.length}</b> 件 — 残す <b>${counts.keep}</b> / 消す <b>${counts.delete}</b> / 未定 <b>${counts.undecided}</b>`;
+}
+updateStats();
+
+// フィルタ
+let filter = "all";
+document.getElementById("filters").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  filter = chip.dataset.f;
+  for (const c of document.querySelectorAll(".chip")) c.setAttribute("aria-pressed", c === chip);
+  for (const tr of tbody.rows) {
+    let show = true;
+    if (filter === "gui" || filter === "cli") show = tr.dataset.kind === filter;
+    if (filter === "undecided") show = !tr.dataset.decision || tr.dataset.decision === "undecided";
+    tr.style.display = show ? "" : "none";
+  }
+});
+
+function buildJSON() {
+  return {
+    exportedAt: new Date().toISOString(),
+    items: ITEMS.map(item => {
+      const s = state[item.name] || {};
+      return {
+        name: item.name,
+        kind: item.kind,
+        source: item.source,
+        description: item.description,
+        decision: s.decision || "undecided",
+        memo: s.memo || "",
+      };
+    }),
+  };
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+document.getElementById("download").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(buildJSON(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "inventory.json";
+  a.click();
+  toast("inventory.json をダウンロードしました");
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(JSON.stringify(buildJSON(), null, 2));
+  toast("クリップボードにコピーしました");
+});
+</script>
+</body>
+</html>

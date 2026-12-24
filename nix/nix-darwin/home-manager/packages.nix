@@ -65,9 +65,6 @@ in
     socat
     ov
     guardAndGuide
-    inputs.hunk.packages.${system}.default
-    inputs.crit.packages.${system}.default
     inputs.pi.packages.${system}.default
-    cliamp
   ];
 }

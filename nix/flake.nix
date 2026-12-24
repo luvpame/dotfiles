@@ -51,17 +51,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     cclens.url = "github:lambdalisue/cclens";
-    crit = {
-      url = "git+https://github.com/tomasz-tomczyk/crit.git";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     guard-and-guide = {
       url = "github:kawarimidoll/guard-and-guide";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    hunk = {
-      # イベント駆動の watch を含む main commit に固定する。
-      url = "github:modem-dev/hunk/43138ca1b997a1245fa3d2e5523a140f7d456766";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # upstream が検証した依存で package を提供するため、nixpkgs は follow させない。

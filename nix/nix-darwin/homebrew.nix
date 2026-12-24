@@ -19,7 +19,6 @@ let
 
   tapNames = [
     "abue-ammar/tinycast"
-    "yetanotherbrowser/tap"
     "luvpame/tap" # aerospace (fork)
     "gauthierpiarrette/highball"
     "luvpame/dotfiles-local"
@@ -38,45 +37,33 @@ let
     "1password"
     "1password-cli"
     "luvpame/tap/aerospace"
-    # thaw 3.0.0 は macOS 27 必須。macOS 26 の間は 2.1.0 ピンのローカル cask を使う。
-    # macOS 27 以降に上げたら mainline の "thaw" に戻すこと。
-    "luvpame/dotfiles-local/thaw@2.1.0"
+    "thaw"
     "tinycast"
     "scroll-reverser"
-    "notchnook"
     "logitech-g-hub"
     "hhkb"
-    "zed"
-    "visual-studio-code"
     "logi-options+"
     "ankerwork"
     "crisp"
-    "thebrowsercompany-dia"
     "spotify"
-    "status-trio"
-    "azookey"
     "keycastr"
-    "yetanotherbrowser/tap/yab"
     "steam"
     "highball"
-    "grok-build-app"
-    "cursor-cli"
-    "grok-build"
-    "grok-bot"
     # devin-cli は Pi の devin-sub 利用へ移行（2026-12-13）。
     "devin-desktop"
     "portkiller"
     "nani"
-    "wallspace"
     "cap"
     "capsomnia"
     "shottr"
     "luvpame/dotfiles-local/rex-beta"
     "luvpame/dotfiles-local/mozkey"
-    "tactile"
     "ghostvm"
-    "ollama-app"
     "tailscale-app"
+    # 手動インストールだったものをbrew管理へ移行（2026-12-24 棚卸し、--force で乗っ取り済み）。
+    # muse は upstream cask が署名付きURL必須のため disabled（2026-10-01）で brew 管理不可。
+    # Sparkle 自動更新があるため手動管理のままにする判断（2026-12-24）。
+    "helium-browser"
 
     ### Fonts
     "font-plemol-jp-nf"
