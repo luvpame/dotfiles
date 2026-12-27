@@ -14,9 +14,22 @@
     "animations": true,
     "iconStyle": "colorful",
     "interfaceSize": "larger",
-    "compactMode": true,
+    "compactMode": false,
     "widgets": {
-      "cards": [],
+      "cards": [
+        {
+          "id": "aiUsage",
+          "span": 4
+        },
+        {
+          "id": "nowPlaying",
+          "span": 4
+        },
+        {
+          "id": "chatSessions",
+          "span": 4
+        }
+      ],
       "hidden": false,
       "hideTitles": false,
       "zones": [
@@ -554,7 +567,7 @@
   },
   "calendar": {
     "showInLauncher": true,
-    "launcherLimit": 5,
+    "launcherLimit": 1,
     "span": "todayAndTomorrow",
     "joinWindowMinutes": 5,
     "autoJoinConfirms": false,

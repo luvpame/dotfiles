@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rex カスタマイズ棚卸し</title>
+<style>
+  :root {
+    --accent: #8839ef;
+    --danger: #d20f39;
+    --bg: #eff1f5;
+    --surface: #ffffff;
+    --text: #4c4f69;
+    --subtext: #6c6f85;
+    --border: #dce0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Hiragino Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  h1 { font-size: 18px; margin: 0; }
+  .counter {
+    font-size: 14px;
+    color: var(--subtext);
+  }
+  .counter strong { color: var(--danger); }
+  .actions { margin-left: auto; display: flex; gap: 8px; }
+  button {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+  }
+  button.primary {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+  button:hover { filter: brightness(0.96); }
+  main { max-width: 860px; margin: 24px auto; padding: 0 16px 80px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  section > h2 {
+    font-size: 15px;
+    margin: 0 0 4px;
+    color: var(--accent);
+  }
+  section > p.desc {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--subtext);
+  }
+  .item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+  }
+  .item:hover { background: var(--bg); }
+  .item input[type="checkbox"] {
+    margin-top: 5px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--danger);
+    flex-shrink: 0;
+  }
+  .item .body { flex: 1; min-width: 0; }
+  .item .name {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .item .name code {
+    background: var(--bg);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .item .detail {
+    font-size: 13px;
+    color: var(--subtext);
+    margin-top: 1px;
+  }
+  .item .meta {
+    font-size: 11px;
+    color: var(--subtext);
+    margin-top: 2px;
+  }
+  .item.checked {
+    background: #feecf0;
+    border-color: #f5b7c4;
+  }
+  .item.checked .name { text-decoration: line-through; color: var(--danger); }
+  .key {
+    display: inline-block;
+    background: #e6e9ef;
+    border-radius: 4px;
+    padding: 0 6px;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+  }
+  .output {
+    display: none;
+    margin-top: 8px;
+  }
+  .output.open { display: block; }
+  textarea {
+    width: 100%;
+    height: 200px;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    resize: vertical;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rex カスタマイズ棚卸し</h1>
+  <span class="counter">捨てる候補: <strong id="count">0</strong> 件</span>
+  <div class="actions">
+    <button id="clear">チェックを全解除</button>
+    <button id="export" class="primary">捨てる一覧を出力</button>
+  </div>
+</header>
+<main>
+  <div class="output" id="outputBox">
+    <section>
+      <h2>捨てる候補リスト</h2>
+      <textarea id="output" readonly></textarea>
+    </section>
+  </div>
+  <div id="sections"></div>
+</main>
+
+<script>
+const DATA = [
+  {
+    title: "キーバインド（ctrl+j プレフィックス）",
+    desc: "config/rex/init.lua 冒頭の rex.bind 群",
+    items: [
+      { id: "bind-new-tab", key: "ctrl+j>c", name: "新規タブ", detail: "client.tab.new" },
+      { id: "bind-next-pane", key: "ctrl+j>tab", name: "次のペインへフォーカス", detail: "pane.focus_next" },
+      { id: "bind-split-right", key: "ctrl+j>shift+\\", name: "ペイン分割（右）", detail: "pane.split right" },
+      { id: "bind-split-down", key: "ctrl+j>-", name: "ペイン分割（下）", detail: "pane.split down" },
+      { id: "bind-focus-hjkl", key: "ctrl+j>h/j/k/l", name: "ペイン間フォーカス移動", detail: "pane.focus 4方向" },
+      { id: "bind-resize-mode", key: "ctrl+j>r", name: "resize モードへ入る", detail: "client.mode.enter resize" },
+      { id: "bind-floating-term", key: "ctrl+j>t", name: "フローティングターミナル", detail: "floating_terminal アクション呼出" },
+      { id: "bind-lazygit", key: "ctrl+j>g", name: "lazygit ポップアップ", detail: "lazygit_pane アクション呼出" },
+      { id: "bind-hunk-diff", key: "ctrl+j>d", name: "hunk diff", detail: "hunk_diff アクション呼出" },
+      { id: "bind-repo-picker", key: "ctrl+j>b", name: "リポジトリ切替", detail: "repository_picker アクション呼出" },
+      { id: "bind-worktree-menu", key: "ctrl+j>p", name: "worktree / PR メニュー", detail: "worktree_picker アクション呼出" },
+      { id: "bind-pr-review", key: "ctrl+j>shift+r", name: "PR レビュー直接起動", detail: "pr_review アクション呼出" },
+    ],
+  },
+  {
+    title: "resize モード",
+    desc: "rex.mode(\"resize\") 排他モードと 9 個のバインド",
+    items: [
+      { id: "resize-mode", name: "resize モード全体", detail: "hjkl + 矢印キーで pane.resize、Enter で exit" },
+    ],
+  },
+  {
+    title: "カスタムアクション（init.lua）",
+    desc: "rex.action で登録しているもの",
+    items: [
+      { id: "act-floating-terminal", name: "floating_terminal", detail: "80% サイズのフローティング fish" },
+      { id: "act-lazygit", name: "lazygit_pane", detail: "開いていれば閉じるトグル式 lazygit" },
+      { id: "act-hunk-diff", name: "hunk_diff", detail: "全画面フロートで hunk diff" },
+      { id: "act-repository-picker", name: "repository_picker", detail: "ghq list から選択。既存セッションがあれば切替、なければ新規" },
+      { id: "act-worktree-picker", name: "worktree_picker", detail: "PR レビュー / worktree 作成・移動 / root へ戻る / 削除 / マージ済み一括削除のメニュー" },
+      { id: "act-pr-review", name: "pr_review", detail: "レビュー依頼 PR 一覧から選択して起動。起動用 float は最小化" },
+      { id: "act-wide-pick-done", name: "wide_pick_done（内部）", detail: "広幅ピッカーの選択を受け取る非同期ハンドラ。pick_wide 機構とセット", meta: "内部依存あり: 単体では捨てられない" },
+    ],
+  },
+  {
+    title: "広幅ピッカー機構（pick_wide）",
+    desc: "純正ピッカーの幅固定を回避する fzf ベースの自作ピッカー",
+    items: [
+      { id: "wide-pick-mechanism", name: "pick_wide + worktree-pick.sh", detail: "92% 幅ペインで fzf を出し、wide_pick_done へ結果を渡す非同期設計（30秒タイムアウト回避）", meta: "PR / worktree 選択がこれに依存" },
+    ],
+  },
+  {
+    title: "スクリプト（config/rex/scripts/）",
+    desc: "Python / bash のヘルパー群",
+    items: [
+      { id: "script-pr-review", name: "pr-review.py", detail: "レビュー依頼 PR のカタログ生成（親子ブランチ解決）+ レビューセッション起動（21KB）" },
+      { id: "script-worktree-picker", name: "worktree-picker.py", detail: "worktree 一覧・作成・セッションオープン（claude opus/high で起動）" },
+      { id: "script-worktree-remove", name: "worktree-remove.py", detail: "削除確認（dirty 警告・スピナー）+ マージ済み一括削除" },
+      { id: "script-worktree-pick-sh", name: "worktree-pick.sh", detail: "fzf 広幅ピッカー本体" },
+      { id: "script-rex-worktrees", name: "rex_worktrees.py", detail: "worktree 情報の共通ライブラリ", meta: "内部依存あり" },
+      { id: "script-tests", name: "test_rex_workflows.py", detail: "ワークフローのテスト（23KB）" },
+    ],
+  },
+  {
+    title: "プラグイン・テーマ",
+    desc: "",
+    items: [
+      { id: "leaf-plugin", name: "leaf プラグイン読込", detail: "init.lua 末尾で dofile。leaf 本体は nix/pkgs/leaf で Nix パッケージ化済み", meta: "nix/pkgs/leaf も巻き込む場合は別途削除" },
+      { id: "nix-leaf", name: "nix/pkgs/leaf（leaf パッケージ自体）", detail: "upstream バイナリ + ソースからプラグインを取るビルド定義" },
+      { id: "theme-catppuccin", name: "Catppuccin Latte テーマ", detail: "config/rex/themes/ 内のテーマファイル" },
+    ],
+  },
+  {
+    title: "環境ヘルパー（init.lua 内の共通処理）",
+    desc: "アクション群が依存している下回り",
+    items: [
+      { id: "helper-path-prefix", name: "command_path_prefix()", detail: "rex.exec の PATH 不足を nix/homebrew/RexServer のパス前置で回避", meta: "ほぼ全アクションが依存" },
+      { id: "helper-run-in-layer", name: "run_in_layer()（失敗時に Enter まで残す）", detail: "エラーを読めるようにする float window 実行ラッパー" },
+      { id: "helper-focused-cwd", name: "focused_cwd() / repo_cwd()", detail: "フォーカス中の端末の cwd で git 操作を実行する仕組み" },
+    ],
+  },
+];
+
+const sections = document.getElementById("sections");
+const countEl = document.getElementById("count");
+const outputBox = document.getElementById("outputBox");
+const output = document.getElementById("output");
+
+const STORAGE_KEY = "rex-inventory-discard";
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+let state = loadState();
+
+for (const sec of DATA) {
+  const el = document.createElement("section");
+  const h = document.createElement("h2");
+  h.textContent = sec.title;
+  el.appendChild(h);
+  if (sec.desc) {
+    const p = document.createElement("p");
+    p.className = "desc";
+    p.textContent = sec.desc;
+    el.appendChild(p);
+  }
+  for (const item of sec.items) {
+    const row = document.createElement("label");
+    row.className = "item" + (state[item.id] ? " checked" : "");
+    row.htmlFor = "cb-" + item.id;
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = "cb-" + item.id;
+    cb.checked = !!state[item.id];
+    cb.addEventListener("change", () => {
+      state[item.id] = cb.checked;
+      if (!cb.checked) delete state[item.id];
+      saveState(state);
+      row.classList.toggle("checked", cb.checked);
+      updateCount();
+    });
+
+    const body = document.createElement("div");
+    body.className = "body";
+    const name = document.createElement("div");
+    name.className = "name";
+    if (item.key) {
+      const k = document.createElement("span");
+      k.className = "key";
+      k.textContent = item.key;
+      name.appendChild(k);
+      name.appendChild(document.createTextNode(" "));
+    }
+    name.appendChild(document.createTextNode(item.name));
+    body.appendChild(name);
+    const detail = document.createElement("div");
+    detail.className = "detail";
+    detail.textContent = item.detail;
+    body.appendChild(detail);
+    if (item.meta) {
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = "⚠ " + item.meta;
+      body.appendChild(meta);
+    }
+
+    row.appendChild(cb);
+    row.appendChild(body);
+    el.appendChild(row);
+  }
+  sections.appendChild(el);
+}
+
+function checkedItems() {
+  const out = [];
+  for (const sec of DATA) {
+    for (const item of sec.items) {
+      if (state[item.id]) out.push({ sec: sec.title, item });
+    }
+  }
+  return out;
+}
+
+function updateCount() {
+  countEl.textContent = checkedItems().length;
+}
+updateCount();
+
+document.getElementById("clear").addEventListener("click", () => {
+  state = {};
+  saveState(state);
+  document.querySelectorAll(".item input[type=checkbox]").forEach(cb => {
+    cb.checked = false;
+    cb.closest(".item").classList.remove("checked");
+  });
+  updateCount();
+});
+
+document.getElementById("export").addEventListener("click", () => {
+  const lines = checkedItems().map(({ sec, item }) =>
+    `- [${sec}] ${item.key ? item.key + " " : ""}${item.name} — ${item.detail}`
+  );
+  output.value = lines.length
+    ? "捨てる候補:\n" + lines.join("\n")
+    : "（チェックされた項目はありません）";
+  outputBox.classList.add("open");
+  output.select();
+  document.execCommand("copy");
+});
+</script>
+</body>
+</html>
