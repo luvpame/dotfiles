@@ -49,7 +49,7 @@ let
     "keycastr"
     "steam"
     "highball"
-    # devin-cli は Pi の devin-sub 利用へ移行（2026-12-13）。
+    # pi-devin-plus は Devin.app 同梱の devin CLI を使うため devin-desktop が必須。
     "devin-desktop"
     "portkiller"
     "nani"
@@ -58,7 +58,6 @@ let
     "shottr"
     "luvpame/dotfiles-local/rex-beta"
     "luvpame/dotfiles-local/mozkey"
-    "ghostvm"
     "tailscale-app"
     # 手動インストールだったものをbrew管理へ移行（2026-12-24 棚卸し、--force で乗っ取り済み）。
     # muse は upstream cask が署名付きURL必須のため disabled（2026-10-01）で brew 管理不可。
