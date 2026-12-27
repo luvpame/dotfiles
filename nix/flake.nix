@@ -36,6 +36,10 @@
       flake = false;
     };
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # devenv 2.4.0 が依存する Nix 2.35 は nixpkgs dc6ea027 で libgit2 2.x と
+    # 組み合わさり、zig 0.16.0 も cache から取得できずソースビルドに失敗する。
+    # upstream で修正され cache に載るまで、devenv だけを検証済み revision に固定する。
+    nixpkgs-devenv.url = "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575";
     nix-darwin = {
       url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -6,6 +6,7 @@
 let
   system = pkgs.stdenv.hostPlatform.system;
   guardAndGuide = inputs.guard-and-guide.packages.${system}.default;
+  pinnedDevenv = inputs.nixpkgs-devenv.legacyPackages.${system}.devenv;
 in
 {
   home.packages = with pkgs; [
@@ -47,7 +48,7 @@ in
     tmux
     ghq
     direnv
-    devenv
+    pinnedDevenv
     nix-direnv
     lazygit
     leaf
