@@ -21,7 +21,6 @@ return {
       navic = true,
       noice = true,
       nvim_surround = true,
-      octo = true,
       snacks = {
         enabled = true,
         indent_scope_color = "lavender",
