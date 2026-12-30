@@ -292,11 +292,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798509484,
-        "narHash": "sha256-5u722tE7ee+fhuXce+djuM+9mg+dAjfufyhMPCs528E=",
+        "lastModified": 1798623546,
+        "narHash": "sha256-1HZNnqxemlaEHzSj8Gz7akkzumeVjsAsCktWynGYzow=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "8190c21d3c649166b55c99a349f24185558bc6b9",
+        "rev": "67f6ad892fc7fbeef269832d1011b98c98f0227c",
         "type": "github"
       },
       "original": {
@@ -526,11 +526,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1798524010,
-        "narHash": "sha256-poahunr/UVpC0bFID6YRF5oUmevhbeq/S8O4nLCfnkg=",
+        "lastModified": 1798613536,
+        "narHash": "sha256-rI7bDbY2rfK1YowuoHYtnbwXe7WD2nwa+HBCUgoArbw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "060cb18a61fdd3569a330ce3caff61c8dc76af71",
+        "rev": "c844c734907996d0ba3628f9b4815934b41e6248",
         "type": "github"
       },
       "original": {
