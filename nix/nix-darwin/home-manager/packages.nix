@@ -51,6 +51,7 @@ in
     pinnedDevenv
     nix-direnv
     lazygit
+    delta
     leaf
     openssl
     (yazi.override {

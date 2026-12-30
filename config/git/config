@@ -27,12 +27,18 @@
   autoSetupRemote = true
 [core]
   editor = nvim
-  pager  = hunk pager
+  pager  = delta
 [merge]
     conflictStyle = diff3
 [merge "mergiraf"]
     name = mergiraf
     driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L
+[delta]
+  navigate = true
+  light = true
+  line-numbers = true
+[interactive]
+  diffFilter = delta --color-only
 [include]
   path = ~/.config/git/config.local
 [credential "https://github.com"]
