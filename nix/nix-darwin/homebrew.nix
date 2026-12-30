@@ -63,6 +63,10 @@ let
     # muse は upstream cask が署名付きURL必須のため disabled（2026-10-01）で brew 管理不可。
     # Sparkle 自動更新があるため手動管理のままにする判断（2026-12-24）。
     "helium-browser"
+    # codex-app は upstream 終了で deprecated（2027-07-12 disable 予定）。Codex 機能は chatgpt アプリに統合。
+    "chatgpt"
+    # Codex CLI（ターミナル版）。chatgpt アプリとは別物。
+    "codex"
 
     ### Fonts
     "font-plemol-jp-nf"
