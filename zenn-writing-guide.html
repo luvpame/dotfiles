@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neovim Zenn 執筆環境ガイド</title>
+<style>
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --bg: #f5f5f4;
+    --card: #ffffff;
+    --border: #e4e4e0;
+    --text: #1c1c1a;
+    --muted: #6b6b66;
+    --accent: #2563eb;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --code-bg: #f0f0ee;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: -apple-system, "Hiragino Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 32px 16px 120px;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 22px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  h2 {
+    font-size: 16px;
+    margin: 40px 0 12px;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent);
+  }
+  h3 { font-size: 14px; margin: 20px 0 8px; }
+  p { font-size: 14px; margin: 8px 0; }
+  ul, ol { font-size: 14px; margin: 8px 0 8px 24px; }
+  li { margin: 4px 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    transition: transform 120ms var(--ease-out);
+  }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12.5px;
+    background: var(--code-bg);
+    border-radius: 5px;
+    padding: 2px 6px;
+  }
+  pre {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 10px 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  kbd {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 10px 0;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; background: #fafafa; }
+  tr:last-child td { border-bottom: none; }
+
+  .warn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .warn strong { color: #b45309; }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+  }
+  .step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    flex: 1 1 140px;
+  }
+  .step .n {
+    display: inline-block;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 20px;
+    margin-right: 6px;
+  }
+  .arrow { color: var(--muted); font-size: 16px; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .tag-keymap { background: #dbeafe; color: #1d4ed8; }
+  .tag-cmd { background: #dcfce7; color: #15803d; }
+  .tag-note { background: #fef3c7; color: #b45309; }
+
+  .copyable { cursor: pointer; position: relative; }
+  .copyable:hover { outline: 1px solid var(--accent); }
+  .toast {
+    position: fixed;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text);
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 13px;
+    transition: transform 200ms var(--ease-out);
+    pointer-events: none;
+    z-index: 50;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Neovim Zenn 執筆環境ガイド</h1>
+<p class="sub">dotfiles / config/nvim — telescope-zenn.nvim + render-markdown.nvim</p>
+
+<h2>構成されているもの</h2>
+
+<div class="card">
+  <table>
+    <tr><th>プラグイン / コマンド</th><th>役割</th></tr>
+    <tr>
+      <td><code>sankantsu/telescope-zenn.nvim</code></td>
+      <td>Zenn 記事の検索・新規作成・削除。telescope 拡張として動作し、Zenn 操作時だけ遅延ロードされる</td>
+    </tr>
+    <tr>
+      <td><code>MeanderingProgrammer/render-markdown.nvim</code></td>
+      <td>markdown バッファ内で見出し・コードブロック・表などをリッチ表示。プレビューを立ち上げなくても概観を確認できる</td>
+    </tr>
+    <tr>
+      <td><code>:ZennNewArticle</code>（独自コマンド）</td>
+      <td>slug とタイトルを対話的に聞いて記事を作成し、そのままバッファで開く</td>
+    </tr>
+    <tr>
+      <td><code>:ZennPreview</code>（独自コマンド）</td>
+      <td><code>npx zenn preview --open</code> をバックグラウンドで起動。画面は奪わず、もう一度で停止</td>
+    </tr>
+  </table>
+</div>
+
+<h2>前提条件</h2>
+
+<div class="warn">
+  <strong>重要:</strong> Zenn コンテンツリポジトリの<strong>ルートディレクトリで nvim を起動</strong>すること。
+  zenn-cli がルート以外では正しく出力を返さないため、記事一覧や新規作成が動かない。
+</div>
+
+<div class="card">
+  <ul>
+    <li>Zenn リポジトリ側で <code>zenn-cli</code> がインストール済みであること（未導入なら下記参照）</li>
+    <li>Node.js は mise で管理済み（<code>npx zenn</code> がそのまま使える）</li>
+  </ul>
+  <h3>Zenn リポジトリの初回セットアップ</h3>
+  <pre><code>cd ~/path/to/zenn-repo
+npm init --yes
+npm install zenn-cli
+npx zenn init</code></pre>
+</div>
+
+<h2>執筆の流れ</h2>
+
+<div class="flow">
+  <div class="step"><span class="n">1</span>リポジトリルートで nvim を起動</div>
+  <span class="arrow">→</span>
+  <div class="step"><span class="n">2</span><kbd>&lt;leader&gt;zn</kbd> で新規作成 or <kbd>&lt;leader&gt;za</kbd> で既存記事を開く</div>
+  <span class="arrow">→</span>
+  <div class="step"><span class="n">3</span>執筆（render-markdown が自動でリッチ表示）</div>
+  <span class="arrow">→</span>
+  <div class="step"><span class="n">4</span><kbd>&lt;leader&gt;zp</kbd> で最終確認</div>
+</div>
+
+<h2>キーマップ・コマンド一覧</h2>
+
+<div class="card">
+  <h3><span class="tag tag-keymap">キーマップ</span><kbd>Space</kbd> <kbd>z</kbd> <kbd>a</kbd> — 記事ピッカー</h3>
+  <p>Zenn の記事一覧を telescope で開く。タイトル・slug・topics で絞り込み検索できる。</p>
+  <table>
+    <tr><th>ピッカー内の操作</th><th>キー（ノーマルモード）</th></tr>
+    <tr><td>記事を開く</td><td><kbd>Enter</kbd></td></tr>
+    <tr><td>新規記事を作成（※下記注）</td><td><kbd>c</kbd></td></tr>
+    <tr><td>記事を削除</td><td><kbd>d</kbd></td></tr>
+  </table>
+  <p><span class="tag tag-note">注意</span>ピッカーの <kbd>c</kbd> は<strong>ランダム slug の無題記事が作られるだけ</strong>で、タイトル指定も作成後にファイルを開くこともしない。新規作成は下記の <code>:ZennNewArticle</code> を使うのがおすすめ。またピッカー内のキーはノーマルモードで押す必要がある（インサートモードなら一度 <kbd>Esc</kbd> で抜ける）。</p>
+</div>
+
+<div class="card">
+  <h3><span class="tag tag-keymap">キーマップ</span><kbd>Space</kbd> <kbd>z</kbd> <kbd>n</kbd> — 記事を新規作成</h3>
+  <p><code>:ZennNewArticle</code> を呼び出す。slug（空欄でランダム）とタイトルを順番に聞かれ、作成されたファイルがそのまま開く。emoji や topics は frontmatter を直接編集する。</p>
+
+<div class="card">
+  <h3><span class="tag tag-keymap">キーマップ</span><kbd>Space</kbd> <kbd>z</kbd> <kbd>p</kbd> — プレビュー起動 / 停止（トグル）</h3>
+  <p><code>:ZennPreview</code> を呼び出す。コマンドから直接 <code class="copyable" data-copy=":ZennPreview">:ZennPreview</code> と打ってもよい。</p>
+  <p>1回目: <code>npx zenn preview --open</code> を<strong>バックグラウンドジョブ</strong>として起動。ウィンドウ分割やターミナル表示はなく、画面はそのまま。起動できたら通知に URL（<code>http://localhost:8000</code>）が出て、ブラウザは zenn-cli 側が自動で開く。</p>
+  <p>2回目: サーバーを停止。nvim 終了時にもジョブは自動で終了するため、サーバーが残り続けることはない。</p>
+</div>
+
+<div class="card">
+  <h3><span class="tag tag-cmd">コマンド</span><code>:Telescope zenn article_picker</code></h3>
+  <p><kbd>&lt;leader&gt;za</kbd> と同じピッカーをコマンドから開く。キーマップを忘れた時用。</p>
+</div>
+
+<h2>執筆中に効くもの</h2>
+
+<div class="card">
+  <ul>
+    <li><strong>render-markdown.nvim</strong>: <code>.md</code> を開くだけで有効。見出しの装飾、コードブロックの背景、テーブル整形、チェックボックスの記号化などをバッファ内で行う</li>
+    <li><strong>nvim-surround</strong>: 既存のまま使える。テキストを選択して囲み記号を追加・変更する時に</li>
+    <li><strong>which-key</strong>: <kbd>Space</kbd> を押して待つとキーマップ一覧が出るので、<code>z</code> 系の操作はそこから辿れる</li>
+  </ul>
+</div>
+
+<h2>注意点・制約</h2>
+
+<div class="card">
+  <ul>
+    <li><strong>Zenn 独自記法は render-markdown では再現されない</strong>。<code>:::message</code> や <code>@[tweet]</code> などの埋め込みは平文で見える。最終確認は必ず <code>:ZennPreview</code> で行う</li>
+    <li><strong>markdownlint の MD034 に注意</strong>。将来 formatter を markdown に効かせる場合、URL が <code>&lt;&gt;</code> で囲われると Zenn のカード埋め込み（URL単独行）が壊れる。MD034 は無効化推奨</li>
+    <li><strong>tree-sitter CLI が未インストール</strong>。既存パーサーは動くが、パーサーの再ビルドが必要になった時に失敗する。mise か nix で入れておくと安心</li>
+  </ul>
+</div>
+
+<h2>トラブルシューティング</h2>
+
+<div class="card">
+  <table>
+    <tr><th>症状</th><th>原因と対処</th></tr>
+    <tr>
+      <td>ピッカーに記事が出ない</td>
+      <td>リポジトリルート以外で nvim を起動している。ルートで開き直す</td>
+    </tr>
+    <tr>
+      <td><code>:ZennPreview</code> でエラー</td>
+      <td>リポジトリに zenn-cli が入っていない。<code>npm install zenn-cli</code> を実行</td>
+    </tr>
+    <tr>
+      <td>markdown が素の表示のまま</td>
+      <td>filetype が markdown として認識されているか <code>:set filetype?</code> で確認。render-markdown は markdown の時だけ有効</td>
+    </tr>
+    <tr>
+      <td>プラグインが動かない</td>
+      <td><code>:Lazy</code> を開いてエラー表示を確認。<code>:Lazy sync</code> で再インストール</td>
+    </tr>
+  </table>
+</div>
+
+<h2>今後の拡張候補</h2>
+
+<div class="card">
+  <ul>
+    <li><strong>textlint（preset-ja-technical-writing）</strong>: 日本語技術文書の表記揺れ・誤字をリアルタイム校正できる。Zenn リポジトリ側に npm で導入し、efm 経由で nvim に表示する構成が定番</li>
+    <li><strong>telescope-zenn の自前実装への置き換え</strong>: 記事列挙・作成・削除だけなら snacks picker 数十行で同等実装が可能。telescope 依存を外したくなった時の選択肢</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let timer;
+  document.querySelectorAll('.copyable').forEach(el => {
+    el.addEventListener('click', () => {
+      navigator.clipboard.writeText(el.dataset.copy);
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('show'), 1200);
+    });
+  });
+</script>
+</body>
+</html>
