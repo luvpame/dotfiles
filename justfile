@@ -26,7 +26,7 @@ switch:
         exit 1
     fi
 
-    ln -shf "$repo_root" "$dotfiles_link"
+    ln -snf "$repo_root" "$dotfiles_link"
     nh darwin switch --accept-flake-config path:. -H {{darwin_config_name}}
 
 alias s := switch
