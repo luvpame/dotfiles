@@ -108,11 +108,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798378720,
-        "narHash": "sha256-5INBxF83eY0yV61oNURlp5dzKzoVX7Xl1ZiAdDiugyM=",
+        "lastModified": 1798854973,
+        "narHash": "sha256-1o0e5eT1EJUqyfeMEJLVr6IXyprbRwZ+7iBPFBkNBSo=",
         "owner": "lambdalisue",
         "repo": "cclens",
-        "rev": "f1db303530ba3baeb497583238fc28d065ee3efb",
+        "rev": "6170391760e3132a4041f837fb9055f37f82e020",
         "type": "github"
       },
       "original": {
@@ -292,11 +292,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798776223,
-        "narHash": "sha256-nUkgleSU8Q/fivDDJXLbI/2BXWAuE5qTbk7X28mSulA=",
+        "lastModified": 1798851730,
+        "narHash": "sha256-AQ+8nnnPKXAeehhUikTyixT/CmEhMXV0KWs/wfFHhwg=",
         "owner": "kawarimidoll",
         "repo": "guard-and-guide",
-        "rev": "b7112fde721ff8b1cd9fed98f995f3d772f48d39",
+        "rev": "1a6c47c0b0203d925124acfbc62980ab1b2575ef",
         "type": "github"
       },
       "original": {
